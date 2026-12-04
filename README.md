@@ -1,10 +1,11 @@
-# kardashev-site
+# kardashev.now
 
-A public site built on this research: where humanity stands on the Kardashev
-scale, what speeds the climb, what holds it back, and where one person can
-move it. One page, rendered from one data file, so it stays current as the wiki
-grows. It is meant to move to its own repository; `build.py` already takes the
-research checkout as a path.
+A public site built on the Kardashev research wiki
+([aljazceru/kardashev-research](https://github.com/aljazceru/kardashev-research)):
+where humanity stands on the Kardashev scale, what speeds the climb, what holds
+it back, and where one person can move it. One page, rendered from one data
+file that `build.py` generates from a checkout of the research repository, so
+the site stays current as the wiki grows.
 
 | File | Role |
 |---|---|
