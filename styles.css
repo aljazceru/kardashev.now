@@ -1,5 +1,5 @@
 /* VOICE: mission control for a civilization on the way up: confident, luminous, exact.
-   IDEA: a briefing in scenes. One idea per screen, words rising in, the camera moving
+   IDEA: a deck of scenes. One idea per screen, words rising in, the camera moving
    between low orbit and deep space while a HUD reads out the power of the world below.
    COLOUR and TYPE: deep space, sunrise gold, atmosphere blue, a sparing warning red.
    Unbounded display, Inter text, Martian Mono data.
@@ -31,7 +31,7 @@ em{font-style:normal;color:var(--sun)}
 body[data-scene=open] .shade,body[data-scene=end] .shade{opacity:.2}
 body[data-scene=clock] .shade,body[data-scene=lights] .shade,body[data-scene=gates] .shade{opacity:.6}
 body[data-scene=instruments] .shade,body[data-scene=thrust] .shade{opacity:.7}
-body[data-scene=race] .shade,body[data-scene=brakes] .shade,body[data-scene=you] .shade,body[data-scene=wire] .shade,body[data-scene=frontier] .shade{opacity:.85}
+body[data-scene=race] .shade,body[data-scene=brakes] .shade,body[data-scene=you] .shade,body[data-scene=new] .shade,body[data-scene=frontier] .shade{opacity:.85}
 body[data-scene=brakes] .shade,body[data-scene=race] .shade{background:linear-gradient(90deg,rgba(14,2,4,.85),rgba(6,2,6,.45) 55%,rgba(2,3,10,.2)),linear-gradient(0deg,rgba(2,3,10,.7),transparent 28%),linear-gradient(180deg,rgba(2,3,10,.55),transparent 18%)}
 body.read .shade{opacity:.8}
 
@@ -248,15 +248,10 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 .offcourse li{position:relative;padding-left:20px;color:var(--txt);font-size:15px}
 .offcourse li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--red)}
 
-/* 10. transmissions */
-.wire-b{margin:4px 0 0;padding-left:18px;color:var(--txt);font-size:15px;display:grid;gap:6px;max-width:62ch}
-.ph{font:500 12px "Martian Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--sun2);margin:4px 0 12px}
-.ph:not(:first-child){margin-top:22px}
-#watch>div{display:grid;gap:4px;padding:12px 0;border-top:1px solid var(--line)}
-#watch time,.feed time{font:500 12px "Martian Mono",monospace;color:var(--air)}
-.feed{list-style:none;margin:0;padding:0;display:grid}
-.feed li{padding:12px 0;border-top:1px solid var(--line);display:grid;gap:4px}
-.feed p{font-size:14px;color:var(--txt)}
+/* 10. what's new */
+#watch>div{display:grid;gap:6px;padding:16px 0;border-top:1px solid var(--line);font-size:16px}
+#watch>div:first-child{border-top:0;padding-top:4px}
+#watch time{font:500 12px "Martian Mono",monospace;color:var(--air)}
 
 /* 11. frontier */
 .qlist{list-style:none;margin:0;display:grid;gap:0}

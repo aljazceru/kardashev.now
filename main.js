@@ -1,4 +1,4 @@
-/* kardashev.now: a briefing in scenes, rendered from window.KDATA (built by build.py
+/* kardashev.now: a deck of scenes, rendered from window.KDATA (built by build.py
    from the research wiki). Each <section class="scene"> is one scene; elements with
    data-b="a" or data-b="a-b" appear from beat a (to beat b). The deck engine at the end
    moves between beats and scenes; a scene's hook sets the planet and runs its animation.
@@ -293,16 +293,11 @@ $('roles').addEventListener('click', e => { const b = e.target.closest('button')
 drawRoles();
 $('avoid').innerHTML = D.avoid.map(t => `<li>${esc(t)}</li>`).join('');
 
-/* ---------- 10. transmissions ---------- */
-const clean = t => { const s = t.replace(/^\d{4}-\d\d-\d\d\s*[—-]\s*/, ''); return s.charAt(0).toUpperCase() + s.slice(1); };
-const L0 = D.log[0];
-$('wireDate').textContent = L0.date;
-say($('wireTitle'), esc(clean(L0.title)));
-$('wireSum').textContent = L0.summary;
-$('wireBul').innerHTML = L0.bullets.slice(0, 3).map(b => `<li>${esc(b)}</li>`).join('');
-$('wireStat').textContent = `Site rebuilt ${D.built} from the research wiki: ${D.log.length} sessions logged, ${D.pages.length} pages.`;
-$('watch').innerHTML = D.watch.map(w => `<div class="wi"><time datetime="${esc(w.date)}">${esc(w.date)}</time><span>${esc(w.text)}</span>${meta(w)}</div>`).join('');
-$('feed').innerHTML = D.log.slice(1).map(l => `<li><time datetime="${esc(l.date)}">${esc(l.date)}</time><h4>${esc(clean(l.title))}</h4><p>${esc(l.summary)}</p></li>`).join('');
+/* ---------- 10. what's new ---------- */
+// Watch entries point at a source; a pointer into the research session log is not shown.
+const noLog = i => ({ ...i, page: /^wiki\/log\//.test(i.page || '') ? '' : i.page });
+$('newDate').textContent = `updated ${builtDate}`;
+$('watch').innerHTML = D.watch.map(w => `<div class="wi"><time datetime="${esc(w.date)}">${esc(w.date)}</time><span>${esc(w.text)}</span>${meta(noLog(w))}</div>`).join('');
 
 /* ---------- 11. frontier ---------- */
 const open = D.questions.filter(q => !q.answered), done = D.questions.filter(q => q.answered);
@@ -325,9 +320,9 @@ const SRC = {
   thrust: D.thrust.map(f => ({ label: `${f.title}: ${f.metric} ${f.unit}`, grade: f.grade, url: f.url, page: f.page })),
   gates: D.gates.map(g => ({ label: `Gate ${g.rank}: ${g.title}`, page: g.page })),
   you: D.actions.map(a => ({ label: a.title, grade: a.grade, url: a.url, page: a.page })),
-  wire: [...D.watch.map(w => ({ label: `${w.date}: ${w.text}`, grade: w.grade, url: w.url, page: w.page })), ...D.log.map(l => ({ label: `${l.date}: ${clean(l.title)}`, page: l.page }))],
+  new: D.watch.map(w => noLog({ label: `${w.date}: ${w.text}`, grade: w.grade, url: w.url, page: w.page })),
   frontier: [{ label: `${D.questions.length} questions, ${open.length} open`, page: 'wiki/open-questions.md' }],
-  end: [{ label: `${D.pages.length} wiki pages and ${D.log.length} session logs went into this build`, page: 'wiki/INDEX.md' }]
+  end: [{ label: `${D.pages.length} wiki pages went into this build`, page: 'wiki/INDEX.md' }]
 };
 
 /* ======================= deck engine ======================= */
@@ -549,7 +544,7 @@ function setMode(m, startBeat = 0) {
   save();
   body.classList.toggle('read', m === 'read');
   body.classList.toggle('deck', m === 'deck');
-  $('btnRead').textContent = m === 'read' ? 'Briefing' : 'Read';
+  $('btnRead').textContent = m === 'read' ? 'Scenes' : 'Read';
   hideAll();
   const at = Math.max(cur, 0);
   if (m === 'read') {

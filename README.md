@@ -3,13 +3,13 @@
 A public site built on the Kardashev research wiki
 ([aljazceru/kardashev-research](https://github.com/aljazceru/kardashev-research)):
 where humanity stands on the Kardashev scale, what speeds the climb, what holds
-it back, and where one person can move it. A briefing in twelve scenes over a
+it back, and where one person can move it. A deck of twelve scenes over a
 live planet, rendered from one data file that `build.py` generates from a
 checkout of the research repository, so the site stays current as the wiki grows.
 
 | File | Role |
 |---|---|
-| `index.html` | Scenes: situation, clock, 526 lights, instruments, build clock, brakes, thrust, gates, your post, transmissions, uncharted, end |
+| `index.html` | Scenes: situation, clock, 526 lights, instruments, build clock, brakes, thrust, gates, your post, what's new, uncharted, end |
 | `styles.css` | All styling. Deck and read modes; breakpoints at 1000 and 760 px |
 | `main.js` | Renders every scene from `window.KDATA`, then the deck engine: beats, keys, wheel, swipe, index, sources, read mode |
 | `scene.js` | WebGL 1 backdrop: a planet, its night lights and an orbital ring, with camera poses. No libraries |
@@ -20,14 +20,14 @@ checkout of the research repository, so the site stays current as the wiki grows
 ## Data flow
 
 ```
-wiki/log/*.md, wiki/pages/*.md, wiki/open-questions.md, wiki/pages/k-score.md  -> generated
+wiki/pages/*.md, wiki/open-questions.md, wiki/pages/k-score.md  -> generated
 content.json                                                                  -> curated
           python3 build.py --research <path to research checkout>  ->  data.js
 ```
 
-- Generated: session log (files with `-site-` in the name are skipped, so sessions
-  about the site do not show up as research updates), page index, open
-  questions, latest K-score row. The latest K row overrides the headline TW and K.
+- Generated: page index, open questions, latest K-score row. The latest K row
+  overrides the headline TW and K. Research session logs are not read: the
+  site carries findings, not session notes.
 - Curated keys: `headline`, `rates`, `view_years`, `gauges`, `buildtimes`, `thrust`,
   `drag`, `gates`, `actions`, `avoid`, `watch`. Every factual entry carries `url`
   (primary source), `page` (wiki page) and `grade`: `checked` (re-read),
