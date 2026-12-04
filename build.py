@@ -48,6 +48,8 @@ def frontmatter(text):
 def read_log():
     out = []
     for f in sorted((WIKI / "log").glob("*.md"), reverse=True):
+        if "-site-" in f.name:  # sessions about this site are not research transmissions
+            continue
         lines = f.read_text().splitlines()
         title = next((l.lstrip("# ").strip() for l in lines if l.startswith("#")), f.stem)
         body = [l for l in lines if l and not l.startswith("#")]
