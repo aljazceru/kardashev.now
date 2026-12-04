@@ -1,8 +1,8 @@
-/* Hero scene: the night side of a planet seen from orbit, sunrise at the limb.
-   One input, p in [0, 1]: how far civilization has climbed from today's power
-   toward Type I in the year being viewed. p raises city light and builds an
-   orbital ring segment by segment. Illustration only; the numbers live in main.js.
-   No libraries. WebGL 1. Falls back to a CSS picture when WebGL is missing. */
+/* Backdrop for every scene: a planet's night side, sunrise at the limb, an orbital ring.
+   Two inputs. p in [0, 1]: how far civilization has climbed from today's power toward
+   Type I in the year being viewed; it raises city light and builds the ring.
+   pose(name): where the camera is; it glides there. Illustration only; the numbers
+   live in main.js. No libraries. WebGL 1. Falls back to a CSS picture without WebGL. */
 window.Scene = (() => {
   const VERT = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
   const FRAG = `
@@ -21,6 +21,8 @@ uniform vec3 uRG;     // ring radius, half width
 uniform vec3 uE1;     // in the ring plane, toward the sun
 uniform vec2 uRS;     // ring angle from the sun point to each screen edge
 uniform vec3 uSp;     // construction head: screen position and strength
+uniform float uAlt;   // camera height above the centre, in planet radii
+uniform float uX;     // exposure
 
 float h31(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);}
 float vn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
@@ -34,7 +36,7 @@ vec3 rotY(vec3 p,float a){float c=cos(a),s=sin(a);return vec3(c*p.x+s*p.z,p.y,-s
 void main(){
   vec2 uv=(gl_FragCoord.xy-.5*uR)/uR.y;
   float pitch=uCam.x,yaw=uCam.y,foc=uCam.z;
-  vec3 ro=vec3(0.,1.14,0.);
+  vec3 ro=vec3(0.,uAlt,0.);
   vec3 fw=vec3(sin(yaw)*cos(pitch),sin(pitch),-cos(yaw)*cos(pitch));
   vec3 rt=normalize(cross(fw,vec3(0.,1.,0.))),up=cross(rt,fw);
   vec3 rd=normalize(fw*foc+uv.x*rt+uv.y*up);
@@ -105,7 +107,9 @@ void main(){
     pts=mix(pts,D*mix(.3,.55,P),lod);
     float lights=pts*(2.1+1.6*P)*(.7+.8*metro)+region*metro*(.2+.4*P)+region*(.03+.07*P);
     vec3 lc=mix(vec3(1.,.56,.2),vec3(1.,.84,.6),P);
-    srf+=lc*lights*night*(1.-cl*.5)*1.1;
+    float far=smoothstep(1.2,4.5,ts);                 // seen from deep space: a dimmer, warmer glow
+    lc=mix(lc,vec3(1.,.6,.26),far*.6);
+    srf+=lc*lights*night*(1.-cl*.5)*1.1*mix(1.,.42,far);
     // air seen edge-on near the limb, lit only toward the sun
     float rimSun=smoothstep(-.5,.2,dl);
     srf+=air*pow(1.-mu,6.)*(.12+.8*rimSun);
@@ -155,7 +159,7 @@ void main(){
   col+=vec3(1.,.7,.45)*exp(-abs(uv.y-su.y)*120.)*exp(-abs(uv.x-su.x)*1.9)*.38*step(0.,sv.z);
 
   col*=1.-.28*dot(uv*vec2(.6,1.),uv*vec2(.6,1.));
-  col=1.-exp(-col*1.35);
+  col=1.-exp(-col*1.35*uX);
   col=pow(col,vec3(.92));
   col+=(h31(vec3(gl_FragCoord.xy,fract(uT)*91.))-.5)/160.;
   gl_FragColor=vec4(col,1.);
@@ -163,12 +167,22 @@ void main(){
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let gl, cv, U = {}, p = 0, target = 0, time = 0, last = 0, raf = 0, onScreen = true;
-  let quality = 1, frames = 0, slow = 0, mx = 0, my = 0, tmx = 0, tmy = 0, hz = null;
+  let quality = 1, frames = 0, slow = 0, mx = 0, my = 0, tmx = 0, tmy = 0;
 
-  // Fixed geometry, in planet radii. The camera floats 0.14 above the surface on the night side.
-  // The ring's plane runs through the planet's centre with the camera on its axis, so the ring
-  // reads as an arc a little above the limb and parallel to it; it passes in front of the sun.
-  const RO = [0, 1.14, 0];
+  // Camera poses. hz: where the horizon sits on screen, as a fraction from the top.
+  // pitch: set directly instead (deep looks straight down at the whole planet). ex: exposure.
+  const POSES = {
+    deep:  { alt: 6.2, pitch: -1.5, yaw: .02, foc: 1.12, ex: 1.05 },
+    orbit: { alt: 1.14, hz: .6, yaw: .02, foc: 1, ex: 1 },
+    high:  { alt: 1.75, hz: .7, yaw: .12, foc: 1, ex: .8 },
+    sun:   { alt: 1.14, hz: .66, yaw: .36, foc: 1.05, ex: .85 },
+    low:   { alt: 1.08, hz: .82, yaw: -.1, foc: 1.1, ex: .6 },
+    rise:  { alt: 1.3, hz: .74, yaw: .5, foc: .95, ex: .9 }
+  };
+  let goal = 'orbit', cam = null, flash = 0;
+
+  // Geometry in planet radii. The camera sits on the ring's axis above the night side, so from
+  // low orbit the ring reads as an arc above the limb, and from far out as a full circle.
   const SUN = norm(sph(.52, -.48));
   const RING = { n: [0, 1, 0], r: 2.3, w: .0035 };
   const E1 = norm(sub(SUN, mul(RING.n, dot(SUN, RING.n)))), E2 = cross(RING.n, E1);
@@ -182,8 +196,8 @@ void main(){
   function ringAt(th) { return E1.map((e, i) => (e * Math.cos(th) + E2[i] * Math.sin(th)) * RING.r); }
 
   // Screen position (the shader's uv) of a world point, or null if behind the camera or the planet.
-  function project(pt, cam, aspect) {
-    const [pitch, yaw, foc] = cam;
+  function project(pt, view, aspect) {
+    const [pitch, yaw, foc, alt] = view, RO = [0, alt, 0];
     const fw = [Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch)];
     const rt = norm([-fw[2], 0, fw[0]]), up = cross(rt, fw);
     const v = sub(pt, RO), z = dot(v, fw), len = Math.hypot(...v);
@@ -195,15 +209,15 @@ void main(){
   }
 
   // How far the visible arc reaches on each side of the sun point, and where its far end is now.
-  function ringFrame(cam, aspect) {
+  function ringFrame(view, aspect) {
     let lo = 0, hi = 0;
     for (let i = -360; i <= 360; i++) {
       const th = i / 360 * Math.PI;
-      if (project(ringAt(th), cam, aspect)) { lo = Math.min(lo, th); hi = Math.max(hi, th); }
+      if (project(ringAt(th), view, aspect)) { lo = Math.min(lo, th); hi = Math.max(hi, th); }
     }
     const span = [Math.max(-lo, .05), Math.max(hi, .05)];
     const far = span[0] >= span[1] ? -span[0] : span[1];
-    const head = project(ringAt(far * p), cam, aspect);
+    const head = project(ringAt(far * p), view, aspect);
     const a = Math.min(1, p / .02) * (1 - Math.min(1, Math.max(0, (p - .97) / .03)));
     return { span, head: head ? [head[0], head[1], a] : [0, 0, 0] };
   }
@@ -224,14 +238,24 @@ void main(){
     gl.viewport(0, 0, cv.width, cv.height);
   }
 
-  // Camera: put the horizon at a chosen height on screen; portrait screens turn toward the sun.
-  // The page tells us that height (horizon()), so the planet sits in the gap the layout leaves for it.
-  function camera(w, h) {
-    const portrait = w / h < 1, foc = portrait ? .85 : 1;
-    const horizonFromTop = hz ?? (portrait ? .42 : .5);
-    const dip = Math.acos(1 / 1.14);
-    const pitch = -dip - Math.atan((.5 - horizonFromTop) / foc);
-    return [pitch + my * .012, (portrait ? .4 : .02) + mx * .035, foc];
+  // A pose as numbers for this screen. Portrait screens widen the lens and turn toward the sun.
+  function solve(name, w, h) {
+    const P = POSES[name] || POSES.orbit, aspect = w / h, portrait = aspect < 1;
+    const foc = P.foc * (portrait ? Math.max(.5, Math.min(.85, aspect * 1.25)) : 1);
+    const pitch = P.pitch ?? -Math.acos(1 / P.alt) - Math.atan((.5 - (portrait ? P.hz - .1 : P.hz)) / foc);
+    return { alt: P.alt, pitch, yaw: P.yaw + (portrait && P.pitch == null ? .35 : 0), foc, ex: P.ex };
+  }
+
+  // Glide toward the goal pose; distance changes in log space so the pull-out from orbit feels even.
+  function camera(dt) {
+    const g = solve(goal, cv.clientWidth, cv.clientHeight);
+    if (!cam || reduce) cam = { ...g };
+    const k = 1 - Math.exp(-dt * 1.7);
+    cam.alt = Math.exp(Math.log(cam.alt) + (Math.log(g.alt) - Math.log(cam.alt)) * k);
+    for (const key of ['pitch', 'yaw', 'foc', 'ex']) cam[key] += (g[key] - cam[key]) * k;
+    flash *= Math.exp(-dt * 2.6);
+    const moving = Math.abs(g.alt - cam.alt) + Math.abs(g.pitch - cam.pitch) + Math.abs(g.yaw - cam.yaw) + Math.abs(g.ex - cam.ex) > 2e-4;
+    return { c: [cam.pitch + my * .012, cam.yaw + mx * .035, cam.foc * (1 - .06 * flash), cam.alt], ex: cam.ex * (1 + 1.6 * flash), moving };
   }
 
   function frame(now) {
@@ -242,12 +266,14 @@ void main(){
     p += (target - p) * (reduce ? 1 : Math.min(1, dt * 2.4));
     mx += (tmx - mx) * Math.min(1, dt * 2);
     my += (tmy - my) * Math.min(1, dt * 2);
-    const [pitch, yaw, foc] = camera(cv.clientWidth, cv.clientHeight);
+    const C = camera(dt), [pitch, yaw, foc, alt] = C.c;
     gl.uniform2f(U.uR, cv.width, cv.height);
     gl.uniform1f(U.uT, time);
     gl.uniform1f(U.uP, p);
     gl.uniform3f(U.uCam, pitch, yaw, foc);
-    const rf = ringFrame([pitch, yaw, foc], cv.width / cv.height);
+    gl.uniform1f(U.uAlt, alt);
+    gl.uniform1f(U.uX, C.ex);
+    const rf = ringFrame(C.c, cv.width / cv.height);
     gl.uniform2fv(U.uRS, rf.span);
     gl.uniform3fv(U.uSp, rf.head);
     const t0 = performance.now();
@@ -255,8 +281,7 @@ void main(){
     // Drop resolution on slow devices: judge by the gap between frames.
     if (dt > .034) slow++;
     if (++frames === 45) { if (slow > 25 && quality > .45) { quality *= .8; size(); } frames = slow = 0; }
-    if (!reduce && onScreen) kick();
-    else if (Math.abs(target - p) > .001 && onScreen) kick();
+    if (onScreen && (!reduce || Math.abs(target - p) > .001 || C.moving || flash > .01)) kick();
     return t0;
   }
 
@@ -279,7 +304,7 @@ void main(){
       const loc = gl.getAttribLocation(pr, 'a');
       gl.enableVertexAttribArray(loc);
       gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-      for (const k of ['uR', 'uT', 'uP', 'uCam', 'uL', 'uRN', 'uRG', 'uE1', 'uRS', 'uSp']) U[k] = gl.getUniformLocation(pr, k);
+      for (const k of ['uR', 'uT', 'uP', 'uCam', 'uL', 'uRN', 'uRG', 'uE1', 'uRS', 'uSp', 'uAlt', 'uX']) U[k] = gl.getUniformLocation(pr, k);
       gl.uniform3fv(U.uL, SUN);
       gl.uniform3fv(U.uRN, RING.n);
       gl.uniform3f(U.uRG, RING.r, RING.w, 0);
@@ -308,8 +333,8 @@ void main(){
     kick();
   }
 
-  // Where the horizon should sit, as a fraction of the canvas height from the top.
-  function horizon(f) { hz = f; kick(); }
+  // Move the camera to a named pose. A flash brightens and pulls the lens for a moment.
+  function pose(name, withFlash) { goal = name in POSES ? name : 'orbit'; if (withFlash && !reduce) flash = 1; kick(); }
 
-  return { init, set, horizon };
+  return { init, set, pose, ok: () => !!gl };
 })();

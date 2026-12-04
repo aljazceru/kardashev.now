@@ -2,158 +2,203 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kardashev: the climb to Type I</title>
 <meta name="description" content="Where humanity stands on the Kardashev scale, what accelerates the climb, what holds it back, and where one person can move it. Every number from a primary source.">
-<meta name="theme-color" content="#03040a">
+<meta name="theme-color" content="#02030a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600&family=Inter:wght@400;500;600&family=Martian+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="nav" id="nav">
-  <a class="brand" href="#top" aria-label="Kardashev, back to top">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="lg" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#fff3dc"/><stop offset=".5" stop-color="#ffb65c"/><stop offset="1" stop-color="#c0571c"/></radialGradient></defs><circle cx="16" cy="16" r="6.5" fill="url(#lg)"/><ellipse cx="16" cy="16" rx="14" ry="5" transform="rotate(-22 16 16)" fill="none" stroke="#9fd6ff" stroke-width="1.3"/><circle cx="28.4" cy="11.6" r="1.7" fill="#fff"/></svg>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="shade" id="shade" aria-hidden="true"></div>
+
+<header class="hud" id="hud">
+  <a class="brand" href="#open">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="6" fill="#ffb65c"/><ellipse cx="16" cy="16" rx="14" ry="5" transform="rotate(-22 16 16)" fill="none" stroke="#9fd6ff" stroke-width="1.3"/></svg>
     <span>Kardashev</span>
   </a>
-  <nav class="links" aria-label="Sections">
-    <a href="#scale">Scale</a><a href="#instruments">Instruments</a><a href="#forces">Forces</a><a href="#gates">Gates</a><a href="#crew">Join</a><a href="#transmissions">Updates</a><a href="#frontier">Frontier</a>
-  </nav>
-  <a class="navcta" href="#crew">Find your post</a>
+  <div class="hud-w" title="Power of the civilization the planet shows, and its Kardashev score">
+    <span class="lbl">Planet below</span><b id="hudW">19.0 TW</b><span class="k" id="hudK">K 0.7279</span>
+  </div>
+  <div class="hud-r">
+    <span class="hud-t" id="hudT"></span><span class="hud-n" id="hudN"></span>
+    <button type="button" class="hbtn" id="btnSrc" title="Sources for this scene (N)">Sources</button>
+    <button type="button" class="hbtn" id="btnIdx" title="All scenes (O)">Index</button>
+    <button type="button" class="hbtn" id="btnRead" title="Read as one page (R)">Read</button>
+  </div>
 </header>
 
-<main id="top">
-<section class="hero" aria-labelledby="h1">
-  <canvas id="scene" aria-hidden="true"></canvas>
-  <div class="hero-sky">
-    <a class="pill" id="pill" href="#transmissions"></a>
-    <p class="pre" id="pre">At today's 1.4% a year, humanity reaches</p>
-    <h1 id="h1"><span class="t1">Type I in</span> <span class="yr" id="yr">2476</span></h1>
-    <p class="lede">We run on 19 terawatts. A Type I civilization commands 10<sup>16</sup> watts, 526 times more. One number decides when we get there: how fast we grow.</p>
+<main id="deck">
+
+<section class="scene s-open" id="open" data-title="Situation" data-pose="deep" data-beats="4">
+  <div class="stage stack">
+    <p class="kicker" data-b="0">Situation report · <span id="openDate"></span></p>
+    <h1 class="say xl" data-b="0">We run on 19 terawatts.</h1>
+    <p class="say l" data-b="1">A Type I civilization commands 10<sup>16</sup> watts.</p>
+    <p class="say l" data-b="2">That is <em>526</em> of us.</p>
+    <p class="say l" data-b="3">One number decides when we get there: how fast we grow.</p>
+    <p class="fine" data-b="1">Illustration: the planet at Type I. The ring stands for power that has left the ground.</p>
   </div>
-  <figure class="traj">
-    <figcaption><span>Kardashev score, next 500 years</span><span class="key"><i class="k-sel"></i>Your rate <i class="k-now"></i>Today's <i class="k-view"></i><span id="kView">Planet shows 2100</span></span></figcaption>
-    <div class="traj-fig"><svg id="traj" role="img" aria-label="Kardashev score over the next 500 years at different growth rates"></svg></div>
-    <p class="fine">Compound growth from 19.02 TW in 2025; K = (log<sub>10</sub>W − 6) / 10. Arithmetic, not a forecast.</p>
-  </figure>
-  <div class="hero-gap" id="heroGap" aria-hidden="true"></div>
-  <div class="ctl">
-    <div class="c-rate">
-      <div class="ctl-row"><label for="rate">Growth of world power</label><output id="rateOut" for="rate">1.4% a year</output></div>
-      <input id="rate" type="range" min="0.5" max="12" step="0.1" value="1.4">
-    </div>
-    <div class="chips" id="presets" role="group" aria-label="Preset growth rates"></div>
-    <div class="readout" id="readout" aria-live="polite"></div>
-    <div class="c-year"><span>Show the planet in</span><div class="seg" id="years" role="group" aria-label="Year shown on the planet"></div></div>
-    <p class="fine c-note">The planet is an illustration of the year shown: more light and a fuller orbital ring stand for more power.</p>
-  </div>
+  <p class="cue" data-b="0-0"><span>Scroll, swipe or press</span> <kbd>→</kbd></p>
 </section>
 
-<section class="band glow-gold" id="scale">
-  <div class="wrap">
-    <div class="head rv">
-      <h2>Type I is 526 of today's civilization.</h2>
-      <p>Each light is everything humanity runs today: 19.02 terawatts, averaged over 2025. The lit cells follow the growth rate and year chosen above.</p>
+<section class="scene s-clock" id="clock" data-title="The clock" data-pose="orbit" data-beats="3">
+  <div class="stage split">
+    <div class="clock-l">
+      <p class="pre" id="pre" data-b="0"></p>
+      <div class="year" data-b="0"><span id="yr">2476</span></div>
+      <p class="say m" data-b="1-1" id="clockLine"></p>
+      <p class="fine" data-b="0">Compound growth from 19.02 TW in 2025. K = (log<sub>10</sub>W − 6) / 10. Arithmetic, not a forecast.</p>
     </div>
-    <div class="cells-box glass rv">
-      <div class="cells" id="cells" role="img"></div>
-      <div class="cells-cap" id="cellsCap"></div>
-    </div>
-    <div class="readouts rv" id="readouts"></div>
-  </div>
-</section>
-
-<section class="band glow-blue" id="instruments">
-  <div class="wrap">
-    <div class="head rv">
-      <h2>Solar and launch are climbing. Fission is flat. Fusion has yet to make a watt.</h2>
-      <p>Four instruments set the slope of the climb. Each reading comes from a primary source, graded by how well it has been checked.</p>
-    </div>
-    <div class="gauges" id="gauges"></div>
-  </div>
-</section>
-
-<section class="band glow-red" id="forces">
-  <div class="wrap">
-    <div class="head rv">
-      <h2>The brakes are decisions, not physics.</h2>
-      <p>Reactors finished from 2015 to 2024 took 6.3 years on average in China and 21.5 in the United States. Everything slowing the climb below is a rule, a decision or a habit. All of it can be changed.</p>
-    </div>
-    <div class="race glass rv" id="race"></div>
-    <div class="forces">
-      <div class="col thrust"><h3 class="colh rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg>Thrust</h3><div id="thrust"></div></div>
-      <div class="col drag"><h3 class="colh rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg>Drag</h3><div id="drag"></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="band glow-gold" id="gates">
-  <div class="wrap gates-grid">
-    <div class="orbit rv"><svg id="orbit" role="img" aria-label="Three gates on the route from today to Type I"></svg></div>
-    <div>
-      <div class="head stack rv">
-        <h2>Three gates between 19 terawatts and Type I.</h2>
-        <p>Ranked by how much each one moves the growth rate of total power. The first binds today.</p>
+    <div class="clock-r panel" data-b="2">
+      <figure class="traj">
+        <figcaption><span>Kardashev score, next 500 years</span><span class="key"><i class="k-sel"></i>Your rate <i class="k-now"></i>Today's <i class="k-view"></i><span id="kView"></span></span></figcaption>
+        <div class="traj-fig"><svg id="traj" role="img" aria-label="Kardashev score over the next 500 years at different growth rates"></svg></div>
+      </figure>
+      <div class="ctl">
+        <div class="ctl-row"><label for="rate">Growth of world power</label><output id="rateOut" for="rate"></output></div>
+        <input id="rate" type="range" min="0.5" max="12" step="0.1" value="1.4">
+        <div class="chips" id="presets" role="group" aria-label="Preset growth rates"></div>
+        <div class="c-year"><span>Planet shows</span><div class="seg" id="years" role="group" aria-label="Year shown on the planet"></div></div>
+        <div class="readout" id="readout" aria-live="polite"></div>
       </div>
-      <ol class="gate-list" id="gateList"></ol>
     </div>
   </div>
 </section>
 
-<section class="band glow-blue" id="crew">
-  <div class="wrap">
-    <div class="head rv">
-      <h2>One person can't add a terawatt. One person can fill the job that stops one.</h2>
-      <p>Pick what you bring. Every post below hits a measured bottleneck in the research, with an honest timescale.</p>
-    </div>
-    <div class="roles rv" id="roles" role="group" aria-label="What you bring"></div>
-    <div class="briefs" id="briefs" aria-live="polite"></div>
-    <div class="offcourse rv"><h3>Off course</h3><ul id="avoid"></ul></div>
+<section class="scene s-cells" id="lights" data-title="526 lights" data-pose="high" data-beats="3">
+  <div class="stage stack wide">
+    <h2 class="say l" data-b="0">Type I is 526 of today's civilization.</h2>
+    <p class="sub" data-b="0">Each light is everything humanity runs today: 19.02 terawatts, averaged over 2025.</p>
+    <div class="cells-box" data-b="0"><div class="cells" id="cells" role="img"></div></div>
+    <p class="cells-cap" id="cellsCap" data-b="1"></p>
+    <div class="readouts" id="readouts" data-b="2"></div>
   </div>
 </section>
 
-<section class="band glow-gold" id="transmissions">
-  <div class="wrap trans-grid">
+<section class="scene s-inst" id="instruments" data-title="Instruments" data-pose="sun">
+  <div class="stage layered wide">
+    <div class="intro" data-b="0-0"><h2 class="say l">Four instruments set the slope of the climb.</h2><p class="sub">Solar and launch are climbing. Fission is flat. Fusion has yet to make a watt.</p></div>
+    <div class="slides" id="gauges"></div>
+  </div>
+</section>
+
+<section class="scene s-race" id="race" data-title="Build clock" data-pose="low" data-beats="3">
+  <div class="stage stack wide">
+    <h2 class="say l" data-b="0">Same machine. Different clocks.</h2>
+    <p class="sub" data-b="0" id="raceSub"></p>
+    <div class="race" id="raceBox" data-b="1"></div>
+    <p class="say m" data-b="2">Everything slowing the climb is a rule, a decision or a habit. All of it can be changed.</p>
+  </div>
+</section>
+
+<section class="scene s-force s-drag" id="brakes" data-title="Brakes" data-pose="low">
+  <div class="stage layered wide">
+    <div class="intro" data-b="0-0"><h2 class="say l">The brakes are decisions, not physics.</h2><p class="sub">What has held the climb back, measured.</p></div>
+    <div class="slides" id="drag"></div>
+  </div>
+</section>
+
+<section class="scene s-force s-thrust" id="thrust" data-title="Thrust" data-pose="orbit">
+  <div class="stage layered wide">
+    <div class="intro" data-b="0-0"><h2 class="say l">And the engines that already work.</h2><p class="sub">What is pushing the climb forward, measured.</p></div>
+    <div class="slides" id="thrustSlides"></div>
+  </div>
+</section>
+
+<section class="scene s-gates" id="gates" data-title="Three gates" data-pose="high">
+  <div class="stage stack wide">
+    <h2 class="say l" data-b="0">Three gates between 19 terawatts and Type I.</h2>
+    <p class="sub" data-b="0">Ranked by how much each moves the growth rate of total power. The first binds today.</p>
+    <svg class="route" id="route" aria-hidden="true" data-b="0"></svg>
+    <div class="slides" id="gateSlides"></div>
+  </div>
+</section>
+
+<section class="scene s-you" id="you" data-title="Your post" data-pose="orbit" data-beats="3">
+  <div class="stage stack wide">
+    <h2 class="say l" data-b="0">One person can't add a terawatt.</h2>
+    <p class="say l dim2" data-b="0">One person can fill the job that stops one.</p>
+    <div class="roles" id="roles" role="group" aria-label="What you bring" data-b="1"></div>
+    <div class="briefs" id="briefs" aria-live="polite" data-b="1"></div>
+    <div class="offcourse" data-b="2"><h3>Off course</h3><ul id="avoid"></ul></div>
+  </div>
+</section>
+
+<section class="scene s-wire" id="wire" data-title="Transmissions" data-pose="sun" data-beats="2">
+  <div class="stage split">
     <div>
-      <div class="head stack rv">
-        <h2>Transmissions from the research.</h2>
-        <p>The research is rewritten every session against primary sources, and this site is rebuilt from it.</p>
-      </div>
+      <p class="kicker" data-b="0">Latest transmission · <span id="wireDate"></span></p>
+      <h2 class="say l" data-b="0" id="wireTitle"></h2>
+      <p class="sub" data-b="0" id="wireSum"></p>
+      <ul class="wire-b" id="wireBul" data-b="0"></ul>
+      <p class="fine" data-b="0" id="wireStat"></p>
+    </div>
+    <div class="panel scroll" data-b="1">
+      <h3 class="ph">On the watch list</h3>
+      <div id="watch"></div>
+      <h3 class="ph">Earlier sessions</h3>
       <ol class="feed" id="feed"></ol>
-      <button class="more" id="feedMore" type="button" hidden></button>
     </div>
-    <aside class="watch glass rv"><h3>On the watch list</h3><div id="watch"></div></aside>
   </div>
 </section>
 
-<section class="band glow-blue" id="frontier">
-  <div class="wrap">
-    <div class="head rv">
-      <h2>Uncharted: the questions that would change the plan.</h2>
-      <p>Each star is an open question in the research. A charted star has an answer backed by primary sources. Bring a source and chart one.</p>
+<section class="scene s-frontier" id="frontier" data-title="Uncharted" data-pose="deep" data-beats="2">
+  <div class="stage split">
+    <div>
+      <h2 class="say l" data-b="0" id="qHead"></h2>
+      <p class="sub" data-b="0">Each one is an open question in the research. Answer one with a primary source and the plan changes.</p>
+      <p class="fine" data-b="0" id="qDone"></p>
     </div>
-    <div class="sky glass rv"><svg id="stars" role="img" aria-label="Open research questions drawn as a star chart"></svg></div>
-    <ol class="qlist" id="qlist"></ol>
-    <details class="charted" id="charted"><summary id="chartedSum"></summary><ol class="qlist" id="qdone"></ol></details>
+    <ol class="qlist panel scroll" id="qlist" data-b="1"></ol>
   </div>
 </section>
+
+<section class="scene s-end" id="end" data-title="Faster" data-pose="deep" data-beats="2">
+  <div class="stage stack center">
+    <h2 class="say xl" data-b="0">More power, sooner.</h2>
+    <p class="say m dim2" data-b="0" id="endLine"></p>
+    <div class="endgrid" data-b="1">
+      <div><h3>Signal strength</h3><ul class="legend" id="legend"></ul></div>
+      <div><h3>How this works</h3><p id="built"></p>
+        <div class="btns"><a class="cta" href="#open">Start again</a><a class="cta ghost" href="#you/1">Find your post</a><button type="button" class="cta ghost" id="endRead">Read as one page</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
 
-<footer class="foot">
-  <div class="wrap foot-grid">
-    <div>
-      <p class="foot-big">More power, sooner.</p>
-      <p>Every figure on this site comes from a primary source read by the research and carries a signal strength that says how well it has been checked. Nothing is from memory.</p>
-      <a class="navcta" href="#top">Back to the climb</a>
-    </div>
-    <div>
-      <h3>Signal strength</h3>
-      <ul class="legend" id="legend"></ul>
-    </div>
-  </div>
-  <p class="wrap fine" id="built"></p>
-</footer>
+<nav class="rail" id="rail" aria-label="Scenes"></nav>
+
+<div class="overlay" id="index" hidden>
+  <div class="ov-head"><h2>Index</h2><button type="button" class="hbtn" data-close>Close <kbd>Esc</kbd></button></div>
+  <ol class="ov-grid" id="ovGrid"></ol>
+</div>
+
+<aside class="drawer" id="sources" hidden aria-label="Sources">
+  <div class="ov-head"><h2 id="srcHead">Sources</h2><button type="button" class="hbtn" data-close>Close <kbd>Esc</kbd></button></div>
+  <ul class="srcs" id="srcList"></ul>
+</aside>
+
+<div class="overlay help" id="help" hidden>
+  <div class="ov-head"><h2>Keys</h2><button type="button" class="hbtn" data-close>Close <kbd>Esc</kbd></button></div>
+  <dl class="keys">
+    <dt><kbd>→</kbd> <kbd>Space</kbd> <kbd>↓</kbd></dt><dd>Next</dd>
+    <dt><kbd>←</kbd> <kbd>↑</kbd></dt><dd>Back</dd>
+    <dt><kbd>Home</kbd> <kbd>End</kbd></dt><dd>First and last scene</dd>
+    <dt><kbd>1</kbd> to <kbd>9</kbd></dt><dd>Jump to a scene</dd>
+    <dt><kbd>O</kbd></dt><dd>Index of scenes</dd>
+    <dt><kbd>N</kbd></dt><dd>Sources for this scene</dd>
+    <dt><kbd>R</kbd></dt><dd>Read as one page, or back to the briefing</dd>
+    <dt><kbd>?</kbd></dt><dd>This list</dd>
+  </dl>
+</div>
+
+<noscript><p class="nojs">The figures on this page are written in by a script from the research data. Turn on JavaScript to see them.</p></noscript>
 
 <script src="data.js"></script>
 <script src="scene.js"></script>
