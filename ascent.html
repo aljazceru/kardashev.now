@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ascent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: a magazine feature about a climb; confident, plain, optimistic about what more power buys.
+   IDEA: an expedition altitude profile: the route to Type I drawn as climbs at different slopes.
+   PICTURE: an interactive chart of K against years; drag the growth rate and watch the summit date move.
+   COLOUR and TYPE: sun yellow field, black ink, ultramarine accent. Instrument Serif display, Inter text.
+   LAYOUT: full-bleed yellow hero with the chart at its heart; then long editorial sections with hanging figures. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101010);--ink:light-dark(#111111,#f4f1e8);--mut:light-dark(#555555,#a9a598);--sun:light-dark(#ffd23f,#ffd23f);--sunink:#111;--blue:light-dark(#2a3cf5,#8c99ff);--line:light-dark(#e3e3e3,#2a2a2a);--red:light-dark(#d1241a,#ff6b5e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue);text-underline-offset:3px}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.4vw,52px)}h2{font-size:clamp(32px,4vw,46px)}h3{font-size:19px;line-height:1.3;margin:0;font-weight:600}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+nav.top{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;justify-content:space-between;padding:14px max(5vw,16px);background:var(--sun);color:var(--sunink);font-size:15px}
+nav.top b{font-family:"Instrument Serif",serif;font-size:24px;font-weight:400}nav.top div{display:flex;flex-wrap:wrap;gap:4px 18px}nav.top a{color:var(--sunink);text-decoration:none}
+.hero{background:var(--sun);color:var(--sunink);padding-top:12px}
+.hero .lede{max-width:62ch;font-size:18px;margin:16px 0 0}
+.fig{position:relative;min-height:380px;margin-top:28px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 28px;align-items:center;margin-top:18px;background:#fff6cf;border-radius:10px;padding:16px 20px}
+.ctl label{font-weight:600}.ctl input{width:100%;accent-color:#111;height:44px}
+.res{grid-row:1/3;grid-column:2;text-align:right}.res .y{font-family:"Instrument Serif",serif;font-size:clamp(44px,6vw,72px);line-height:1}.res small{display:block;font-size:14px}
+.presets{display:flex;flex-wrap:wrap;gap:8px}.presets button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid #111;background:transparent;color:#111;cursor:pointer}
+.presets button[aria-pressed=true]{background:#111;color:var(--sun)}button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.note{font-size:13px;margin-top:10px;color:#3d3a2c}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:28px}
+.stat .v{font-family:"Instrument Serif",serif;font-size:clamp(40px,5vw,60px);line-height:1}.stat p{margin:8px 0 0;color:var(--mut);font-size:15px}
+.intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:end}.intro p{margin:0;color:var(--mut);max-width:62ch}
+.items{margin-top:28px;border-top:2px solid var(--ink)}
+.item{display:grid;grid-template-columns:minmax(120px,2fr) minmax(0,7fr) minmax(0,3fr);gap:8px 28px;padding:22px 0;border-bottom:1px solid var(--line)}
+.item .m{font-family:"Instrument Serif",serif;font-size:clamp(32px,3.6vw,44px);line-height:1;white-space:nowrap}
+.lift .m{color:var(--blue)}.drag .m{color:var(--red)}
+.item p{margin:6px 0 0;color:var(--mut)}.item .src{font-size:14px;color:var(--mut);display:flex;flex-direction:column;gap:4px}
+.g{display:inline-block;font-size:13px;border-radius:12px;padding:1px 10px;background:light-dark(#f1f1f1,#222);color:var(--ink);width:max-content}
+.g.checked{background:var(--ink);color:var(--bg)}.g.claim{background:var(--sun);color:#111}
+.gates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px;counter-reset:g}
+.gate{border-top:6px solid var(--ink);padding-top:16px}.gate .n{font-family:"Instrument Serif",serif;font-size:64px;line-height:.9}.gate p{color:var(--mut);margin:10px 0 0}
+.solo{background:var(--ink);color:var(--bg)}.solo .intro p{color:light-dark(#bdbdbd,#555)}
+.acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:0 40px;margin-top:28px}
+.act{padding:20px 0;border-top:1px solid light-dark(#333,#ccc)}.act .who{font-size:14px;color:var(--sun);color:light-dark(var(--sun),#8a6d00)}
+.act h3{margin:6px 0}.act p{margin:0;color:light-dark(#cfcfcf,#444);font-size:16px}.act .f{margin-top:10px;font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.act a{color:light-dark(#b9c1ff,#2a3cf5)}
+.no{margin-top:32px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px}.no ul{margin:0;padding-left:20px;color:light-dark(#cfcfcf,#444)}.no li{padding:4px 0}
+.news{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;margin-top:28px}
+.entry{padding:18px 0;border-top:1px solid var(--line)}.entry time{font-size:14px;color:var(--mut)}.entry p{margin:6px 0 0;color:var(--mut)}
+aside.watch{background:light-dark(#fff6cf,#1d1a0c);border-radius:10px;padding:22px}aside.watch h3{margin-bottom:8px}
+aside.watch div{padding:10px 0;border-top:1px solid light-dark(#efe2a6,#3a3417);font-size:15px}aside.watch time{display:block;font-size:13px;color:var(--mut)}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.intro,.news,.no{grid-template-columns:minmax(0,1fr)}.gates{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.item{grid-template-columns:minmax(0,1fr)}.ctl{grid-template-columns:minmax(0,1fr)}.res{grid-row:auto;grid-column:auto;text-align:left}.fig{min-height:300px}}
+@media(prefers-reduced-motion:no-preference){#sel{transition:d .3s}}
+</style>
+</head>
+<body>
+<nav class="top"><b>The Ascent</b><div><a href="#stand">Where we stand</a><a href="#lift">What lifts us</a><a href="#drag">What holds us</a><a href="#you">What you can do</a><a href="#new">New</a></div></nav>
+<header class="band hero"><div class="wrap">
+ <h1 id="title">At today's pace we reach Type I in 2476. Choose a steeper climb.</h1>
+ <p class="lede">Civilization runs on about 19 terawatts and adds 1.4% a year. A Type I civilization commands 10<sup>16</sup> watts. The only number that decides when we get there is the growth rate.</p>
+ <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Kardashev score over time at different growth rates"></svg></div>
+ <div class="ctl">
+  <label for="r">Growth rate of world power: <span id="rl"></span> a year</label>
+  <div class="res"><div class="y" id="ry">2476</div><small id="rs"></small></div>
+  <input id="r" type="range" min="0.5" max="12" step="0.1" value="1.4">
+  <div class="presets" id="pre"></div>
+ </div>
+ <p class="note">Arithmetic, not a forecast: compound growth from 19.02 TW in 2025 to 10<sup>16</sup> W, K = (log10 W − 6) / 10.</p>
+</div></header>
+
+<main>
+<section class="band" id="stand"><div class="wrap">
+ <div class="intro"><h2>Where we stand</h2><p id="standp"></p></div>
+ <div class="stats" id="stats"></div>
+</div></section>
+
+<section class="band" id="lift" style="padding-top:0"><div class="wrap">
+ <div class="intro"><h2>What lifts us</h2><p>The build rates, records and capacities that are adding watts or clearing the way to them.</p></div>
+ <div class="items lift" id="help"></div>
+</div></section>
+
+<section class="band" id="drag" style="padding-top:0"><div class="wrap">
+ <div class="intro"><h2>What holds us down</h2><p>Every one of these is a rule, a decision or a habit. None of them is physics. All of them can be changed.</p></div>
+ <div class="items drag" id="hurt"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+ <div class="intro"><h2>Three gates on the route</h2><p>The research ranks them by how much they move the growth rate of total watts.</p></div>
+ <div class="gates" id="gates"></div>
+</div></section>
+
+<section class="band solo" id="you"><div class="wrap">
+ <div class="intro"><h2>What one person can do</h2><p>One person does not add a terawatt. A person adds a skill, a company or capital into the bottleneck that does. These are the places the research says a single person moves the slope.</p></div>
+ <div class="acts" id="acts"></div>
+ <div class="no"><h3>Not on the route</h3><ul id="avoid"></ul></div>
+</div></section>
+
+<section class="band" id="new"><div class="wrap">
+ <div class="intro"><h2>New in the research</h2><p>The research is a living wiki, rewritten every session against primary sources. This page is rebuilt from it.</p></div>
+ <div class="news"><div id="log"></div><aside class="watch"><h3>On the watch list</h3><div id="watch"></div></aside></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap" id="foot"></div></footer>
+
+<script src="data.js"></script>
+<script>
+{
+const D=window.KDATA,H=D.headline,$=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const GR={checked:'Verified',extract:'Extract',scan:'Scan note',claim:'Company claim',derived:'Derived'};
+const src=i=>`<span class="src">${i.grade?`<span class="g ${esc(i.grade)}">${GR[i.grade]||esc(i.grade)}</span>`:''}${i.url?`<a href="${esc(i.url)}" rel="noopener">Primary source</a>`:''}${i.page?`<span>${D.wiki_base?`<a href="${esc(D.wiki_base+i.page)}">`:''}${esc(i.page.split('/').pop())}${D.wiki_base?'</a>':''}</span>`:''}</span>`;
+const P0=H.tw*1e12,Y0=+(H.year||2025),T1=H.type1_w;
+const yrs=r=>Math.log(T1/P0)/Math.log(1+r/100);
+const K=(r,t)=>(Math.log10(P0*Math.pow(1+r/100,t))-6)/10;
+let rate=H.growth;
+const svg=$('svg');
+const draw=()=>{
+ const W=svg.clientWidth,Hh=svg.clientHeight,narrow=W<520,l=narrow?36:52,b=34,t=16,rr=12;
+ const span=500,kmin=0.7,x=v=>l+(v/span)*(W-l-rr),y=k=>t+(1-(Math.min(k,1)-kmin)/(1-kmin))*(Hh-t-b);
+ let s='';
+ for(let k=0.7;k<=1.0001;k+=0.05)s+=`<line x1="${l}" x2="${W-rr}" y1="${y(k)}" y2="${y(k)}" stroke="#111" stroke-opacity="${Math.abs(k-1)<1e-6?.9:.15}" ${Math.abs(k-1)<1e-6?'stroke-dasharray="6 5"':''}/><text x="${l-8}" y="${y(k)+5}" text-anchor="end" font-size="13" fill="#111">${k.toFixed(2)}</text>`;
+ s+=`<text x="${W-rr}" y="${y(1)-8}" text-anchor="end" font-size="14" fill="#111" font-weight="600">Type I, 10¹⁶ W</text>`;
+ for(let v=0;v<=span;v+=narrow?100:50)s+=`<text x="${x(v)}" y="${Hh-10}" text-anchor="middle" font-size="13" fill="#111">${Y0+v}</text>`;
+ const path=r=>{let d='';for(let v=0;v<=span;v+=2){const k=K(r,v);d+=(v?'L':'M')+x(v).toFixed(1)+' '+y(k).toFixed(1);if(k>=1)break}return d};
+ [3,5,7,10].forEach(r=>{s+=`<path d="${path(r)}" fill="none" stroke="#111" stroke-opacity=".18" stroke-width="1.5"/>`;if(!narrow||r===10)s+=`<text x="${x(yrs(r))}" y="${y(1)-8}" text-anchor="middle" font-size="12" fill="#111" fill-opacity=".6">${r}%</text>`});
+ s+=`<path d="${path(H.growth)}" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="2 4"/>`;
+ s+=`<path id="sel" d="${path(rate)}" fill="none" stroke="#2a3cf5" stroke-width="4" stroke-linecap="round"/>`;
+ const ya=yrs(rate);if(ya<=span){s+=`<circle cx="${x(ya)}" cy="${y(1)}" r="8" fill="#2a3cf5" stroke="#ffd23f" stroke-width="3"/>`}
+ s+=`<circle cx="${x(0)}" cy="${y(H.k)}" r="6" fill="#111"/><text x="${x(0)+12}" y="${y(H.k)+20}" font-size="14" fill="#111">Today, K ${H.k.toFixed(3)}</text>`;
+ svg.innerHTML=s;};
+const set=r=>{rate=r;$('r').value=r;const ya=yrs(r),dbl=Math.log(2)/Math.log(1+r/100);
+ $('rl').textContent=r.toFixed(1)+'%';$('ry').textContent=Math.round(Y0+ya);
+ $('rs').textContent=`Type I in ${Math.round(ya)} years. Power doubles every ${dbl.toFixed(dbl<10?1:0)} years.`;
+ $('title').textContent=Math.abs(r-H.growth)<.05?`At today's pace we reach Type I in ${Math.round(Y0+ya)}. Choose a steeper climb.`:`At ${r.toFixed(1)}% a year we reach Type I in ${Math.round(Y0+ya)}.`;
+ [...$('pre').children].forEach(b=>b.setAttribute('aria-pressed',Math.abs(+b.dataset.r-r)<.05));draw();};
+$('pre').innerHTML=D.rates.map(p=>`<button data-r="${p.rate}">${p.rate}%${p.label?' · '+esc(p.label):''}</button>`).join('');
+$('pre').addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(+b.dataset.r)});
+$('r').addEventListener('input',e=>set(+e.target.value));
+const ro=new ResizeObserver(draw);ro.observe(svg);set(rate);
+$('standp').innerHTML=`Measured as average power from world total energy supply in ${esc(H.year)}. Moving K by 0.01 takes about +${esc(H.k_step_tw)} TW, a quarter more than everything we run today. <a href="${esc(H.source)}" rel="noopener">Energy Institute Statistical Review 2026</a>.`;
+$('stats').innerHTML=[[H.tw+' TW','Average power used by civilization'],[H.k.toFixed(3),'Kardashev score'],[H.growth+'%','Growth a year, 2015 to 2025'],[H.elec_tw+' TW','Electricity, growing '+H.elec_growth+'% a year']].map(([v,p])=>`<div class="stat"><div class="v">${esc(v)}</div><p>${esc(p)}</p></div>`).join('');
+const items=a=>a.map(i=>`<div class="item"><div class="m">${esc(i.metric)}</div><div><h3>${esc(i.title)}</h3><p>${esc(i.body)}</p></div>${src(i)}</div>`).join('');
+$('help').innerHTML=items(D.helping);$('hurt').innerHTML=items(D.hurting);
+$('gates').innerHTML=D.bottlenecks.map(b=>`<div class="gate"><div class="n">${esc(b.rank)}</div><h3>${esc(b.title)}</h3><p>${esc(b.body)}</p></div>`).join('');
+$('acts').innerHTML=D.actions.map(a=>`<div class="act"><div class="who">${esc(a.label)}</div><h3>${esc(a.title)}</h3><p>${esc(a.body)}</p><div class="f"><span>${esc(a.fact)}</span>${a.url?`<a href="${esc(a.url)}" rel="noopener">Start here</a>`:`<span>${esc(a.page)}</span>`}</div></div>`).join('');
+$('avoid').innerHTML=D.avoid.map(t=>`<li>${esc(t)}</li>`).join('');
+$('log').innerHTML=D.log.map(l=>`<div class="entry"><time>${esc(l.date)}</time><h3>${esc(l.title.replace(/^\d{4}-\d\d-\d\d\s*[—-]\s*/,''))}</h3><p>${esc(l.summary)}</p></div>`).join('');
+$('watch').innerHTML=D.watch.map(w=>`<div><time>${esc(w.date)}</time>${esc(w.text)}</div>`).join('');
+$('foot').textContent=`Rebuilt ${D.built} from ${D.pages.length} research pages and ${D.log.length} session logs. Every figure links to the primary source it was read from.`;
+}
+</script>
+</body>
+</html>

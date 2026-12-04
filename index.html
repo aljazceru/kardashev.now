@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four site designs</title>
+<style>
+/* VOICE: a plain review sheet for choosing a direction.
+   IDEA: a contact sheet of four proofs.
+   PICTURE: each design shown live in a frame at reduced scale.
+   COLOUR and TYPE: neutral white and black so the proofs carry the colour. System sans.
+   LAYOUT: two-by-two grid of live previews with a one-line brief under each. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#eee);--mut:light-dark(#666,#999);--line:light-dark(#ddd,#333)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0;text-wrap:balance}p{color:var(--mut);max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:24px}
+.card a.f{display:block;position:relative;aspect-ratio:16/11;overflow:hidden;border:1px solid var(--line);border-radius:6px;background:#eee}
+.card iframe{position:absolute;top:0;left:0;width:1280px;height:880px;border:0;transform-origin:0 0;pointer-events:none}
+.card h2{font-size:20px;margin:14px 0 4px}.card p{margin:0;font-size:15px}
+.card .o{display:inline-flex;min-height:44px;align-items:center;font-weight:600;color:var(--ink)}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main class="band"><div class="wrap">
+<h1>Four directions for the Kardashev site</h1>
+<p>All four read the same data file, built from the research wiki by site/build.py, so every new session's findings show up in whichever design is chosen. Open each one full size.</p>
+<div class="grid" id="g"></div>
+</div></main>
+<script>
+{
+const D=[
+ ['sitrep.html','1. Sitrep','A control-room status board. Master K readout, telemetry strips with alarm lights, bottleneck board, and a role switcher. For people who want the state of play in ten seconds.'],
+ ['ascent.html','2. The Ascent','An editorial long read built around one interactive chart: drag the growth rate and watch the year we reach Type I move from 2476 toward this century.'],
+ ['field-manual.html','3. Field Manual','Activation first. A reactor crew drawn as dots with the scarce trades lit orange, then a role picker that hands each visitor concrete posts and first steps.'],
+ ['ledger.html','4. Power Ledger','Verify, don\'t trust. Findings as credits and debits with receipts, research sessions as blocks, open questions as the mempool, and the 2025 energy balance as a waterfall.']];
+const g=document.getElementById('g');
+g.innerHTML=D.map(([h,t,p])=>`<div class="card"><a class="f" href="${h}" aria-label="Open ${t}"><iframe src="${h}" loading="lazy" tabindex="-1" title="${t} preview"></iframe></a><h2>${t}</h2><p>${p}</p><a class="o" href="${h}">Open full size</a></div>`).join('');
+const fit=()=>g.querySelectorAll('.f').forEach(f=>{f.querySelector('iframe').style.transform=`scale(${f.clientWidth/1280})`});
+const ro=new ResizeObserver(fit);ro.observe(g);
+}
+</script>
+</body>
+</html>

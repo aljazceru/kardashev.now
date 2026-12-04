@@ -1,0 +1,359 @@
+{
+ "_note": "Hand-curated site content. Every item carries a source URL or a repo path and an evidence grade. Grades: checked (re-read primary source), extract (deep-dive extract, quote in raw/deep), scan (horizon-scan note, not re-read), claim (company claim), derived (arithmetic on checked numbers). Run site/build.py after editing; it merges this file with what it reads from wiki/ into site/data.js.",
+ "wiki_base": "",
+ "site_name": "Kardashev Sitrep",
+ "headline": {
+  "tw": 19.02,
+  "k": 0.7279,
+  "growth": 1.4,
+  "growth_label": "per year, 2015-2025",
+  "type1_w": 1e+16,
+  "years_at_current": 451,
+  "elec_tw": 3.67,
+  "elec_growth": 2.8,
+  "k_step_tw": 4.9,
+  "source": "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf",
+  "page": "wiki/pages/k-score.md"
+ },
+ "rates": [
+  {
+   "rate": 1.4,
+   "years": 451,
+   "doubling": 50,
+   "label": "Today"
+  },
+  {
+   "rate": 3,
+   "years": 212,
+   "doubling": 23,
+   "label": "Electricity pace"
+  },
+  {
+   "rate": 5,
+   "years": 128,
+   "doubling": 14,
+   "label": ""
+  },
+  {
+   "rate": 7,
+   "years": 93,
+   "doubling": 10,
+   "label": "Within a lifetime"
+  },
+  {
+   "rate": 10,
+   "years": 66,
+   "doubling": 7,
+   "label": ""
+  }
+ ],
+ "gauges": [
+  {
+   "id": "nuclear",
+   "name": "Nuclear net build",
+   "now": 0.06,
+   "now_label": "~0 GW/yr net (2025)",
+   "need": 26,
+   "need_label": "26 GW/yr IAEA high case",
+   "unit": "GW/yr",
+   "status": "red",
+   "note": "2,956 MWe connected and 2.9 GWe retired in 2025. Recent five-year average of new capacity was 5.9 GW/yr.",
+   "grade": "checked",
+   "url": "https://www-pub.iaea.org/MTCD/Publications/PDF/RDS-2_46web.pdf",
+   "page": "wiki/pages/critical-path.md"
+  },
+  {
+   "id": "solar",
+   "name": "Solar additions",
+   "now": 647,
+   "now_label": "647 GW DC added in 2025",
+   "need": null,
+   "need_label": "~113 GW average power per year",
+   "unit": "GW",
+   "status": "green",
+   "note": "Record year, 11% above 2024. Much of it displaces existing generation instead of stacking on top of it.",
+   "grade": "extract",
+   "url": "https://ember-energy.org/latest-insights/global-electricity-review-2026/2025-in-review",
+   "page": "wiki/pages/deep-dive-2026-12-03.md"
+  },
+  {
+   "id": "launch",
+   "name": "Mass to orbit",
+   "now": 3194,
+   "now_label": "3,194 t in 2025",
+   "need": 5900,
+   "need_label": "5,900 t: one NASA 2 GW space-solar design",
+   "unit": "t/yr",
+   "status": "amber",
+   "note": "329 orbital attempts in 2025, a record. Cadence is real; space-solar watts are not yet.",
+   "grade": "scan",
+   "url": "https://planet4589.org/space/stats/out/msatannual.txt",
+   "page": "wiki/pages/approaches-space-industry.md"
+  },
+  {
+   "id": "fusion",
+   "name": "Fusion grid power",
+   "now": 0,
+   "now_label": "0 W electrical",
+   "need": null,
+   "need_label": "Earliest independent case ~2040",
+   "unit": "W",
+   "status": "red",
+   "note": "$4.48bn raised in the year to July 2026, $14.24bn since 2021. Funding is not watts. ITER will not produce electricity.",
+   "grade": "checked",
+   "url": "https://www.iter.org/faqs",
+   "page": "wiki/pages/approaches-fusion.md"
+  }
+ ],
+ "helping": [
+  {
+   "title": "China builds reactors in a mean 6.3 years",
+   "body": "37 units completed 2015-2024, first concrete to grid. Batches of 6 to 10 identical units keep one crew loaded. This is the proof that fission can be built fast.",
+   "metric": "6.3 yr",
+   "grade": "checked",
+   "url": "https://www.worldnuclearreport.org/World-Nuclear-Industry-Status-Report-2025-HTML-version",
+   "page": "wiki/pages/fission-factory-crew.md"
+  },
+  {
+   "title": "Solar added a record 647 GW",
+   "body": "The slope that is actually moving. Non-hydro renewables were the largest generation adder in 2025, +861 TWh.",
+   "metric": "647 GW",
+   "grade": "extract",
+   "url": "https://ember-energy.org/latest-insights/global-electricity-review-2026/2025-in-review",
+   "page": "wiki/pages/approaches-other-throughput.md"
+  },
+  {
+   "title": "Launch cadence hit a record",
+   "body": "329 orbital attempts and 3,194 t of payload in 2025. Reuse is what raised mass to orbit.",
+   "metric": "329",
+   "grade": "scan",
+   "url": "https://planet4589.org/space/stats/out/tab1a.txt",
+   "page": "wiki/pages/approaches-space-industry.md"
+  },
+  {
+   "title": "Forging capacity is not the limit",
+   "body": "World capacity for ingots over 500 t can already supply 30 large reactors a year. The factory is ready; the orders are not.",
+   "metric": "30/yr",
+   "grade": "checked",
+   "url": "https://iea.blob.core.windows.net/assets/b6a6fc8c-c62e-411d-a15c-bf211ccc06f3/ThePathtoaNewEraforNuclearEnergy.pdf",
+   "page": "wiki/pages/fission-factory-crew.md"
+  },
+  {
+   "title": "20 tesla HTS magnet",
+   "body": "CFS and MIT reached 20 T in a large-bore high-temperature superconducting magnet in 2021. That removed the magnet uncertainty for compact tokamaks.",
+   "metric": "20 T",
+   "grade": "scan",
+   "url": "https://news.mit.edu/2021/MIT-CFS-major-advance-toward-fusion-energy-0908",
+   "page": "wiki/pages/approaches-fusion.md"
+  },
+  {
+   "title": "US enrichment commitment",
+   "body": "DOE committed $2.7bn over ten years, announced January 2026, to expand US enrichment. Unlocks advanced designs, not the next ordinary reactors.",
+   "metric": "$2.7bn",
+   "grade": "checked",
+   "url": "https://world-nuclear.org/information-library/nuclear-fuel-cycle/conversion-enrichment-and-fabrication/high-assay-low-enriched-uranium-haleu",
+   "page": "wiki/pages/where-to-point-people.md"
+  }
+ ],
+ "hurting": [
+  {
+   "title": "Nuclear net build is about zero",
+   "body": "377.1 GWe operable at end 2025 versus 360.5 GWe in 2015. In 2025, connections and retirements cancelled out.",
+   "metric": "+1.7 GW/yr",
+   "grade": "checked",
+   "url": "https://www-pub.iaea.org/MTCD/Publications/PDF/RDS-2_46web.pdf",
+   "page": "wiki/pages/critical-path.md"
+  },
+  {
+   "title": "The West stopped starting reactors",
+   "body": "All 40 construction starts from 2020 through 2024 were by the Chinese or Russian industries. 44 of 45 to mid-2025.",
+   "metric": "0 of 40",
+   "grade": "checked",
+   "url": "https://www.worldnuclearreport.org/World-Nuclear-Industry-Status-Report-2025-HTML-version",
+   "page": "wiki/pages/deep-dive-2026-12-03.md"
+  },
+  {
+   "title": "US build times: 21.5 years mean",
+   "body": "Three US units completed 2015-2024. France: one unit, 17.1 years. The same machine takes three times longer when every unit is the first.",
+   "metric": "21.5 yr",
+   "grade": "checked",
+   "url": "https://www.worldnuclearreport.org/World-Nuclear-Industry-Status-Report-2025-HTML-version",
+   "page": "wiki/pages/deep-dive-2026-12-03.md"
+  },
+  {
+   "title": "Germany switched off ~20 GWe",
+   "body": "17 reactors produced 133 TWh in 2010, about 15 GW average. The last three shut in April 2023. A watt source removed and held at zero.",
+   "metric": "-15 GW avg",
+   "grade": "scan",
+   "url": "https://world-nuclear.org/information-library/country-profiles/countries-g-n/germany",
+   "page": "wiki/pages/approaches-trajectory-risk.md"
+  },
+  {
+   "title": "Japan idled a 47.5 GWe fleet",
+   "body": "Nuclear was 29% of electricity in 2009 and 8% in 2023. More than a decade of high-capacity-factor watts lost.",
+   "metric": "47.5 GWe",
+   "grade": "scan",
+   "url": "https://world-nuclear.org/information-library/country-profiles/countries-g-n/japan-nuclear-power",
+   "page": "wiki/pages/approaches-trajectory-risk.md"
+  },
+  {
+   "title": "The 1985 plan that was not built",
+   "body": "The 1985 high case expected 702 GWe of nuclear by 2000. Actual: 350 GWe. Connections fell from ~15 GW/yr in the 1970s-80s to ~3 GW/yr in the 1990s.",
+   "metric": "-350 GWe",
+   "grade": "scan",
+   "url": "https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1304_web.pdf",
+   "page": "wiki/pages/approaches-trajectory-risk.md"
+  },
+  {
+   "title": "Licensing before concrete",
+   "body": "US combined-licence applications averaged 6.6 years to a decision, and that is before first concrete is poured.",
+   "metric": "6.6 yr",
+   "grade": "extract",
+   "url": "https://www.worldnuclearreport.org/World-Nuclear-Industry-Status-Report-2025-HTML-version",
+   "page": "wiki/pages/deep-dive-2026-12-03.md"
+  }
+ ],
+ "bottlenecks": [
+  {
+   "rank": 1,
+   "title": "The decision to order a series",
+   "body": "Raise nuclear net build from ~0 toward tens of GW a year. Forges and crews exist. What is missing outside China and Russia is a multi-unit order of one design that keeps one crew loaded.",
+   "status": "red",
+   "page": "wiki/pages/critical-path.md"
+  },
+  {
+   "rank": 2,
+   "title": "Solar that stacks, not swaps",
+   "body": "Solar is the source adding generation. It moves K only where it adds average watts, or where transmission stops curtailment from throwing watts away.",
+   "status": "amber",
+   "page": "wiki/pages/critical-path.md"
+  },
+  {
+   "rank": 3,
+   "title": "The long path: fusion, space solar, ISRU",
+   "body": "Not on the 2026 ledger. They matter if they change the post-2040 growth rate. Magnets, materials, blankets and $/kg to orbit are the levers.",
+   "status": "amber",
+   "page": "wiki/pages/synthesis.md"
+  }
+ ],
+ "actions": [
+  {
+   "who": "hands",
+   "label": "You build things",
+   "title": "Become one of the four scarce trades",
+   "body": "Boilermaker, pipefitter, electrician or instrument fitter, ironworker. A 2005 DOE assessment named these as the trades local markets would not fill on a reactor site. Then go to a series site, not a one-unit announcement.",
+   "fact": "A site peaks at 1,600 craft and 2,400 people",
+   "time": "Apprenticeship",
+   "url": "https://www.nrc.gov/docs/ML1801/ML18019A910.pdf",
+   "page": "wiki/pages/where-to-point-people.md"
+  },
+  {
+   "who": "operate",
+   "label": "You want to run a plant",
+   "title": "Get a reactor operator licence",
+   "body": "NRC licensing is an 18 to 24 month pipeline per operator. It is the constraint on how fast a fleet can expand its operating staff.",
+   "fact": "18-24 months",
+   "time": "2 years",
+   "url": "https://energyanalytics.org/research/nuclear-workforce",
+   "page": "wiki/pages/where-to-point-people.md"
+  },
+  {
+   "who": "study",
+   "label": "You are an engineer or scientist",
+   "title": "Take a funded lab path",
+   "body": "65% of US nuclear-fuel and generation employers report hiring difficulty; engineers and scientists are the hardest fill in fuels. NEUP has put more than $1bn into universities since 2009.",
+   "fact": "65% of employers cannot hire",
+   "time": "Degree or move",
+   "url": "https://www.energy.gov/ne/articles/4-workforce-trends-nuclear-energy-2026",
+   "page": "wiki/pages/where-to-point-people.md"
+  },
+  {
+   "who": "code",
+   "label": "You write code",
+   "title": "Send a pull request to OpenMC",
+   "body": "The open Monte Carlo code used for SMR and fusion neutronics takes contributions from anyone, with issues marked for first-timers. One merge does not add a watt. It shortens the next design loop.",
+   "fact": "Open source, MIT licence",
+   "time": "This weekend",
+   "url": "https://docs.openmc.org/en/stable/devguide/contributing.html",
+   "page": "wiki/pages/where-to-point-people.md"
+  },
+  {
+   "who": "found",
+   "label": "You can start a company",
+   "title": "Build the Western repeat-build constructor",
+   "body": "The highest-leverage company shape in the research: a firm that finances a batch of identical large reactors and keeps one crew of the scarce trades loaded. A first-of-a-kind plant is the failure mode, not the product.",
+   "fact": "0 of 40 recent starts outside China and Russia",
+   "time": "A decade",
+   "url": "https://www.worldnuclearreport.org/World-Nuclear-Industry-Status-Report-2025-HTML-version",
+   "page": "wiki/pages/where-to-point-people.md"
+  },
+  {
+   "who": "found",
+   "label": "You can start a company",
+   "title": "Develop utility solar plus the wires",
+   "body": "Develop, build or interconnect plants that add average watts, or build the transmission that stops curtailment. Storage only where it unlocks generation that would be dumped.",
+   "fact": "647 GW added in 2025",
+   "time": "Years",
+   "url": "https://ember-energy.org/latest-insights/global-electricity-review-2026/2025-in-review",
+   "page": "wiki/pages/where-to-point-people.md"
+  },
+  {
+   "who": "found",
+   "label": "You can start a company",
+   "title": "HTS tape, launch or HALEU, if you are honest about timing",
+   "body": "HTS tape lines are on the fusion critical path. A launcher matters if it moves $/kg. HALEU unlocks advanced designs. All are post-2030 watts; pitch them that way.",
+   "fact": "Watts after 2030",
+   "time": "Long bet",
+   "url": "https://world-nuclear.org/information-library/nuclear-fuel-cycle/conversion-enrichment-and-fabrication/high-assay-low-enriched-uranium-haleu",
+   "page": "wiki/pages/where-to-point-people.md"
+  },
+  {
+   "who": "research",
+   "label": "You can read primary sources",
+   "title": "Answer an open question in this research",
+   "body": "The backlog is public in the wiki. Fetch a primary source, cite it, and close a question. Every answered P1 or P2 can change where people and capital are pointed.",
+   "fact": "Open questions are the backlog",
+   "time": "An evening",
+   "url": "",
+   "page": "wiki/open-questions.md"
+  }
+ ],
+ "avoid": [
+  "Using less energy. Progress is more watts, not fewer.",
+  "A petition, a personal carbon account or a home battery in place of a trade.",
+  "A fusion startup whose product is a 2028 grid date. Join a magnet, materials or blanket effort instead.",
+  "A new forging press. The world can already forge 30 large reactors a year.",
+  "Asteroid mining as a near-term watt source. Returned mass is grams.",
+  "A logo on a one-unit announcement. A logo does not pour concrete."
+ ],
+ "watch": [
+  {
+   "date": "2026-12-01",
+   "text": "Tianwan 7 entered commercial operation, 1,100 MWe net. Grid connection was 8 Oct.",
+   "grade": "scan",
+   "url": "",
+   "page": "wiki/log/2026-12-04-rotation.md"
+  },
+  {
+   "date": "2026-11-30",
+   "text": "RAPP-8 reached first criticality. Not yet on the grid.",
+   "grade": "scan",
+   "url": "",
+   "page": "wiki/log/2026-12-04-rotation.md"
+  },
+  {
+   "date": "2026-11-26",
+   "text": "2026 year to date: 278 orbital attempts, 2,767 t of payload.",
+   "grade": "scan",
+   "url": "https://planet4589.org/space/stats/out/tab1a.txt",
+   "page": "wiki/log/2026-12-04-rotation.md"
+  },
+  {
+   "date": "2026-11-13",
+   "text": "Starship Flight 15 flew; ship caught, booster lost, no delivered tonnes stated.",
+   "grade": "claim",
+   "url": "https://www.spacex.com/launches/starship-flight-15",
+   "page": "wiki/pages/approaches-space-industry.md"
+  }
+ ]
+}
