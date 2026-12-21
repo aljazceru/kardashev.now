@@ -1,0 +1,45 @@
+---
+import type { View } from '../lib/voice';
+
+interface Props {
+  intro: string;
+  binds: View['binds'];
+}
+const { intro, binds } = Astro.props;
+---
+<section id="path" data-reveal>
+  <header class="sec-head">
+    <span class="sec-idx">03</span>
+    <h2>The path</h2>
+    <p class="sec-note">{intro}</p>
+  </header>
+  {binds.length === 0 && <p class="gap"><b>Missing</b> The limits on the growth rate are not in the reading yet.</p>}
+  {binds.map((item) => (
+    <article class="bottleneck" id={`bind-${item.n}`}>
+      <div class="n">0{item.n}</div>
+      <div>
+        <h3>{item.title}</h3>
+        <p>{item.body}</p>
+        {item.links.some((link) => link.external) && (
+          <ul class="sources">
+            {item.links.filter((link) => link.external).map((link) => (
+              <li><a class="ext" href={link.href} target="_blank" rel="noreferrer">{link.label}</a></li>
+            ))}
+          </ul>
+        )}
+        {item.bar && item.bar.high > 0 && (
+          <div class="bar">
+            <div class="bar-track">
+              <div class="bar-fill" style={`width:${Math.min(100, (item.bar.recent / item.bar.high) * 100)}%`}></div>
+              <div class="bar-end"></div>
+            </div>
+            <div class="bar-meta">
+              <span>{item.bar.recent} GW/year recent pace</span>
+              <span class="high">{item.bar.high} GW/year high case</span>
+            </div>
+          </div>
+        )}
+      </div>
+    </article>
+  ))}
+</section>

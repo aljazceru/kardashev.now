@@ -1,0 +1,97 @@
+---
+import Orrery from './Orrery.astro';
+import type { Extracts, Reading } from '../lib/wiki';
+
+interface Props {
+  reading: Reading | null;
+  extracts: Extracts;
+  line: string | null;
+  growthValue: string | null;
+  growthLabel: string;
+}
+const { reading, extracts, line, growthValue, growthLabel } = Astro.props;
+const missionPct = reading?.kValue == null ? null : Math.max(0, Math.min(reading.kValue, 1)) * 100;
+const fullPct = reading?.kValue == null ? null : Math.max(0, Math.min(reading.kValue / 3, 1)) * 100;
+---
+<section id="scale">
+  <div class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">{reading ? `World energy · ${reading.date}` : 'The scale'}</p>
+      {reading && reading.kValue != null ? (
+        <p class="k-num">{reading.k}</p>
+      ) : (
+        <p class="gap"><b>Missing</b> The latest reading has no K value.</p>
+      )}
+      <p class="k-name">On the Kardashev scale</p>
+      {line ? <p class="hero-line">{line}</p> : <p class="gap"><b>Missing</b> The reading does not yet say how far Type I is.</p>}
+      <a class="cta" href="#now">What you can do today</a>
+      {reading?.sourceHref && (
+        <p class="stamp">
+          <a class="ext" href={reading.sourceHref} target="_blank" rel="noreferrer">{reading.sourceLabel}</a>
+          {' · '}
+          <a href="/measure/">How we measure</a>
+        </p>
+      )}
+    </div>
+    <div class="hero-orrery">
+      <Orrery k={reading?.kValue ?? null} kLabel={reading?.k ?? ''} typeI={extracts.typeILabel} />
+      <p class="scale-meta">
+        <span>Each ring is a step</span>
+        {extracts.typeILabel && <span>Type I · {extracts.typeILabel}</span>}
+      </p>
+    </div>
+    <div class="hero-readouts">
+      <div class="readouts">
+        <div class="readout">
+          {reading?.tw ? <b>{reading.tw} <small>TW</small></b> : <b>—</b>}
+          <span>Average power{reading?.ej ? ` · ${reading.ej} EJ/year` : ''}</span>
+        </div>
+        <div class="readout">
+          {growthValue ? <b>{growthValue}</b> : <b>—</b>}
+          <span>{growthLabel}</span>
+        </div>
+        <div class="readout">
+          {extracts.years ? <b>{extracts.years} <small>yr</small></b> : <b>—</b>}
+          <span>To Type I</span>
+        </div>
+        <div class="readout">
+          {extracts.stepTw ? <b>+{extracts.stepTw} <small>TW</small></b> : <b>—</b>}
+          <span>To gain 0.01{extracts.stepEj ? ` · +${extracts.stepEj} EJ/year` : ''}</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scales">
+      <div class="scale">
+        <div class="scale-meta">
+          <span>Toward Type I</span>
+          {extracts.typeILabel && <span>{extracts.typeILabel}</span>}
+        </div>
+        <div class="track">
+          {missionPct != null && <i style={`left:${missionPct}%`}></i>}
+          <span class="end"></span>
+        </div>
+        <div class="ticks">
+          <span class="edge-start">Type 0</span>
+          {missionPct != null && <span style={`left:${missionPct}%`}>{reading?.k}</span>}
+          <span class="edge-end">Type I</span>
+        </div>
+      </div>
+      <div class="scale">
+        <div class="scale-meta">
+          <span>The full scale</span>
+          <span>Type 0 to Type III</span>
+        </div>
+        <div class="track">
+          {fullPct != null && <i style={`left:${fullPct}%`}></i>}
+          <span class="end" style="left:33.333%; right:auto; transform:translate(-50%, -50%)"></span>
+        </div>
+        <div class="ticks">
+          <span class="edge-start">0</span>
+          <span style="left:33.333%">I</span>
+          <span style="left:66.666%">II</span>
+          <span class="edge-end">III</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

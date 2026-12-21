@@ -1,0 +1,71 @@
+---
+import Base from '../../layouts/Base.astro';
+import { loadSite, sourceHref } from '../../lib/wiki';
+import { distill } from '../../lib/distill';
+import { PUBLIC_SLUGS, outSlug, pageOf, topicOf } from '../../lib/topics';
+
+export function getStaticPaths() {
+  const site = loadSite();
+  return site.docs
+    .filter((doc) => PUBLIC_SLUGS.has(doc.slug))
+    .map((doc) => ({
+      params: { slug: outSlug(doc.slug) },
+      props: { rel: doc.rel, slug: doc.slug, sources: doc.sources, updated: doc.updated },
+    }));
+}
+
+const site = loadSite();
+const { rel, slug, sources, updated } = Astro.props;
+const doc = site.docs.find((item) => item.rel === rel);
+if (!doc) throw new Error(`Missing ${rel}`);
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const page = pageOf(slug)!;
+const topic = topicOf(slug)!;
+const body = distill(doc.html, { base, slug });
+const siblings = topic.pages.filter((p) => p.slug !== slug);
+
+function label(source: string): string {
+  if (/^https?:/i.test(source)) {
+    try {
+      return new URL(source).hostname.replace(/^www\./, '');
+    } catch {
+      return source;
+    }
+  }
+  return source;
+}
+
+const linked = sources
+  .map((source) => ({ source, href: sourceHref(source) }))
+  .filter((item) => /^https?:/i.test(item.href) && !/github\.com\/aljazceru\/kardashev-research/i.test(item.href))
+  .map((item) => ({ href: item.href, label: label(item.source) }));
+---
+<Base title={page.title} description={page.blurb} site={site} current={slug === 'k-score' ? 'k-score' : 'topics'}>
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href={`${base}topics/`}>Topics</a> <span>/</span> <a href={`${base}topics/#${topic.id}`}>{topic.title}</a>
+  </nav>
+  <header class="page-head">
+    <p class="eyebrow">{updated ? `Updated ${updated}` : topic.title}</p>
+    <h1>{page.title}</h1>
+  </header>
+  <div class="prose wiki-body" set:html={body} />
+  {linked.length > 0 && (
+    <section class="page-sources">
+      <h2>Sources</h2>
+      <ul class="sources">
+        {linked.map((source) => (
+          <li><a class="ext" href={source.href} target="_blank" rel="noreferrer">{source.label}</a></li>
+        ))}
+      </ul>
+    </section>
+  )}
+  {siblings.length > 0 && (
+    <nav class="more-topic" aria-label={`More on ${topic.title}`}>
+      <h2>More on {topic.title.toLowerCase()}</h2>
+      <ul>
+        {siblings.map((p) => <li><a href={`${base}read/${outSlug(p.slug)}/`}>{p.title}</a></li>)}
+      </ul>
+    </nav>
+  )}
+  <p class="stamp"><a href={`${base}topics/`}>All topics</a> · <a href={base}>Back to the briefing</a></p>
+</Base>

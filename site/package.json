@@ -1,0 +1,22 @@
+{
+  "name": "kardashev-now",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "npm run check && astro build",
+    "preview": "astro preview",
+    "check": "node --experimental-strip-types --test src/lib/wiki.test.ts src/lib/voice.test.ts"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.2.6",
+    "@fontsource/instrument-sans": "^5.2.6",
+    "@fontsource/instrument-serif": "^5.2.6",
+    "astro": "^5.16.0",
+    "gray-matter": "^4.0.3",
+    "marked": "^15.0.12"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0"
+  }
+}

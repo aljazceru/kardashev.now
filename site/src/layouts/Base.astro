@@ -1,0 +1,139 @@
+---
+import '../styles/global.css';
+import '../styles/mix.css';
+import type { Site } from '../lib/wiki';
+
+interface Props {
+  title: string;
+  description?: string;
+  site: Site;
+  current?: string;
+}
+
+const { title, description = 'Where humanity stands on the Kardashev scale, and what you can do about it.', site, current = '' } = Astro.props;
+const fullTitle = title === 'kardashev.now' ? title : `${title} — kardashev.now`;
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const u = (p: string) => `${base}${p.replace(/^\//, '')}`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href={u('favicon.svg')} type="image/svg+xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600&family=Inter:wght@400;500;600&family=Martian+Mono:wght@400;500&display=swap" />
+  </head>
+  <body>
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <div class="nebula" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <a class="skip" href="#content">Skip to content</a>
+    <div class="shell">
+      <header class="site-header">
+        <a class="wordmark" href={base}>kardashev<i>.now</i></a>
+        <nav class="nav" aria-label="Sections">
+          <a href={base}>Briefing</a>
+          <a href={u('topics/')} aria-current={current === 'topics' ? 'page' : undefined}>Topics</a>
+          <a href={u('read/k-score/')} aria-current={current === 'k-score' ? 'page' : undefined}>K-score</a>
+          <a href={u('measure/')} aria-current={current === 'measure' ? 'page' : undefined}>Measure</a>
+          <a href={u('about/')} aria-current={current === 'about' ? 'page' : undefined}>About</a>
+        </nav>
+      </header>
+      <main id="content">
+        <slot />
+      </main>
+      <footer class="site-footer">
+        <div class="foot-inner">
+          <div class="foot-brand">
+            <a class="wordmark" href={base}>kardashev<i>.now</i></a>
+            <p>
+              {site.latestUpdated && <>Updated {site.latestUpdated}.</>}
+              {' '}Every figure links to its source.
+            </p>
+          </div>
+          <nav class="foot-links" aria-label="Site">
+            <a href={base}>Briefing</a>
+            <a href={u('topics/')}>Topics</a>
+            <a href={u('read/k-score/')}>K-score tracker</a>
+            <a href={u('measure/')}>How we measure</a>
+            <a href={u('about/')}>About</a>
+          </nav>
+        </div>
+      </footer>
+    </div>
+    <script is:inline>
+      (function () {
+        const canvas = document.getElementById('stars');
+        if (!canvas || !canvas.getContext) return;
+        const ctx = canvas.getContext('2d');
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let stars = [];
+        let dpr = 1;
+        let scroll = 0;
+        let running = !reduce;
+        function layer(count, depth) {
+          const out = [];
+          for (let i = 0; i < count; i++) {
+            out.push({
+              x: Math.random(),
+              y: Math.random(),
+              r: depth === 2 ? Math.random() * 1.15 + 0.45 : Math.random() * 0.55 + 0.12,
+              a: depth === 0 ? Math.random() * 0.28 + 0.08 : Math.random() * 0.45 + 0.18,
+              v: (0.000012 + depth * 0.00002) * (0.6 + Math.random()),
+              depth: depth,
+            });
+          }
+          return out;
+        }
+        function resize() {
+          dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          canvas.width = Math.floor(window.innerWidth * dpr);
+          canvas.height = Math.floor(window.innerHeight * dpr);
+          const area = window.innerWidth * window.innerHeight;
+          base = Math.max(36, Math.min(70, Math.round(area / 28000)));
+          stars = layer(base, 0).concat(layer(Math.round(base * 0.7), 1), layer(Math.round(base * 0.28), 2));
+        }
+        let base = 40;
+        function draw(elapsed) {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          const drift = reduce ? 0 : scroll * 0.04;
+          for (let i = 0; i < stars.length; i++) {
+            const s = stars[i];
+            const speed = reduce ? 0 : elapsed * s.v;
+            const y = (s.y + speed) % 1;
+            const x = (s.x + drift * (s.depth + 1) * 0.0008) % 1;
+            ctx.globalAlpha = s.a;
+            ctx.fillStyle = s.depth === 2 ? '#f4efe6' : '#d5e6ea';
+            ctx.beginPath();
+            ctx.arc(((x + 1) % 1) * canvas.width, y * canvas.height, s.r * dpr);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+        }
+        resize();
+        draw(0);
+        const start = performance.now();
+        function loop(now) {
+          if (!running) return;
+          draw(now - start);
+          requestAnimationFrame(loop);
+        }
+        if (!reduce) requestAnimationFrame(loop);
+        window.addEventListener('scroll', function () { scroll = window.scrollY || 0; }, { passive: true });
+        window.addEventListener('resize', function () { resize(); if (reduce) draw(0); }, { passive: true });
+        document.addEventListener('visibilitychange', function () {
+          if (reduce) return;
+          if (document.hidden) running = false;
+          else if (!running) { running = true; requestAnimationFrame(loop); }
+        });
+      })();
+    </script>
+  </body>
+</html>

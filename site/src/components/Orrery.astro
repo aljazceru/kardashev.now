@@ -1,0 +1,71 @@
+---
+interface Props {
+  k: number | null;
+  kLabel: string;
+  typeI: string | null;
+}
+const { k, kLabel, typeI } = Astro.props;
+const r1 = 86;
+const r2 = 156;
+const r3 = 226;
+const cx = 320;
+const cy = 320;
+const clamped = k === null ? null : Math.max(0, Math.min(k, 1.15));
+const rNow = clamped === null ? 0 : r1 * Math.min(clamped, 1);
+const ticks = Array.from({ length: 72 }, (_, i) => {
+  const angle = (i / 72) * Math.PI * 2;
+  const inner = i % 6 === 0 ? 214 : 220;
+  const outer = 232;
+  return {
+    x1: cx + Math.sin(angle) * inner,
+    y1: cy - Math.cos(angle) * inner,
+    x2: cx + Math.sin(angle) * outer,
+    y2: cy - Math.cos(angle) * outer,
+    major: i % 6 === 0,
+  };
+});
+const aria = k === null
+  ? 'Kardashev scale. The current reading is not available.'
+  : `Kardashev scale. Current K ${kLabel}. Radius is K. Type I is the inner ring${typeI ? `, ${typeI}` : ''}. Type II and Type III are the outer rings.`;
+---
+<svg class="orrery" viewBox="0 0 640 640" role="img" aria-label={aria}>
+  <defs>
+    <radialGradient id="well" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1a2836" stop-opacity="0.45" />
+      <stop offset="72%" stop-color="#07080c" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="2.4" result="blur" />
+    <feMerge>
+      <feMergeNode in="blur" />
+      <feMergeNode in="SourceGraphic" />
+    </feMerge>
+  </filter>
+  <circle cx={cx} cy={cy} r="250" fill="url(#well)" />
+  {ticks.map((tick) => (
+    <line
+      x1={tick.x1}
+      y1={tick.y1}
+      x2={tick.x2}
+      y2={tick.y2}
+      stroke="rgba(235,230,220,0.32)"
+      stroke-width={tick.major ? 1 : 0.5}
+    />
+  ))}
+  <circle cx={cx} cy={cy} r={r3} fill="none" stroke="rgba(235,230,220,0.28)" stroke-width="1" />
+  <circle cx={cx} cy={cy} r={r2} fill="none" stroke="rgba(235,230,220,0.38)" stroke-width="1" />
+  <circle cx={cx} cy={cy} r={r1} fill="none" stroke="#e2a45c" stroke-width="1.4" filter="url(#glow)" />
+  {clamped !== null && (
+    <circle cx={cx} cy={cy} r={rNow} fill="none" stroke="#b7e0e2" stroke-width="1.15" stroke-dasharray="1.2 3.2" />
+  )}
+  <line x1={cx} y1={cy} x2={cx} y2={cy - r3} stroke="rgba(235,230,220,0.28)" stroke-width="1" />
+  <circle cx={cx} cy={cy} r="2" fill="#ebe6dc" />
+  {clamped !== null && <circle cx={cx} cy={cy - rNow} r="5" fill="#b7e0e2" filter="url(#glow)" />}
+  <circle cx={cx} cy={cy - r1} r="3.2" fill="none" stroke="#e2a45c" stroke-width="1" />
+  <text x={cx - 14} y={cy - rNow - 8} fill="#b7e0e2" font-size="11" text-anchor="end">YOU ARE HERE</text>
+  <text x={cx + r1 + 10} y={cy + 4} fill="#e2a45c" font-size="12">TYPE I</text>
+  <text x={cx + r2 + 10} y={cy + 4} fill="#8d877c" font-size="12">TYPE II</text>
+  <text x={cx + r3 + 10} y={cy - 8} fill="#8d877c" font-size="12">TYPE III</text>
+  <text x={cx} y={cy + 22} fill="#8d877c" font-size="11" text-anchor="middle">K = 0</text>
+</svg>

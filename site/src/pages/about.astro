@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import { loadSite } from '../lib/wiki';
+
+const site = loadSite();
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+---
+<Base title="About" description="kardashev.now shows where humanity stands, and how you can raise it." site={site} current="about">
+  <header class="page-head">
+    <p class="eyebrow">About</p>
+    <h1>More power. Faster.</h1>
+  </header>
+  <div class="prose">
+    <p>
+      kardashev.now shows where humanity stands on the Kardashev scale, and the work that moves us up.
+    </p>
+    <p>
+      The aim is a higher growth rate of controllable, usable power, in watts.
+      Using less energy is not the goal. Adding power is.
+    </p>
+    <p>
+      Every number on the site is measured, and each one links to its source.
+      <a href={`${base}measure/`}>How we measure</a> explains the scale.
+    </p>
+    <p>
+      Start with the <a href={base}>briefing</a>, then <a href={`${base}topics/`}>dig deeper into the topics and data</a>.
+    </p>
+  </div>
+  <ul class="about-links">
+    <li><a href={`${base}topics/`}>Topics and data</a></li>
+    <li><a href={`${base}read/k-score/`}>K-score tracker</a></li>
+    <li><a href={`${base}measure/`}>How we measure</a></li>
+    <li><a href={`${base}read/where-to-point-actions/`}>What you can do</a></li>
+  </ul>
+</Base>

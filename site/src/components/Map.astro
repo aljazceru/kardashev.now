@@ -1,0 +1,39 @@
+---
+import type { View } from '../lib/voice';
+
+interface Props { groups: View['groups'] }
+const { groups } = Astro.props;
+const ladder = ['theory', 'research', 'prototype', 'production'] as const;
+---
+<section id="map" data-reveal>
+  <header class="sec-head">
+    <span class="sec-idx">04</span>
+    <h2>Ways to add power</h2>
+    <p class="sec-note">From an idea, to a machine in a lab, to a plant that runs.</p>
+  </header>
+  {groups.length === 0 && <p class="gap"><b>Missing</b> The map of paths is not in the reading yet.</p>}
+  {groups.map((group) => (
+    <div class="group" id={group.id}>
+      <h3>{group.title}</h3>
+      {group.cells.map((cell) => {
+        const at = cell.maturity ? ladder.indexOf(cell.maturity) : -1;
+        return (
+          <div class="cell">
+            <div class="name">{cell.name}</div>
+            <div class="maturity">
+              {at >= 0 && (
+                <div class="ladder" aria-hidden="true">
+                  {ladder.map((_, index) => (
+                    <i class:list={{ on: index <= at, far: index === at && cell.maturity === 'production' }} />
+                  ))}
+                </div>
+              )}
+              {cell.maturityRaw}
+            </div>
+            {cell.note && <div class="notes">{cell.note}</div>}
+          </div>
+        );
+      })}
+    </div>
+  ))}
+</section>

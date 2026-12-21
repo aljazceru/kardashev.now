@@ -1,0 +1,32 @@
+---
+import type { View } from '../lib/voice';
+
+interface Props { logs: View['logs'] }
+const { logs } = Astro.props;
+const shown = logs.slice(0, 4);
+---
+<section id="log" data-reveal>
+  <header class="sec-head">
+    <span class="sec-idx">05</span>
+    <h2>What changed</h2>
+    <p class="sec-note">The latest shifts in the picture.</p>
+  </header>
+  {shown.length === 0 ? (
+    <p class="gap"><b>Missing</b> No updates yet.</p>
+  ) : (
+    <ul class="log-list">
+      {shown.map((entry) => (
+        <li>
+          <a class="log-item" href={entry.href}>
+            <time datetime={entry.date ?? undefined}>{entry.date ?? ''}</time>
+            <div>
+              <strong>{entry.title}</strong>
+              {entry.summary && <p>{entry.summary}</p>}
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+  {logs.length > shown.length && <a class="more" href="/log/">All updates</a>}
+</section>

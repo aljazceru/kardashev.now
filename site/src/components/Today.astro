@@ -1,0 +1,103 @@
+---
+import type { SpokenAction, SpokenSegment } from '../lib/voice';
+
+interface Props {
+  line: string;
+  featured: SpokenAction | null;
+  featuredIndex: number;
+  segments: SpokenSegment[];
+  actions: SpokenAction[];
+  questions: { text: string }[];
+}
+const { line, featured, featuredIndex, segments, actions, questions } = Astro.props;
+
+function sources(action: SpokenAction) {
+  return action.links;
+}
+---
+<section id="now" data-reveal>
+  <header class="sec-head">
+    <span class="sec-idx">02</span>
+    <h2>Today</h2>
+  </header>
+  <p class="lede">{line}</p>
+  {featured && (
+    <article class="feature" id="today-feature">
+      <p class="kicker">Today</p>
+      <h3>{featured.title}</h3>
+      <p>{featured.body}</p>
+      {sources(featured).length > 0 ? (
+        <ul class="sources">
+          {sources(featured).map((link) => (
+            <li>
+              <a class="ext" href={link.href} target="_blank" rel="noreferrer">{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="stamp">Source still to come.</p>
+      )}
+    </article>
+  )}
+  <ul class="who-nav">
+    {segments.map((segment) => (
+      <li><a href={`#seg-${segment.id}`}>{segment.who}</a></li>
+    ))}
+  </ul>
+  {segments.map((segment) => (
+    <article class="segment" id={`seg-${segment.id}`}>
+      <p class="kicker">{segment.who}</p>
+      {segment.actions.map((action) => {
+        const index = actions.findIndex((item) => item.id === action.id);
+        return (
+          <div class="action" id={`action-${action.id}`} data-action-index={index}>
+            {segment.actions.length > 1 ? <h4>{action.title}</h4> : <h3>{action.title}</h3>}
+            <p class="action-body">{action.body}</p>
+            {action.links.length > 0 ? (
+              <ul class="sources">
+                {action.links.map((link) => (
+                  <li><a class="ext" href={link.href} target="_blank" rel="noreferrer">{link.label}</a></li>
+                ))}
+              </ul>
+            ) : (
+              <p class="stamp">Source still to come.</p>
+            )}
+          </div>
+        );
+      })}
+    </article>
+  ))}
+  {questions.length > 0 && (
+    <div class="questions">
+      <h3>Questions that would sharpen this</h3>
+      <p class="lede">If you can answer one, the work gets more precise.</p>
+      {questions.map((question) => (
+        <article class="q">
+          <p>{question.text}</p>
+        </article>
+      ))}
+    </div>
+  )}
+</section>
+<script is:inline define:vars={{ payload: actions.map((action) => ({ title: action.title, body: action.body, links: action.links.map((link) => ({ href: link.href, label: link.label })), needsSource: action.needsSource })), featuredIndex }}>
+  (function () {
+    var data = payload;
+    var nodes = document.querySelectorAll('[data-action-index]');
+    var slot = document.getElementById('today-feature');
+    var n = data.length;
+    if (!n || !slot) return;
+    var now = new Date();
+    var start = Date.UTC(now.getFullYear(), 0, 0);
+    var day = Math.floor((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - start) / 86400000);
+    var index = day % n;
+    if (index === featuredIndex) return;
+    var action = data[index];
+    var links = action.links.map(function (link) {
+      return '<li><a class="ext" href="' + link.href.replace(/"/g, '&quot;') + '" target="_blank" rel="noreferrer">' + link.label.replace(/[&<>]/g, '') + '</a></li>';
+    }).join('');
+    slot.innerHTML = '<p class="kicker">Today</p><h3>' + action.title.replace(/[&<>]/g, '') + '</h3><p>' + action.body.replace(/[&<>]/g, '') + '</p>' + (links ? '<ul class="sources">' + links + '</ul>' : '<p class="stamp">Source still to come.</p>');
+    nodes.forEach(function (el) {
+      el.classList.toggle('is-today', Number(el.getAttribute('data-action-index')) === index);
+    });
+  })();
+</script>
