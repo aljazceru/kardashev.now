@@ -14,18 +14,42 @@ const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? 
 const Sc = window.Scene || { init() { return false; }, set() {}, pose() {} };
 
 /* ---------- evidence: signal strength, sources ---------- */
-const GRADE = { checked: [4, 'Verified'], derived: [4, 'Derived'], extract: [3, 'Extract'], scan: [2, 'Scan note'], claim: [1, 'Company claim'] };
+const GRADE = { checked: [4, 'Verified'], derived: [4, 'Derived'], extract: [3, 'Extract'], scan: [2, 'Noted'], claim: [1, 'Company claim'] };
 const GRADE_HELP = {
-  checked: 'Re-read from the primary source in a research session.',
+  checked: 'Checked against the primary source.',
   derived: 'Arithmetic on verified figures, shown with its formula.',
-  extract: 'Quoted from a deep-dive fetch of the source, not re-opened since.',
-  scan: 'From the first scan of the source; not yet re-read.',
+  extract: 'Quoted from the primary source.',
+  scan: 'Reported by the source.',
   claim: 'What a company says about itself.'
 };
 const sig = g => { const [n, l] = GRADE[g] || [0, g || '']; return `<span class="sig s${n}" title="${esc(GRADE_HELP[g] || '')}"><i></i><i></i><i></i><i></i><b>${esc(l)}</b></span>`; };
 const pageName = p => (p || '').split('/').pop();
-const wikiRef = p => !p ? '' : D.wiki_base ? `<a href="${esc(D.wiki_base + p)}" rel="noopener">${esc(pageName(p))}</a>` : `<span>${esc(pageName(p))}</span>`;
-const meta = i => `<div class="meta">${i.grade ? sig(i.grade) : ''}${i.url ? `<a href="${esc(i.url)}" rel="noopener noreferrer">Source</a>` : ''}${wikiRef(i.page)}</div>`;
+// A research page reference becomes a link to the matching deeper page on this site.
+// Research page -> public entry (option B). Split pages point at the entry that holds the figure's topic.
+const ENTRY = {
+  'approaches-cells': 'data/approaches/', 'approaches': 'data/approaches/',
+  'approaches-enabling': 'kb/hts-conductors-and-magnets/',
+  'approaches-fission': 'kb/fission-survey/', 'approaches-fusion': 'kb/fusion-survey/',
+  'approaches-other-throughput': 'kb/where-2025-energy-came-from/', 'approaches-space-industry': 'kb/space-industry-survey/',
+  'approaches-space-solar': 'kb/space-solar-survey/', 'approaches-systems': 'kb/kardashev-formula/',
+  'approaches-trajectory-risk': 'kb/trajectory-risks/', 'baseline': 'kb/energy-baseline/',
+  'construction-robotics': 'kb/construction-robotics/', 'critical-path': 'kb/critical-path/',
+  'deep-dive-2026-12-03': 'kb/four-questions/', 'fission-factory-crew': 'kb/factory-and-crew/',
+  'fission-lto-uprates': 'kb/life-extension-and-uprates/', 'fission-series-financing': 'kb/series-financing/',
+  'fusion-fuel-cycle': 'kb/fusion-fuel-cycle/', 'fusion-worldwide': 'kb/fusion-programmes/',
+  'geothermal': 'kb/geothermal/', 'grid-transmission': 'kb/grid-and-transmission/',
+  'growth-scenarios': 'kb/growth-scenarios/', 'high-temp-materials': 'kb/high-temperature-materials/',
+  'hydro-remaining': 'kb/remaining-large-hydro/', 'k-score': 'data/k-score/', 'launch-cadence': 'kb/launch-cadence/',
+  'licensing-cycle-times': 'kb/licensing-cycle-times/', 'series-owners': 'kb/series-owners/',
+  'solar-decade-grid': 'kb/decade-of-solar-and-grid/', 'solar-storage': 'kb/solar-plus-storage/',
+  'space-solar-beamed': 'kb/beamed-power/', 'synthesis': 'kb/what-moves-watts/',
+  'trade-placements': 'kb/nuclear-trade-placements/', 'where-to-point-actions': 'guides/actions-for-people/',
+  'where-to-point-people': 'guides/where-effort-counts/', 'ai-compute': 'kb/ai-and-compute/'
+};
+// A figure's page reference is the public entry path written into data.js.
+const wikiRef = p => (p && /^(kb|guides|data|topics|whats-new)\//.test(p)) ? `<a class="deep-inline" href="${p}">Read more</a>` : '';
+const PUBLIC = new Set(D.public_pages || []);
+const meta = i => `<div class="meta">${i.grade ? sig(i.grade) : ''}${i.url ? `<a href="${esc(i.url)}" rel="noopener noreferrer">Source</a>` : ''}${i.entry ? `<a class="deep-inline" href="${i.entry}">Read more</a>` : wikiRef(i.page)}</div>`;
 
 /* ---------- the arithmetic of the climb ---------- */
 const H = D.headline, P0 = H.tw * 1e12, Y0 = +(H.year || 2025), T1 = H.type1_w, K0 = H.k;
@@ -195,6 +219,13 @@ const RO = [
 $('readouts').innerHTML = RO.map((o, i) => `<div class="ro" style="--i:${i}"><div class="v">${esc(o.v)}</div><p>${esc(o.p)}</p>${meta(o)}</div>`).join('');
 
 /* ---------- 4. instruments: one per beat ---------- */
+const GAUGE_DEEP = {
+  nuclear: [['read/critical-path/', 'Critical path'], ['read/approaches-fission/', 'Fission survey']],
+  solar: [['read/solar-storage/', 'Solar plus storage'], ['read/grid-transmission/', 'Grid and transmission']],
+  launch: [['read/launch-cadence/', 'Launch cadence']],
+  fusion: [['read/fusion-worldwide/', 'Fusion programmes worldwide']],
+};
+const deepLinks = (links) => links && links.length ? `<nav class="deep in-slide" aria-label="Dig deeper"><span class="deep-l">Dig deeper</span>${links.map(([h, t]) => `<a href="${esc(h)}">${esc(t)} <span aria-hidden="true">→</span></a>`).join('')}</nav>` : '';
 const POSE_OF = { solar: 'sun', launch: 'high', nuclear: 'orbit', fusion: 'rise' };
 function meter(g) {
   const f = v => Math.max(0, Math.min(1, v / g.max)) * 100;
@@ -215,7 +246,7 @@ const SEC_PER_YEAR = .26;
 $('raceSub').textContent = 'Mean years from first concrete to grid connection, reactors completed 2015 to 2024.';
 $('raceBox').innerHTML = `<div class="race-clock"><span>Elapsed</span><b id="raceT">0.0</b><span>years</span></div>
   ${bt.rows.map(([who, v, n]) => `<div class="lane ${v === btMin ? 'fast' : v === btMax ? 'slow' : ''}" data-v="${v}"><span class="who">${esc(who)}<small>${esc(n)} unit${n === 1 ? '' : 's'}</small></span><div class="beam"><i></i></div><b>${esc(v)} yr</b></div>`).join('')}
-  <p class="fine">${esc(bt.note)}</p>${meta(bt)}`;
+  <p class="fine">${esc(bt.note)}</p>${meta({ ...bt, entry: 'kb/factory-and-crew/' })}`;
 let raceRaf = 0;
 function race(run) {
   cancelAnimationFrame(raceRaf);
@@ -235,6 +266,12 @@ function race(run) {
 }
 
 /* ---------- 6, 7. brakes and thrust: one measured force per beat ---------- */
+const PAGE_TITLE = D.public_titles || {};
+const pageDeep = p => {
+  const m = /^wiki\/pages\/(.+)\.md$/.exec(p || '');
+  if (!m || !PUBLIC.has(m[1])) return [];
+  return [[`read/${READ[m[1]] || m[1]}/`, PAGE_TITLE[m[1]] || 'This topic']];
+};
 const mini = i => !i.bars ? '' : (() => {
   const mx = Math.max(...i.bars.map(b => b[1])) || 1;
   return `<div class="mini">${i.bars.map(([l, v]) => `<div class="lane"><span class="who">${esc(l)}</span><div class="beam"><i style="--w:${Math.max(v / mx * 100, v ? 1.5 : 0).toFixed(1)}%"></i></div><b>${esc(v.toLocaleString('en'))} ${esc(i.bar_unit)}</b></div>`).join('')}</div>`;
@@ -245,11 +282,28 @@ const forces = (list, el, sec, word) => {
     <div class="fb"><h3>${esc(f.title)}</h3><p>${esc(f.body)}</p>${mini(f)}${meta(f)}</div></article>`).join('');
   sec.dataset.beats = list.length + 1;
 };
-forces(D.drag, $('drag'), $('brakes'), 'Brake');
-forces(D.thrust, $('thrustSlides'), $('thrust'), 'Engine');
+// Figures whose research page was split, or whose topic sits in another entry, name their entry here.
+const FIGURE_ENTRY = {
+  'Years of paperwork before concrete': 'kb/licensing-cycle-times/',
+  'Enrichment is coming back': 'kb/fission-survey/',
+  'Capital is flowing into fusion': 'kb/fusion-programmes/',
+  'A 20 tesla superconducting magnet': 'kb/fusion-programmes/',
+  'Plasma held for 1,066 seconds': 'kb/fusion-survey/',
+  'Order reactors in series': 'kb/factory-and-crew/',
+  'Make solar stack, not swap': 'kb/decade-of-solar-and-grid/',
+  'Open the long path': 'data/approaches/'
+};
+const withEntry = x => FIGURE_ENTRY[x.title] ? { ...x, entry: FIGURE_ENTRY[x.title] } : x;
+forces(D.drag.map(withEntry), $('drag'), $('brakes'), 'Brake');
+forces(D.thrust.map(withEntry), $('thrustSlides'), $('thrust'), 'Engine');
 
 /* ---------- 8. gates ---------- */
-$('gateSlides').innerHTML = D.gates.map((g, i) => `<article class="slide gate" data-b="${i + 1}-${i + 1}"><p class="kicker">Gate ${esc(g.rank)} · ${esc(g.when)}</p><h3>${esc(g.title)}</h3><p>${esc(g.body)}</p>${meta(g)}</article>`).join('');
+const GATE_DEEP = {
+  1: [['read/fission-series-financing/', 'Series financing'], ['read/series-owners/', 'Who is contracting a batch']],
+  2: [['read/solar-decade-grid/', 'A decade of solar and grid'], ['read/grid-transmission/', 'Grid and transmission']],
+  3: [['read/fusion-worldwide/', 'Fusion programmes'], ['read/space-solar-beamed/', 'Space solar']],
+};
+$('gateSlides').innerHTML = D.gates.map((g, i) => `<article class="slide gate" data-b="${i + 1}-${i + 1}"><p class="kicker">Gate ${esc(g.rank)} · ${esc(g.when)}</p><h3>${esc(g.title)}</h3><p>${esc(g.body)}</p>${meta(withEntry(g))}</article>`).join('');
 $('gates').dataset.beats = D.gates.length + 1;
 let routeHot = 0;
 function drawRoute(hot = routeHot) {
@@ -287,7 +341,7 @@ function drawRoles() {
   $('roles').innerHTML = roles.map(([k, l]) => `<button type="button" data-k="${esc(k)}" aria-pressed="${k === role}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k] || ICON.research}</svg><span>${esc(l)}</span></button>`).join('');
   $('briefs').innerHTML = D.actions.filter(a => a.who === role).map(a => `<article class="brief"><div><h3>${esc(a.title)}</h3><p>${esc(a.body)}</p></div>
     <div class="side"><div class="kv"><span>Why it matters</span><b>${esc(a.fact)}</b></div><div class="kv"><span>Time to first contribution</span><b>${esc(a.time)}</b></div>
-    ${a.url ? `<a class="cta" href="${esc(a.url)}" rel="noopener noreferrer">First step</a>` : ''}</div></article>`).join('');
+    ${a.url ? `<a class="cta" href="${esc(a.url)}" rel="noopener noreferrer">First step</a>` : ''}<div class="meta"><a class="deep-inline" href="${a.who === 'found' ? 'guides/actions-for-companies/' : a.who === 'research' ? 'whats-new/' : 'guides/actions-for-people/'}">Read more</a></div></div></article>`).join('');
 }
 $('roles').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; role = b.dataset.k; save(); drawRoles(); });
 drawRoles();
@@ -297,17 +351,26 @@ $('avoid').innerHTML = D.avoid.map(t => `<li>${esc(t)}</li>`).join('');
 // Watch entries point at a source; a pointer into the research session log is not shown.
 const noLog = i => ({ ...i, page: /^wiki\/log\//.test(i.page || '') ? '' : i.page });
 $('newDate').textContent = `updated ${builtDate}`;
-$('watch').innerHTML = D.watch.map(w => `<div class="wi"><time datetime="${esc(w.date)}">${esc(w.date)}</time><span>${esc(w.text)}</span>${meta(noLog(w))}</div>`).join('');
+const WATCH_ENTRY = [[/San'ao/, 'kb/fission-survey/'], [/EDF/, 'kb/series-financing/'], [/RAPP-8/, 'kb/series-financing/'], [/orbital attempts/, 'kb/launch-cadence/'], [/Starship/, 'kb/space-industry-survey/']];
+$('watch').innerHTML = D.watch.map(w => { const hit = WATCH_ENTRY.find(([re]) => re.test(w.text)); return `<div class="wi"><time datetime="${esc(w.date)}">${esc(w.date)}</time><span>${esc(w.text)}</span>${meta({ ...noLog(w), entry: hit ? hit[1] : undefined })}</div>`; }).join('');
 
 /* ---------- 11. frontier ---------- */
+// Show each open question as its question, without the research notes that follow it.
+const shortQ = q => {
+  let t = q.replace(/\s+/g, ' ').trim();
+  const m = /^(.+?\?)(\s|$)/.exec(t);
+  if (m) return m[1];
+  const d = /^(.+?\.)(\s|$)/.exec(t);
+  return d ? d[1] : t;
+};
 const open = D.questions.filter(q => !q.answered), done = D.questions.filter(q => q.answered);
 say($('qHead'), `${open.length} questions would change the plan.`);
 $('qDone').textContent = done.length ? `${done.length} answered so far, each against primary sources.` : '';
-$('qlist').innerHTML = open.map(q => `<li><span class="qp ${q.p === 'P1' ? 'p1' : ''}">${esc(q.p)}</span><span>${esc(q.q)}</span></li>`).join('') || '<li>Every question is answered. The next session will open new ones.</li>';
+$('qlist').innerHTML = open.map(q => `<li><span class="qp ${q.p === 'P1' ? 'p1' : ''}">${esc(q.p)}</span><span>${esc(shortQ(q.q))}</span></li>`).join('') || '<li>Every question is answered.</li>';
 
 /* ---------- 12. end ---------- */
 $('legend').innerHTML = Object.keys(GRADE).map(g => `<li>${sig(g)}<span>${esc(GRADE_HELP[g])}</span></li>`).join('');
-$('built').textContent = `Every figure here comes from a primary source read by the research and carries a signal strength. The site is rebuilt from the research wiki; this build is from ${builtDate}. Fonts load from Google Fonts in this prototype; nothing else leaves the page.`;
+$('built').textContent = `Every figure here comes from a primary source and carries a signal strength. Figures updated ${builtDate}. To go further, dig deeper into the topics and data.`;
 
 /* ---------- sources per scene ---------- */
 const SRC = {
@@ -321,8 +384,8 @@ const SRC = {
   gates: D.gates.map(g => ({ label: `Gate ${g.rank}: ${g.title}`, page: g.page })),
   you: D.actions.map(a => ({ label: a.title, grade: a.grade, url: a.url, page: a.page })),
   new: D.watch.map(w => noLog({ label: `${w.date}: ${w.text}`, grade: w.grade, url: w.url, page: w.page })),
-  frontier: [{ label: `${D.questions.length} questions, ${open.length} open`, page: 'wiki/open-questions.md' }],
-  end: [{ label: `${D.pages.length} wiki pages went into this build`, page: 'wiki/INDEX.md' }]
+  frontier: [{ label: `${D.questions.length} questions, ${open.length} open` }],
+  end: [{ label: 'Every figure on this site links to its primary source.', page: 'kb/energy-baseline/' }]
 };
 
 /* ======================= deck engine ======================= */

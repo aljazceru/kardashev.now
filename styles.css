@@ -352,3 +352,12 @@ body.read .clock-l .say{display:none}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01s!important;animation:none!important;transition-delay:0s!important}
 }
+
+/* Dig deeper: links from a scene to the topic and data pages behind it. */
+.deep{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:18px;font:500 12px/1.3 "Martian Mono",monospace;letter-spacing:.06em}
+.deep .deep-l{color:var(--mut);text-transform:uppercase;letter-spacing:.14em;font-size:10.5px;margin-right:4px}
+.deep a{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid rgba(255,196,107,.38);border-radius:999px;color:var(--sun2);text-decoration:none;background:rgba(6,9,20,.45);backdrop-filter:blur(8px);transition:border-color .2s,background .2s}
+.deep a:hover{border-color:var(--sun);background:rgba(255,196,107,.1)}
+.deep.in-slide{margin-top:14px}
+.meta .deep-inline{color:var(--sun2)}
+@media (max-width:760px){.deep{margin-top:12px;gap:6px 8px}.deep a{padding:6px 10px;font-size:11px}}

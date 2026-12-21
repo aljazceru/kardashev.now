@@ -1,0 +1,23 @@
+{
+ "slug": "what-moves-watts",
+ "kind": "kb",
+ "hub": "scale",
+ "type": "Deep dive",
+ "maturity": "production",
+ "title": "What moves watts",
+ "dek": "What is already adding power, what is not on the grid yet, and which moves matter most.",
+ "from": "synthesis",
+ "aliases": [
+  "synthesis"
+ ],
+ "origin": "research",
+ "source": "wiki/pages/synthesis.md",
+ "updated": "2026-12-20",
+ "sources": [
+  "wiki/pages/baseline.md",
+  "wiki/pages/approaches-fission.md",
+  "wiki/pages/approaches-fusion.md",
+  "wiki/pages/launch-cadence.md"
+ ],
+ "html": "<p>numbers only in the lead.</p>\n<h2>Where things stand</h2>\n<p>Controllable energy supply is 19.02 TW average (K 0.728 on the Wikipedia interpolation), growing at 1.4%/year over 2015–2025. At that rate Type I is about 450 years away. See <a class=\"in\" href=\"/kb/read/baseline/\">baseline</a>.</p>\n<p>Electricity is 3.67 TW average and growing faster (2.8%/year). The largest 2025 generation adder was non-hydro renewables, +861 TWh. That is real throughput. It is not yet a change in the 1.4% TES growth rate large enough to move K on a human planning horizon: +861 TWh is 0.098 TW average, about 0.5% of 19 TW.</p>\n<h2>Critical path</h2>\n<ul><li><strong>The growth rate of total watts is the metric, and it is slow.</strong> A technology that does not add EJ/year, or that only rearranges the existing mix, does not move K. Efficiency-only and demand reduction add little to this metric, and the Review shows fossil TES still rising in absolute terms.</li><li><strong>Fission's constraint is net build rate, not the existence of the fleet.</strong> IAEA RDS-2/46: 377.1 GW(e) operable at 31 Dec 2025, up from 360.5 GW(e) in 2015. In 2025, 2,956 MW(e) was connected and 2.9 GW(e) was retired. World Nuclear News, reporting IAEA, says the high case needs 26 GW of new capacity per year against a recent average of 5.9 GW/year. (<a class=\"ext\" href=\"https://www-pub.iaea.org/MTCD/Publications/PDF/RDS-2_46web.pdf\" target=\"_blank\" rel=\"noreferrer\">RDS-2/46</a>, <a class=\"ext\" href=\"https://www.world-nuclear-news.org/articles/iaea-increases-nuclear-growth-projections\" target=\"_blank\" rel=\"noreferrer\">WNN</a>) Nameplate 377 GWe is 300.6 GW average at the reported 2,635.3 TWh. That is 1.6% of 19 TW. Another decade at +1.7 GW(e)/year does not move K.</li><li><strong>Fusion is not on the watt ledger.</strong> ITER states it will not produce electricity. (<a class=\"ext\" href=\"https://www.iter.org/faqs\" target=\"_blank\" rel=\"noreferrer\">ITER FAQ</a>) The Fusion Industry Association reports $4.48 billion raised in the twelve months to July 2026 and $14.24 billion cumulative since 2021. (<a class=\"ext\" href=\"https://www.fusionindustryassociation.org/fusion-industry-attracts-record-annual-funding-of-4-48bn-raising-total-to-14-24bn/\" target=\"_blank\" rel=\"noreferrer\">FIA</a>) Funding is not watts.</li><li><strong>Launch cadence is real; space-solar watts are not.</strong> McDowell's catalog, dated 2026 Nov 26: 329 attempts and 3,194.0 t in 2025. The United States column is 2,712.0 t. An ESA series prints 2,730 tons, of which Starlink is 70%. It does not rank above ground renewables or the nuclear build rate. Large hydro is not on this list. Nameplate rose 18.4 GW. IHA says the 2025 generation decline reflects variable hydrological conditions, not the build. At a 53% capacity factor that addition is still small next to solar's 511 GW. <a class=\"in\" href=\"/kb/read/hydro-remaining/\">Remaining large hydro</a>.</li></ul>\n<h2>What moves the growth rate most</h2>\n<ul><li>Raise nuclear net GW/year from ~0–6 toward the tens. The gates that closed are still multi-year, and a permit is not a pour. <a class=\"in\" href=\"/kb/read/licensing-cycle-times/\">Licensing cycle times</a>.</li><li>Keep measuring which source actually adds EJ, not which source has the best announcement. In 2025 electricity, that source was non-hydro renewables.</li><li>Treat fusion, SBSP, and ISRU as options on a longer critical path. They do not change the 2026 watt total. They matter if they change the post-2040 growth rate, which is not yet shown.</li></ul>\n<h2>Adds little to the growth rate</h2>\n<p>Thorium at 2 MWt experimental, floating plants at 64 MWe, and demand reduction.</p>"
+}

@@ -1,0 +1,68 @@
+# What's new: dated findings, newest first. Each line links the entry it touches and its primary source.
+# Dates are the dates of the events or publications, not research sessions.
+items:
+  - date: 2026-12-13
+    text: "San'ao 2 in China connected to the grid, its first kilowatt-hour. Commercial operation is expected in 2027."
+    entry: fission-survey
+    source: "World Nuclear News"
+    url: "https://www.world-nuclear-news.org/articles/second-reactor-at-chinas-sanao-connected-to-grid"
+  - date: 2026-12-11
+    text: "EDF's board approved the final investment decision for six EPR2 reactors at Penly, Gravelines and Bugey, €72.8bn in 2020 euros. It still needs European Commission approval, and construction is expected to start in 2029."
+    entry: series-financing
+    source: "World Nuclear News"
+    url: "https://www.world-nuclear-news.org/articles/edf-takes-epr2-programme-final-investment-decision"
+  - date: 2026-12-08
+    text: "France moved to the second phase of its EPR2 programme. An agreement in principle with the European Commission is to be formalised in early 2027."
+    entry: series-financing
+    source: "World Nuclear News"
+    url: "https://www.world-nuclear-news.org/articles/france-launches-second-phase-of-epr2-programme"
+  - date: 2026-12-08
+    text: "Site clearance began for a construction base at Primorskaya in Russia's Far East. Rosatom's first-concrete date is December 2027."
+    entry: series-financing
+    source: "World Nuclear News"
+    url: "https://www.world-nuclear-news.org/articles/work-begins-for-russias-far-easts-first-large-nuclear-power-plant"
+  - date: 2026-12-03
+    text: "A US transmission law, Public Law 119-155, was signed. It aims at shorter reviews and wider federal authority over some interstate lines, but no completed-project duration is published."
+    entry: grid-and-transmission
+    source: "US Congress"
+    url: "https://www.congress.gov/bill/119th-congress/house-bill/2347"
+  - date: 2026-12-02
+    text: "KHNP completed a full-scale steel-plate composite mock-up at the Shin Hanul 3 and 4 site, aiming to cut construction time. It is a company claim at mock-up scale."
+    entry: construction-robotics
+    source: "World Nuclear News"
+    url: "https://www.world-nuclear-news.org/articles/khnp-aims-to-cut-smr-construction-time-with-composite-structure"
+  - date: 2026-12-02
+    text: "Chongqing University unveiled a space-solar experimental base and announced a Dual-Star plan: two coordinated satellites between 2027 and 2029 to test the chain from generation to transmission."
+    entry: beamed-power
+    source: "China Daily"
+    url: "https://ex.chinadaily.com.cn/exchange/partners/70/rss/channel/www/columns/y38633/stories/WS6b100f7ee4b03ebf8519fed6.html"
+  - date: 2026-11-30
+    text: "RAPP-8 in India, 700 MWe, reached first criticality. It is not yet on the grid."
+    entry: series-financing
+    source: "World Nuclear News"
+    url: "https://www.world-nuclear-news.org/articles/first-criticality-for-indian-plant"
+  - date: 2026-11-26
+    text: "2026 year to date: 278 orbital launch attempts and 2,767 t of payload."
+    entry: launch-cadence
+    source: "Jonathan McDowell"
+    url: "https://planet4589.org/space/stats/out/tab1a.txt"
+  - date: 2026-11-25
+    text: "CGN poured first concrete for Taishan 3, an HPR1000, its fourth start of 2026 by the company's count."
+    entry: series-financing
+    source: "World Nuclear News"
+    url: "https://www.world-nuclear-news.org/articles/construction-of-third-unit-at-taishan-begins"
+  - date: 2026-11-19
+    text: "The ITER Council reviewed progress against the 2024 baseline without adopting a new schedule. Six of nine vacuum-vessel sector modules were in the pit."
+    entry: fusion-programmes
+    source: "ITER"
+    url: "https://www.iter.org/node/20687/iter-sustains-strong-project-execution"
+  - date: 2026-11-17
+    text: "France's nuclear safety authority issued an opinion on the draft decree that would authorize Penly 3 and 4, two EPR2 reactors. An opinion is not the decree and not a pour."
+    entry: licensing-cycle-times
+    source: "ASNR"
+    url: "https://reglementation-controle.asnr.fr/controle/epr-2"
+  - date: 2026-11-13
+    text: "Starship Flight 15 flew; the ship was caught and the booster lost. No delivered tonnes were stated. Company claim."
+    entry: space-industry-survey
+    source: "SpaceX"
+    url: "https://www.spacex.com/launches/starship-flight-15"

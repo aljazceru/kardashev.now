@@ -1,0 +1,36 @@
+terms:
+  - {term: "Kardashev scale", def: "A scale of civilizations by the power they use. Type I is about 10^16 W on the interpolation used here, Type II the power of a star, Type III the power of a galaxy.", see: kardashev-formula}
+  - {term: "K (Kardashev score)", def: "The continuous score K = (log10 W − 6) / 10, where W is power in watts. Humanity in 2025 is at K 0.7279.", see: k-score}
+  - {term: "Type I", def: "About 10^16 W, roughly 526 times humanity's 2025 average power of 19.02 TW.", see: growth-scenarios}
+  - {term: "W (watt)", def: "The unit of power, one joule per second. The site measures growth in watts.", see: energy-baseline}
+  - {term: "TW (terawatt)", def: "One trillion watts, 10^12 W."}
+  - {term: "EJ (exajoule)", def: "One quintillion joules, 10^18 J. One EJ a year is about 31.7 GW of average power.", see: k-score}
+  - {term: "TES (total energy supply)", def: "The energy supplied in a country or the world, as counted by the Energy Institute. It is the series behind the K-score tracker.", see: k-score}
+  - {term: "Average power", def: "Energy over a period divided by the length of the period. A plant's average power is lower than its nameplate when it does not run all the time.", see: energy-baseline}
+  - {term: "Nameplate capacity", def: "The maximum output of a plant, in watts. Additions are often reported as nameplate, which is not average power.", see: solar-plus-storage}
+  - {term: "Capacity factor", def: "Average output divided by nameplate output over a period."}
+  - {term: "Critical path", def: "The chain of limits that sets how fast the world's watts can grow.", see: critical-path}
+  - {term: "Series build", def: "Building several identical reactors in sequence, so one design, licence and crew repeat from unit to unit.", see: factory-and-crew}
+  - {term: "FOAK (first of a kind)", def: "The first plant of a new design, usually slower and more expensive than later copies.", see: cost-and-learning-curves}
+  - {term: "LWR (light-water reactor)", def: "The most common reactor type, cooled and moderated by ordinary water.", see: fission-survey}
+  - {term: "SMR (small modular reactor)", def: "A reactor of a few hundred megawatts or less, designed to be built in factories.", see: fission-survey}
+  - {term: "LTO (long-term operation)", def: "Running a reactor beyond its original design life through licence renewal and refurbishment.", see: life-extension-and-uprates}
+  - {term: "Uprate", def: "Raising the licensed output of an existing reactor.", see: life-extension-and-uprates}
+  - {term: "HALEU", def: "High-assay low-enriched uranium, enriched between 5% and 20%, needed by many advanced reactor designs.", see: fission-survey}
+  - {term: "Enrichment", def: "Raising the share of uranium-235 in uranium so it can fuel a reactor.", see: fission-survey}
+  - {term: "Overnight cost", def: "The cost of building a plant as if it were built overnight, excluding interest during construction.", see: cost-and-learning-curves}
+  - {term: "Learning curve", def: "How cost falls as cumulative installed capacity grows.", see: cost-and-learning-curves}
+  - {term: "FID (final investment decision)", def: "The decision by owners to commit money to build a project. It is not yet a construction start.", see: series-financing}
+  - {term: "First concrete", def: "The pour that marks the start of nuclear construction on a reactor.", see: licensing-cycle-times}
+  - {term: "Grid connection", def: "The point when a plant first delivers electricity to the grid.", see: grid-and-transmission}
+  - {term: "Interconnection queue", def: "The list of projects waiting for approval to connect to the grid.", see: capital-queues-and-build-balance}
+  - {term: "Curtailment", def: "Reducing a plant's output because the grid cannot take it.", see: grid-and-transmission}
+  - {term: "UHV (ultra-high voltage)", def: "Transmission lines at 800 kV DC or 1,000 kV AC, used to move large amounts of power over long distances.", see: grid-and-transmission}
+  - {term: "HTS (high-temperature superconductor)", def: "Materials that carry current without resistance at higher temperatures than older superconductors, used in compact fusion magnets.", see: hts-conductors-and-magnets}
+  - {term: "Tokamak", def: "A doughnut-shaped fusion device that holds plasma with magnetic fields.", see: fusion-survey}
+  - {term: "Stellarator", def: "A fusion device that holds plasma with twisted magnetic coils.", see: fusion-survey}
+  - {term: "Tritium breeding", def: "Making tritium, a fusion fuel, inside a reactor from lithium.", see: fusion-fuel-cycle}
+  - {term: "SBSP (space-based solar power)", def: "Collecting solar power in orbit and beaming it to Earth.", see: space-solar-survey}
+  - {term: "Rectenna", def: "A receiving antenna that converts beamed microwave power back into electricity.", see: space-solar-survey}
+  - {term: "Payload mass", def: "The mass delivered to orbit by launches.", see: launch-cadence}
+  - {term: "Maturity", def: "How far a path has come: theory, research, prototype or production."}

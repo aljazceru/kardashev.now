@@ -1,0 +1,23 @@
+{
+ "slug": "k-score",
+ "kind": "data",
+ "hub": "scale",
+ "type": "Data",
+ "maturity": "production",
+ "title": "K-score tracker",
+ "dek": "World total energy supply from 2015 to 2025, placed on the Kardashev scale.",
+ "from": "k-score",
+ "aliases": [
+  "K-score",
+  "tracker"
+ ],
+ "origin": "research",
+ "source": "wiki/pages/k-score.md",
+ "updated": "2026-12-10",
+ "sources": [
+  "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf",
+  "https://en.wikipedia.org/wiki/Kardashev_scale",
+  "https://www.iea.org/commentaries/why-useful-energy-is-key-to-understanding-global-energy-trends"
+ ],
+ "html": "<p>Definition used: K = (log10(W) − 6) / 10, where W is power used, in watts. Displayed on the Wikipedia Kardashev page. Conversion: 365.25 × 86400 = 31,557,600 s/year.</p>\n<h2>Boundary</h2>\n<p>Controllable usable power is not a published meter. Three ways of counting the same year's energy appear in the sources, and they are not the same number.</p>\n<p>The tracker is Energy Institute physical-energy-content total energy supply. It is the only published annual world series from 2015 to 2025. It is commercially traded fuels. It is not useful energy, and it does not measure how much of that energy people can control and use. The 2025 value, 600.31 EJ, is the series used here.</p>\n<p>IEA, 2026 commentary: in 2025 the world used 670 EJ of primary energy. About 470 EJ reached end users as final consumption. Equipment delivered around 275 EJ as useful energy. The same commentary's table prints world useful energy of 273.3 EJ in 2025, 266.9 EJ in 2024, and 197.3 EJ in 2010. Useful energy is a model. The commentary says it can only be estimated. It is not backfilled year by year. The table does not give 2015–2023. (<a class=\"ext\" href=\"https://www.iea.org/commentaries/why-useful-energy-is-key-to-understanding-global-energy-trends\" target=\"_blank\" rel=\"noreferrer\">IEA commentary</a>)</p>\n<p>Electricity is the metered controllable slice. Same review, 2025 generation: 32,201.9 TWh = 3.67 TW average. That is not this K. See <a class=\"in\" href=\"/kb/read/baseline/\">baseline</a>.</p>\n<p>Derived, not printed: 670 EJ is 21.23 TW, K 0.7327. 273.3 EJ is 8.66 TW, K 0.6938. Those rows are the cross-check, not the tracker.</p>\n<h2>Tracker, 2015–2025</h2>\n<p>Source for every EJ figure: Energy Institute Statistical Review of World Energy 2026, Total World, total energy supply. Printed on the 2025 row: 1.7% for 2025, and 1.4% a year for 2015–25. The Review adjusts growth rates for leap years. An unadjusted ratio of the endpoints is 1.37% a year. That is arithmetic. It does not replace the printed 1.4%. (<a class=\"ext\" href=\"https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf\" target=\"_blank\" rel=\"noreferrer\">PDF</a>)</p>\n<p>Average TW and K are derived. They are not printed by the Review.</p>\n<div class=\"table-wrap\"><table><thead><tr><th>Year</th><th>EJ/year</th><th>Average TW</th><th>K</th></tr></thead><tbody><tr><td>2015</td><td>523.80</td><td>16.598</td><td>0.7220</td></tr><tr><td>2016</td><td>528.82</td><td>16.757</td><td>0.7224</td></tr><tr><td>2017</td><td>539.02</td><td>17.081</td><td>0.7233</td></tr><tr><td>2018</td><td>553.03</td><td>17.524</td><td>0.7244</td></tr><tr><td>2019</td><td>556.63</td><td>17.639</td><td>0.7246</td></tr><tr><td>2020</td><td>532.75</td><td>16.882</td><td>0.7227</td></tr><tr><td>2021</td><td>560.01</td><td>17.746</td><td>0.7249</td></tr><tr><td>2022</td><td>568.58</td><td>18.017</td><td>0.7256</td></tr><tr><td>2023</td><td>579.16</td><td>18.352</td><td>0.7264</td></tr><tr><td>2024</td><td>592.18</td><td>18.765</td><td>0.7273</td></tr><tr><td>2025</td><td>600.31</td><td>19.023</td><td>0.7279</td></tr></tbody></table></div>\n<p>2020 is the only down year in the series. K in 2025 is 0.0059 above 2015. At the printed 1.4% a year, 10^16 W is about 451 years from the 2025 row. Arithmetic, not a forecast.</p>\n<p>A move of 0.01 in K is a factor of 10^0.1 ≈ 1.259 in power: about +4.9 TW, or +155 EJ/year, on the 2025 baseline.</p>\n<p>Type I in the mission: ~10^16 W.</p>"
+}

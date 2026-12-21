@@ -14,7 +14,7 @@ window.KDATA = {
   "k_step_tw": 4.9,
   "source": "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf",
   "page": "wiki/pages/k-score.md",
-  "year": "2025"
+  "year": 2025
  },
  "rates": [
   {
@@ -436,12 +436,12 @@ window.KDATA = {
   {
    "who": "research",
    "label": "You can read primary sources",
-   "title": "Answer an open question in this research",
-   "body": "The backlog is public in the wiki. Fetch a primary source, cite it, and close a question. Every answered P1 or P2 can change where people and capital are pointed.",
-   "fact": "Open questions are the backlog",
+   "title": "Help answer an open question",
+   "body": "Pick one of the open questions on the climb and answer it with a primary source. Every answer can change where people and capital are pointed.",
+   "fact": "Open questions show what is still unknown",
    "time": "An evening",
    "url": "",
-   "page": "wiki/open-questions.md"
+   "page": ""
   }
  ],
  "avoid": [
@@ -454,25 +454,32 @@ window.KDATA = {
  ],
  "watch": [
   {
-   "date": "2026-12-01",
-   "text": "Tianwan 7 entered commercial operation, 1,100 MWe net. Grid connection was 8 Oct.",
-   "grade": "scan",
-   "url": "",
-   "page": "wiki/log/2026-12-04-rotation.md"
+   "date": "2026-12-13",
+   "text": "San'ao 2 in China connected to the grid, its first kilowatt-hour. Commercial operation is expected in 2027.",
+   "grade": "checked",
+   "url": "https://www.world-nuclear-news.org/articles/second-reactor-at-chinas-sanao-connected-to-grid",
+   "page": "wiki/pages/approaches-fission.md"
+  },
+  {
+   "date": "2026-12-11",
+   "text": "EDF's board approved the final investment decision for six EPR2 reactors at Penly, Gravelines and Bugey, €72.8bn in 2020 euros. It still needs European Commission approval, and construction is expected to start in 2029.",
+   "grade": "checked",
+   "url": "https://www.world-nuclear-news.org/articles/edf-takes-epr2-programme-final-investment-decision",
+   "page": "wiki/pages/fission-series-financing.md"
   },
   {
    "date": "2026-11-30",
-   "text": "RAPP-8 reached first criticality. Not yet on the grid.",
-   "grade": "scan",
-   "url": "",
-   "page": "wiki/log/2026-12-04-rotation.md"
+   "text": "RAPP-8 in India, 700 MWe, reached first criticality. It is not yet on the grid.",
+   "grade": "checked",
+   "url": "https://www.world-nuclear-news.org/articles/first-criticality-for-indian-plant",
+   "page": "wiki/pages/fission-series-financing.md"
   },
   {
    "date": "2026-11-26",
    "text": "2026 year to date: 278 orbital attempts, 2,767 t of payload.",
-   "grade": "scan",
+   "grade": "checked",
    "url": "https://planet4589.org/space/stats/out/tab1a.txt",
-   "page": "wiki/log/2026-12-04-rotation.md"
+   "page": "wiki/pages/launch-cadence.md"
   },
   {
    "date": "2026-11-13",
@@ -482,20 +489,94 @@ window.KDATA = {
    "page": "wiki/pages/approaches-space-industry.md"
   }
  ],
+ "public_titles": {
+  "ai-compute": "AI and compute",
+  "approaches-cells": "Approaches map",
+  "approaches-enabling": "Enabling technologies",
+  "approaches-fission": "Fission survey",
+  "approaches-fusion": "Fusion survey",
+  "approaches-other-throughput": "Energy throughput survey",
+  "approaches-space-industry": "Space industry survey",
+  "approaches-space-solar": "Space solar survey",
+  "approaches-systems": "Systems, cost and measurement",
+  "approaches-trajectory-risk": "Trajectory risks",
+  "baseline": "Energy baseline",
+  "construction-robotics": "Construction robotics",
+  "critical-path": "Critical path",
+  "deep-dive-2026-12-03": "A closer look at the gaps",
+  "fission-factory-crew": "Factory and crew ceiling",
+  "fission-lto-uprates": "Life extension and uprates",
+  "fission-series-financing": "Series financing",
+  "fusion-fuel-cycle": "Fusion fuel cycle",
+  "fusion-worldwide": "Fusion programmes worldwide",
+  "geothermal": "Geothermal",
+  "grid-transmission": "Grid and transmission",
+  "growth-scenarios": "Growth scenarios",
+  "high-temp-materials": "High-temperature materials",
+  "hydro-remaining": "Remaining large hydro",
+  "k-score": "K-score tracker",
+  "launch-cadence": "Launch cadence",
+  "licensing-cycle-times": "Licensing cycle times",
+  "series-owners": "Who is contracting a batch",
+  "solar-decade-grid": "A decade of solar and grid",
+  "solar-storage": "Solar plus storage",
+  "space-solar-beamed": "Space solar: beamed power",
+  "synthesis": "What moves watts",
+  "trade-placements": "Nuclear trade placements",
+  "where-to-point-actions": "Actions for people and companies",
+  "where-to-point-people": "Where to point effort"
+ },
+ "public_pages": [
+  "ai-compute",
+  "approaches-cells",
+  "approaches-enabling",
+  "approaches-fission",
+  "approaches-fusion",
+  "approaches-other-throughput",
+  "approaches-space-industry",
+  "approaches-space-solar",
+  "approaches-systems",
+  "approaches-trajectory-risk",
+  "baseline",
+  "construction-robotics",
+  "critical-path",
+  "deep-dive-2026-12-03",
+  "fission-factory-crew",
+  "fission-lto-uprates",
+  "fission-series-financing",
+  "fusion-fuel-cycle",
+  "fusion-worldwide",
+  "geothermal",
+  "grid-transmission",
+  "growth-scenarios",
+  "high-temp-materials",
+  "hydro-remaining",
+  "k-score",
+  "launch-cadence",
+  "licensing-cycle-times",
+  "series-owners",
+  "solar-decade-grid",
+  "solar-storage",
+  "space-solar-beamed",
+  "synthesis",
+  "trade-placements",
+  "where-to-point-actions",
+  "where-to-point-people"
+ ],
  "pages": [
   {
-   "slug": "approaches-fission",
-   "title": "Fission — horizon scan 2026-12-03",
+   "slug": "approaches-cells",
+   "title": "Approaches cells",
    "status": "seed",
-   "updated": "2026-12-04",
-   "lead": "Civil fission survey. Net build rate, not physics, is what the parent-checked IAEA tables show. Factory and crew ceiling, filled 2026-12-04: factory and crew. Forge headroom is not the watt cap.",
-   "page": "wiki/pages/approaches-fission.md"
+   "updated": "2026-12-21",
+   "lead": "Cell tables for the approaches map. Claim a thin cell before writing the deep page. Never delete a cell.",
+   "page": "wiki/pages/approaches-cells.md"
   },
   {
    "slug": "approaches",
    "title": "Approaches map — mechanisms that could raise energy-capacity growth",
    "status": "seed",
-   "updated": "2026-12-04",
+   "updated": "2026-12-21",
    "lead": "Rank work by effect on the growth rate of controllable, usable power. Maturity: theory → research → prototype → production.",
    "page": "wiki/pages/approaches.md"
   },
@@ -503,7 +584,7 @@ window.KDATA = {
    "slug": "critical-path",
    "title": "Bottlenecks and critical path",
    "status": "seed",
-   "updated": "2026-12-04",
+   "updated": "2026-12-21",
    "lead": "Parent-checked 2026-12-03. Scan-only bottlenecks stay on the axis pages until re-read.",
    "page": "wiki/pages/critical-path.md"
   },
@@ -511,31 +592,231 @@ window.KDATA = {
    "slug": "fission-factory-crew",
    "title": "Fission factory and crew build-rate ceiling",
    "status": "seed",
-   "updated": "2026-12-04",
+   "updated": "2026-12-21",
    "lead": "The heavy-forging line can already supply more large reactors per year than the world is starting. The crew is a few thousand people per site. It becomes a build rate only if the next identical unit reloads it. A new forge does not add watt",
    "page": "wiki/pages/fission-factory-crew.md"
+  },
+  {
+   "slug": "trade-placements",
+   "title": "Nuclear trade placements",
+   "status": "seed",
+   "updated": "2026-12-21",
+   "lead": "Ranking unchanged. None of the programmes below prints an annual placement of nuclear-code welders or pipefitters onto a construction site. A cohort, a stock on one site, and a sector recruitment total are not a build rate. They do not move",
+   "page": "wiki/pages/trade-placements.md"
   },
   {
    "slug": "where-to-point-people",
    "title": "Where to point people",
    "status": "seed",
-   "updated": "2026-12-04",
-   "lead": "One person does not add a terawatt. A person adds a skill, a company, or capital into a bottleneck that does. Point them at the bottleneck, not at a feeling of participation.",
+   "updated": "2026-12-21",
+   "lead": "One person does not add a terawatt. The full list, with the standing doors, is where to point people — actions.",
    "page": "wiki/pages/where-to-point-people.md"
+  },
+  {
+   "slug": "approaches-systems",
+   "title": "Systems, cost, and measurement — horizon scan 2026-12-03",
+   "status": "seed",
+   "updated": "2026-12-20",
+   "lead": "Learning rates and cycle times. Climate targets are not the goal; a cost number can still be used.",
+   "page": "wiki/pages/approaches-systems.md"
+  },
+  {
+   "slug": "licensing-cycle-times",
+   "title": "Nuclear licensing cycle times",
+   "status": "seed",
+   "updated": "2026-12-20",
+   "lead": "Ranking unchanged. A construction permit, a site licence, and a safety evaluation are not a power plant. None of the gates below adds a watt. The total-energy rate remains 1.4% per year. Growth scenarios.",
+   "page": "wiki/pages/licensing-cycle-times.md"
+  },
+  {
+   "slug": "synthesis",
+   "title": "Synthesis — what moves watts, December 2026",
+   "status": "seed",
+   "updated": "2026-12-20",
+   "lead": "Parent-checked numbers only in the lead. Axis pages hold the wider scan and mark what was not re-read.",
+   "page": "wiki/pages/synthesis.md"
   },
   {
    "slug": "approaches-enabling",
    "title": "Enabling technologies — horizon scan 2026-12-03",
    "status": "seed",
-   "updated": "2026-12-03",
+   "updated": "2026-12-19",
    "lead": "Counts only where it raises generation, build rate, or design-iteration speed.",
    "page": "wiki/pages/approaches-enabling.md"
+  },
+  {
+   "slug": "construction-robotics",
+   "title": "Robotics and autonomous construction of energy plants",
+   "status": "seed",
+   "updated": "2026-12-19",
+   "lead": "Ranking unchanged. A shop weld, a finishing robot, and a claimed install rate are not a power plant. These tools do not add a watt. The total-energy rate remains 1.4% per year. Growth scenarios.",
+   "page": "wiki/pages/construction-robotics.md"
+  },
+  {
+   "slug": "high-temp-materials",
+   "title": "High-temperature and radiation-hard materials",
+   "status": "seed",
+   "updated": "2026-12-18",
+   "lead": "Ranking unchanged. These alloys do not add a watt. A temperature window is a design limit on a plant that is not on the ledger. Industrial plate is not a power plant. A coupon is not a first wall. HTS conductor supply stays on fusion progra",
+   "page": "wiki/pages/high-temp-materials.md"
+  },
+  {
+   "slug": "grid-transmission",
+   "title": "Grid and transmission",
+   "status": "seed",
+   "updated": "2026-12-17",
+   "lead": "Ranking unchanged. A line is not a power plant. Queues stall nameplate. They do not add an exajoule. The 2025 TES increment is still the renewables column on solar plus storage. Transmission matters only if it lets generation that would oth",
+   "page": "wiki/pages/grid-transmission.md"
+  },
+  {
+   "slug": "series-owners",
+   "title": "Who is contracting a batch of identical large reactors",
+   "status": "seed",
+   "updated": "2026-12-17",
+   "lead": "Ranking unchanged. A signed pair is not a cadence. A board decision is not first concrete. The only finished series outside China and Russia on the pages read here is Barakah, and it is finished. None of the open programmes has poured.",
+   "page": "wiki/pages/series-owners.md"
+  },
+  {
+   "slug": "solar-decade-grid",
+   "title": "Decade solar additions and grid kilometres",
+   "status": "seed",
+   "updated": "2026-12-17",
+   "lead": "Ranking unchanged. The series with annual rows is end-of-year solar nameplate. It is not useful energy, and it is not controllable average watts. A circuit-kilometre is not an exajoule. The total-energy rate remains 1.4% per year. Growth sc",
+   "page": "wiki/pages/solar-decade-grid.md"
+  },
+  {
+   "slug": "solar-storage",
+   "title": "Solar plus storage — 2015–2025",
+   "status": "seed",
+   "updated": "2026-12-17",
+   "lead": "Ranking unchanged. In the 2025 total-energy ledger, renewables added 3.21 EJ and nuclear added 0.33 EJ. Solar is most of the renewable increase. That is the largest fuel increment of the year, and it is still about a sixth of the first year",
+   "page": "wiki/pages/solar-storage.md"
+  },
+  {
+   "slug": "approaches-space-industry",
+   "title": "Space industrialization — horizon scan 2026-12-03",
+   "status": "seed",
+   "updated": "2026-12-16",
+   "lead": "Launch cadence is measured. The cadence and mass cell is parent-checked on launch cadence. Rows on this page that were not re-read stay scan notes. Current $/kg was not confirmed from a live price sheet.",
+   "page": "wiki/pages/approaches-space-industry.md"
+  },
+  {
+   "slug": "launch-cadence",
+   "title": "Launch cadence is mass, not watts",
+   "status": "seed",
+   "updated": "2026-12-16",
+   "lead": "Ranking unchanged. The measured quantity is tonnes to orbit, not watts. A faster launch rate does not enter the energy tracker until a payload is a metered power system. None of these pages prints that watt.",
+   "page": "wiki/pages/launch-cadence.md"
+  },
+  {
+   "slug": "hydro-remaining",
+   "title": "Remaining large hydro is a slow nameplate adder",
+   "status": "seed",
+   "updated": "2026-12-15",
+   "lead": "Ranking unchanged. The operating stock is real. One year's generation tracks rainfall, not the build. The nameplate adder is small next to solar. A development pipeline is not a plant. Pumped storage is not new energy.",
+   "page": "wiki/pages/hydro-remaining.md"
+  },
+  {
+   "slug": "approaches-space-solar",
+   "title": "Space solar and power beaming — horizon scan 2026-12-03",
+   "status": "seed",
+   "updated": "2026-12-14",
+   "lead": "Demonstrated beaming in this scan is kilowatts, not grid gigawatts. GW figures below are studies, not plants. The 2026-12-14 re-read is beamed power. Rows below are the 2026-12-03 scan.",
+   "page": "wiki/pages/approaches-space-solar.md"
+  },
+  {
+   "slug": "space-solar-beamed",
+   "title": "Space solar — beamed power is still a plan, not watts",
+   "status": "seed",
+   "updated": "2026-12-14",
+   "lead": "Still 0 W on a grid. No fetched page shows net-positive power from orbit to a ground load. A planned transmit of hundreds of watts, a kilowatt-class proposal, and a contractor cost model are not plants. They do not move the 1.4% rate. The 2",
+   "page": "wiki/pages/space-solar-beamed.md"
+  },
+  {
+   "slug": "where-to-point-actions",
+   "title": "Where to point people — actions",
+   "status": "seed",
+   "updated": "2026-12-14",
+   "lead": "One person does not add a terawatt. A person adds a skill, a company, or capital into a bottleneck that does. Point them at the bottleneck, not at a feeling of participation.",
+   "page": "wiki/pages/where-to-point-actions.md"
+  },
+  {
+   "slug": "fusion-fuel-cycle",
+   "title": "Fusion fuel cycle — breeding is a test, not watts",
+   "status": "seed",
+   "updated": "2026-12-13",
+   "lead": "Still 0 W. A closed deuterium-tritium cycle is a condition for any later D-T plant to sustain watts. It is not a 2026 plant, and it does not move the 1.4% rate. Breeding has not been demonstrated at plant scale. An external stock in kilogra",
+   "page": "wiki/pages/fusion-fuel-cycle.md"
+  },
+  {
+   "slug": "fusion-worldwide",
+   "title": "Fusion programmes — worldwide, 2026-12-05",
+   "status": "seed",
+   "updated": "2026-12-13",
+   "lead": "Still 0 W electrical. A worldwide read does not put fusion on the watt ledger. UKAEA's 2026–2030 strategy says that, under all technical pathways and historic market penetration, fusion is unlikely to make any significant contribution to gl",
+   "page": "wiki/pages/fusion-worldwide.md"
+  },
+  {
+   "slug": "approaches-fission",
+   "title": "Fission — horizon scan 2026-12-03",
+   "status": "seed",
+   "updated": "2026-12-12",
+   "lead": "Civil fission survey. Net build rate, not physics, is what the parent-checked IAEA tables show. Factory and crew ceiling, filled 2026-12-04: factory and crew. Life extension and uprates, filled 2026-12-12: LTO and uprates. Forge headroom is",
+   "page": "wiki/pages/approaches-fission.md"
+  },
+  {
+   "slug": "fission-lto-uprates",
+   "title": "LWR life extension and uprates",
+   "status": "seed",
+   "updated": "2026-12-12",
+   "lead": "Life extension keeps watts that would otherwise leave. It does not raise the compound growth rate. Ranking unchanged. A licence is not a new plant. An uprate on one unit is not a series.",
+   "page": "wiki/pages/fission-lto-uprates.md"
+  },
+  {
+   "slug": "fission-series-financing",
+   "title": "Fission series financing",
+   "status": "seed",
+   "updated": "2026-12-12",
+   "lead": "Ranking unchanged. A conditional loan is not a construction start. A start is not yet an exajoule. China is repeating a series at a compiled cost near $2,200–$2,700/kW. Korea finished an export series of four units. Russia finances exports ",
+   "page": "wiki/pages/fission-series-financing.md"
+  },
+  {
+   "slug": "ai-compute",
+   "title": "AI and compute — a load, not a plant",
+   "status": "seed",
+   "updated": "2026-12-11",
+   "lead": "Ranking unchanged. Data centres are a load. They do not add a joule to the generation ledger. A rack is not a power plant. Orbital compute delivers no watts and does not change a measured launch price.",
+   "page": "wiki/pages/ai-compute.md"
+  },
+  {
+   "slug": "k-score",
+   "title": "K-score tracker",
+   "status": "seed",
+   "updated": "2026-12-10",
+   "lead": "One row per parent-checked reading. Do not add a row from memory or from a scan note.",
+   "page": "wiki/pages/k-score.md"
+  },
+  {
+   "slug": "geothermal",
+   "title": "Geothermal",
+   "status": "seed",
+   "updated": "2026-12-09",
+   "lead": "Ranking unchanged. The operating stock is real and small. Next-generation geothermal is not on the 2026 ledger. A technical-potential slide is not a plant.",
+   "page": "wiki/pages/geothermal.md"
+  },
+  {
+   "slug": "growth-scenarios",
+   "title": "Growth scenarios — required rates to Type I",
+   "status": "seed",
+   "updated": "2026-12-06",
+   "lead": "Type I on the mission endpoint is 526 times today's measured supply. The printed world rate, 1.4%/year, takes 451 years. A 50-year path needs 13.3%/year. No fetched world series, and no large country's total-energy series, has printed that ",
+   "page": "wiki/pages/growth-scenarios.md"
   },
   {
    "slug": "approaches-fusion",
    "title": "Fusion — horizon scan 2026-12-03",
    "status": "seed",
-   "updated": "2026-12-03",
+   "updated": "2026-12-05",
    "lead": "No parent-checked device supplies grid electricity. Shot energy and scientific Q are not watts.",
    "page": "wiki/pages/approaches-fusion.md"
   },
@@ -546,30 +827,6 @@ window.KDATA = {
    "updated": "2026-12-03",
    "lead": "Parent-checked baseline is the Energy Institute 2026 physical-energy-content total energy supply, not a climate pathway.",
    "page": "wiki/pages/approaches-other-throughput.md"
-  },
-  {
-   "slug": "approaches-space-industry",
-   "title": "Space industrialization — horizon scan 2026-12-03",
-   "status": "seed",
-   "updated": "2026-12-03",
-   "lead": "Launch cadence is measured. Current $/kg was not confirmed from a live price sheet.",
-   "page": "wiki/pages/approaches-space-industry.md"
-  },
-  {
-   "slug": "approaches-space-solar",
-   "title": "Space solar and power beaming — horizon scan 2026-12-03",
-   "status": "seed",
-   "updated": "2026-12-03",
-   "lead": "Demonstrated beaming in this scan is kilowatts, not grid gigawatts. GW figures below are studies, not plants.",
-   "page": "wiki/pages/approaches-space-solar.md"
-  },
-  {
-   "slug": "approaches-systems",
-   "title": "Systems, cost, and measurement — horizon scan 2026-12-03",
-   "status": "seed",
-   "updated": "2026-12-03",
-   "lead": "Learning rates and cycle times. Climate targets are not the goal; a cost number can still be used.",
-   "page": "wiki/pages/approaches-systems.md"
   },
   {
    "slug": "approaches-trajectory-risk",
@@ -594,22 +851,6 @@ window.KDATA = {
    "updated": "2026-12-03",
    "lead": "Parent-checked means this session re-read the page. Deep-dive extract means a fetch in raw/deep/ with a verbatim quote stored there, not re-opened again for this page.",
    "page": "wiki/pages/deep-dive-2026-12-03.md"
-  },
-  {
-   "slug": "k-score",
-   "title": "K-score tracker",
-   "status": "seed",
-   "updated": "2026-12-03",
-   "lead": "One row per parent-checked reading. Do not add a row from memory or from a scan note.",
-   "page": "wiki/pages/k-score.md"
-  },
-  {
-   "slug": "synthesis",
-   "title": "Synthesis — what moves watts, December 2026",
-   "status": "seed",
-   "updated": "2026-12-03",
-   "lead": "Parent-checked numbers only in the lead. Axis pages hold the wider scan and mark what was not re-read.",
-   "page": "wiki/pages/synthesis.md"
   }
  ],
  "questions": [
@@ -640,18 +881,18 @@ window.KDATA = {
   },
   {
    "p": "P2",
-   "q": "Which apprenticeship or trade program actually places code welders and pipefitters on a nuclear construction site, in which country, and how many per year? The NCEA share is a workforce mix, not a placement count. where to point people",
-   "answered": false
+   "q": "Which apprenticeship or trade program actually places code welders and pipefitters on a nuclear construction site, in which country, and how many per year?",
+   "answered": true
   },
   {
    "p": "P2",
-   "q": "Which Western firm, if any, is contracting a batch of identical large reactors that reloads one site crew, on a schedule closer to China's 6.3-year mean than to Vogtle? A new forging press is not that firm. factory and crew",
+   "q": "Which Western firm, if any, is contracting a batch of identical large reactors that reloads one site crew, on a schedule closer to China's 6.3-year mean than to Vogtle? Not \"still none.\" UK DESNZ closed a RAB final investment decision on Sizewell C, a Hinkley copy, on 22 July 2025. No first-concrete date was on that page. Czech government and KHNP signed an EPC for two APR1000s at Dukovany on 4 June 2025, construction start targeted 2029, not poured. Poland's AP1000 programme: PEJ, 23 September 2026, agreed commercial terms of the EPC. Negotiations are not finalized. Three units, 3,750 MWe, grid expected from 2036. Site handed to Bechtel in August. Not a pour. DOE on 28 April 2025 expected construction in 2026. The later page governs. EDF's board approved a final investment decision on six EPR2s on 11 December 2026. World Nuclear News: subject to Commission approval of the state support, loan effective after the 2027 Finance Act, construction expected in 2029. Not a pour. The missing evidence is a European pour of the second identical unit, not the absence of a European financing decision. addendum",
    "answered": false
   },
   {
    "p": "P2",
    "q": "HTS conductor: annual production capacity, and whether it binds tokamak timelines. Scan has 2022–23 slides only.",
-   "answered": false
+   "answered": true
   },
   {
    "p": "P2",
@@ -660,40 +901,255 @@ window.KDATA = {
   },
   {
    "p": "P2",
-   "q": "Institutional cycle times that moved in the last three years (interconnection, nuclear licensing, launch licensing).",
+   "q": "Institutional cycle times, interconnection half. New grids take 5 to 15 years against 1 to 5 years for solar and wind. US projects built in 2025 waited a median of over 5 years from request to operation, in regions with data. H.R. 2347 became law on 3 December 2026 and prints no completed-project duration. A measured EU approval year was not fetched. grid and transmission",
+   "answered": false
+  },
+  {
+   "p": "P2",
+   "q": "Nuclear licensing cycle times that moved in the last three years.",
+   "answered": true
+  },
+  {
+   "p": "P2",
+   "q": "Launch licensing cycle time. Still open.",
    "answered": false
   },
   {
    "p": "P3",
-   "q": "Private fusion company schedule slips versus their own prior announcements. CFS 2021 \"net energy by 2025\" versus a 2027 target in the 2026 survey is a scan note.",
+   "q": "Private fusion company schedule slips versus their own prior announcements. CFS 2021 \"net energy by 2025\" versus a 2027 target in the 2026 survey is still a scan note; that 2021 page was not re-read. Proxima's own pages moved Alpha from 2031 (June 2025) to \"early 2030s\" (July 2026). Both are company claims. The 28 April 2026 CFS PJM request is a queue filing for a claimed 400 MW plant, not a meter. fusion programmes",
    "answered": false
   },
   {
    "p": "P3",
-   "q": "SMR projects that move from announced to under construction, or the reverse. Linglong-1 and Xiapu-1 grid dates were open at 31 Dec 2025.",
+   "q": "SMR projects that move from announced to under construction, or the reverse. World Nuclear Association, updated 25 November 2026, still lists Changjiang SMR-1 (ACP100, construction start 13 July 2021) and Xiapu 1 (CFR-600, construction start 29 December 2017) under construction, and prints no grid date for either. WNA China",
    "answered": false
   },
   {
    "p": "P3",
-   "q": "Launch cadence and payload mass, annual. McDowell tables are the watch list. 2024 launch count parent-checked via Space Foundation; later years not re-read.",
+   "q": "Launch cadence and payload mass, annual. Parent-checked 2026-12-16. McDowell tab1a still stamped 2026 Nov 26: 329 attempts in 2025, 3,194.0 t. ESA prints 324 launches and 2,730 tons. Not averaged. Launch cadence",
    "answered": false
   },
   {
    "p": "P3",
    "q": "Heavy-forging deliveries, not nameplate: what did CFHI, Shanghai Electric, Erzhong, and JSW ship in reactor-pressure-vessel sets in 2024–2026? IEA's 30 large reactors/year is capacity. factory and crew",
    "answered": false
+  },
+  {
+   "p": "P3",
+   "q": "A metered week of installed megawatts from a named solar-construction robot. Terabase's more than 20 MW per week is a 24-hour cycle-time claim, not a metered week. AES prints multi-MW completed and 100 MW scheduled, not a series. construction robotics",
+   "answered": false
+  },
+  {
+   "p": "P3",
+   "q": "Audited present civilian tritium stock, in kilograms. The CNL abstract of 11 June 2025 prints about 30 to 40 kg from CANDU reactors over the next three decades, and an ITER need in the 10 kg range in the late 2030s. That is not a present census. fuel cycle",
+   "answered": false
+  },
+  {
+   "p": "P3",
+   "q": "A 2026 country consumption split for India, Japan, Korea and the United Kingdom. The April 2025 report has older estimates. Russia was not a consumption row in either fetched table. AI and compute",
+   "answered": false
+  },
+  {
+   "p": "P3",
+   "q": "Whether onsite gas nameplate under construction connects, and whether any of it is outside the United States. Completed onsite capacity was unchanged to February 2026.",
+   "answered": false
+  },
+  {
+   "p": "P3",
+   "q": "Delivered watts, or a measured launch price, from an orbital computer. Not on the pages fetched.",
+   "answered": false
+  },
+  {
+   "p": "P3",
+   "q": "Measured DC watts at a ground receiver from an orbital power satellite. Japan's 720 W figure is a planned transmit. China's pages state no watts. beamed power",
+   "answered": false
+  },
+  {
+   "p": "P3",
+   "q": "Why IRENA highlights print 96% of the 2025 renewable-hydro increase from China when the statistics table prints China +4,820 MW of a world +18,384 MW. Not used as the China addition. remaining large hydro",
+   "answered": false
+  },
+  {
+   "p": "P3",
+   "q": "Yarlung Zangbo installed megawatts and a first-electricity date. Xinhua, 19 July 2025, prints a construction start and neither number.",
+   "answered": false
+  },
+  {
+   "p": "P3",
+   "q": "IHA India 4.2 GW and a 5 GW GERD completion, against the yearbook's India +1,615 MW and Ethiopia +3,993 MW. Not reconciled.",
+   "answered": false
+  },
+  {
+   "p": "P3",
+   "q": "The size of the 2025 hydropower generation decline. IHA says output fell and does not print the previous terawatt-hours.",
+   "answered": false
+  },
+  {
+   "p": "P3",
+   "q": "Where are the grid careers pages for ENEC, EWEC, CFE, ANEEL transmission-auction winners, Rosseti? Standing programmes that did return are on the people page. where to point people",
+   "answered": false
+  },
+  {
+   "p": "P3",
+   "q": "KenGen Olkaria I additional unit: the 18 June 2025 page still prints 63 MW and a first turbine by June 2026. That month has passed. The same page does not print completion. KenGen",
+   "answered": false
+  },
+  {
+   "p": "P3",
+   "q": "A storage crew that commissions average watts. Not fetched. Storage stays not a power plant.",
+   "answered": false
+  },
+  {
+   "p": "P3",
+   "q": "PGE and KenGen vacancy text. Career URLs returned no job list. GDC's portal listed no open positions.",
+   "answered": false
+  },
+  {
+   "p": "P3",
+   "q": "Korea domestic won per kilowatt, an audited Vogtle completion cost, and Japan or Latin America series financing. Not fetched. fission series financing",
+   "answered": false
+  },
+  {
+   "p": "P3",
+   "q": "India solar generation: the 2026 Review prints 168.6 TWh; Ember prints 196 TWh. Either leaves the ranking unchanged. solar plus storage",
+   "answered": false
+  },
+  {
+   "p": "P3",
+   "q": "World generation unlocked by batteries, beyond Chile's 2 TWh in 2025. Not fetched. Storage is not a power plant until that number exists.",
+   "answered": false
+  },
+  {
+   "p": "P3",
+   "q": "Physical-content world TES before 2015. The Energy Institute workbook back to 1965 is email-gated. The 2026 foreword's six-fold increase in energy demand over 75 years is the long statement until that workbook is read. It does not change the ranking: even that rate is centuries to 10^16 W. growth scenarios",
+   "answered": false
+  },
+  {
+   "p": "P3",
+   "q": "China UHV total kilometres and transfer gigawatts. The fetched GEM page prints 45 operating lines and not those totals. SASAC, 17 December 2025, prints 41 State Grid UHV projects and a summer peak above 225 million kilowatts, and not a kilometre total. decade solar and grid",
+   "answered": false
+  },
+  {
+   "p": "P3",
+   "q": "A world total of power-uprate megawatts. The 2026 IAEA books print plant examples, not a census. LTO and uprates",
+   "answered": false
+  },
+  {
+   "p": "P3",
+   "q": "Qinshan-1 extension grant, Daya Bay licence to 2053, the Koeberg decision, and the Angra 1 decision after the 2024 date the chapter printed. Not on the fetched pages.",
+   "answered": false
+  },
+  {
+   "p": "P3",
+   "q": "Japan's licensed-unit count after September 2023. The chapter's 33 units are that date.",
+   "answered": false
+  },
+  {
+   "p": "P3",
+   "q": "India annual transmission circuit-kilometres.",
+   "answered": true
   }
  ],
  "kscore": [
   {
+   "year": "2015",
+   "series": "Energy Institute, total energy supply",
+   "ej": 523.8,
+   "tw": 16.598,
+   "k": 0.722,
+   "growth": "",
+   "url": "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf"
+  },
+  {
+   "year": "2016",
+   "series": "Energy Institute, total energy supply",
+   "ej": 528.82,
+   "tw": 16.757,
+   "k": 0.7224,
+   "growth": "",
+   "url": "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf"
+  },
+  {
+   "year": "2017",
+   "series": "Energy Institute, total energy supply",
+   "ej": 539.02,
+   "tw": 17.081,
+   "k": 0.7233,
+   "growth": "",
+   "url": "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf"
+  },
+  {
+   "year": "2018",
+   "series": "Energy Institute, total energy supply",
+   "ej": 553.03,
+   "tw": 17.524,
+   "k": 0.7244,
+   "growth": "",
+   "url": "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf"
+  },
+  {
+   "year": "2019",
+   "series": "Energy Institute, total energy supply",
+   "ej": 556.63,
+   "tw": 17.639,
+   "k": 0.7246,
+   "growth": "",
+   "url": "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf"
+  },
+  {
+   "year": "2020",
+   "series": "Energy Institute, total energy supply",
+   "ej": 532.75,
+   "tw": 16.882,
+   "k": 0.7227,
+   "growth": "",
+   "url": "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf"
+  },
+  {
+   "year": "2021",
+   "series": "Energy Institute, total energy supply",
+   "ej": 560.01,
+   "tw": 17.746,
+   "k": 0.7249,
+   "growth": "",
+   "url": "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf"
+  },
+  {
+   "year": "2022",
+   "series": "Energy Institute, total energy supply",
+   "ej": 568.58,
+   "tw": 18.017,
+   "k": 0.7256,
+   "growth": "",
+   "url": "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf"
+  },
+  {
+   "year": "2023",
+   "series": "Energy Institute, total energy supply",
+   "ej": 579.16,
+   "tw": 18.352,
+   "k": 0.7264,
+   "growth": "",
+   "url": "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf"
+  },
+  {
+   "year": "2024",
+   "series": "Energy Institute, total energy supply",
+   "ej": 592.18,
+   "tw": 18.765,
+   "k": 0.7273,
+   "growth": "",
+   "url": "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf"
+  },
+  {
    "year": "2025",
-   "series": "EI Statistical Review 2026, Total World TES",
+   "series": "Energy Institute, total energy supply",
    "ej": 600.31,
    "tw": 19.023,
    "k": 0.7279,
-   "growth": "1.4%/yr, 2015–25, printed on the row",
+   "growth": "",
    "url": "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf"
   }
  ],
- "built": "2026-12-04"
+ "built": "2026-12-21"
 };

@@ -1,0 +1,451 @@
+# Editorial map: which research pages (or sections of them) become which public entries.
+# A research page that is not listed here is not published.
+# Fields: slug, kind (kb | guide | data), hub, type, maturity, title, dek, from (research page),
+#         sections (optional list of H3 headings to take), headings (optional heading renames),
+#         related, key_figure, aliases.
+
+hubs:
+  - id: scale
+    title: The scale and the critical path
+    question: Where does humanity stand in watts, and what sets the pace of the climb?
+    intro: Every year the world uses about 19 terawatts of energy on average, a Kardashev score of 0.73. Reaching Type I means about 526 times that. These pages show how the number is measured, which growth rates would get there within a lifetime, and which limits bind today.
+    from_deck: Situation · The clock · 526 lights · Brakes
+    figures:
+      - {value: "19.02 TW", label: "world total energy supply, average power, 2025", source: "Energy Institute", url: "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf"}
+      - {value: "K 0.7279", label: "Kardashev score on the Sagan interpolation", source: "derived", url: "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf"}
+      - {value: "1.4%/yr", label: "world growth rate, 2015 to 2025", source: "Energy Institute", url: "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf"}
+      - {value: "451 yr", label: "to Type I at 1.4% a year; 93 years at 7%", source: "derived", url: "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf"}
+    related: [fission, solar-grid, act]
+  - id: fission
+    title: Fission
+    question: Why does a proven power source add almost nothing to the world's watts?
+    intro: The nuclear fleet is large, but new reactors barely replace the ones that retire. What decides the pace is whether identical reactors are ordered in series, and whether the forges, crews, financing and permits can keep up.
+    from_deck: Instruments · Build clock · Brakes · Gate 1 "Order reactors in series"
+    figures:
+      - {value: "377.1 GW(e)", label: "operating fleet, 413 reactors, end 2025", source: "IAEA PRIS", url: "https://www-pub.iaea.org/MTCD/Publications/PDF/RDS-2_46web.pdf"}
+      - {value: "2,956 MW(e)", label: "connected in 2025, against 2.9 GW(e) retired", source: "IAEA PRIS", url: "https://www-pub.iaea.org/MTCD/Publications/PDF/RDS-2_46web.pdf"}
+      - {value: "76.9 GW(e)", label: "under construction in 15 countries; China 39.2 GW(e)", source: "IAEA PRIS", url: "https://www-pub.iaea.org/MTCD/Publications/PDF/RDS-2_46web.pdf"}
+      - {value: "30 / yr", label: "large reactors a year that world forging capacity can supply", source: "IEA, Jan 2025", url: "https://iea.blob.core.windows.net/assets/b6a6fc8c-c62e-411d-a15c-bf211ccc06f3/ThePathtoaNewEraforNuclearEnergy.pdf"}
+    related: [scale, act, fusion]
+  - id: fusion
+    title: Fusion
+    question: When could fusion add watts to the grid, and what stands in the way?
+    intro: Fusion has not yet delivered a watt to the grid. These pages track the state programmes, the private companies, the tritium fuel cycle and the materials a power plant would need.
+    from_deck: Instruments · Thrust · Gate 3 "Open the long path"
+    related: [scale, approaches, space]
+  - id: solar-grid
+    title: Solar, storage and grid
+    question: Solar adds the most new capacity. When does that raise the world's total power?
+    intro: Solar is the source adding the most generation. It raises the total only where it adds average watts, and where transmission and grid connections stop those watts from being thrown away.
+    from_deck: Instruments · Gate 2 "Make solar stack, not swap"
+    figures:
+      - {value: "647 GW", label: "solar additions in 2025, a record, 11% above 2024", source: "Ember", url: "https://ember-energy.org/latest-insights/global-electricity-review-2026/2025-in-review"}
+    related: [scale, hydro-geo, act]
+  - id: hydro-geo
+    title: Hydro and geothermal
+    question: How much can large hydro and geothermal still add?
+    intro: Large hydro and geothermal are real operating stock. Their yearly additions are small next to solar, and hydro output swings with rainfall.
+    related: [solar-grid, scale]
+  - id: space
+    title: Space and launch
+    question: Launch cadence is rising. Does any of it become watts on Earth?
+    intro: More launches lift more mass to orbit, but mass to orbit is not watts. Space solar power is still a plan, and beamed-power demonstrations are at prototype scale.
+    from_deck: Instruments · Thrust · Gate 3 "Open the long path"
+    figures:
+      - {value: "3,194 t", label: "payload mass to orbit in 2025, 329 orbital attempts", source: "Jonathan McDowell", url: "https://planet4589.org/space/stats/out/msatannual.txt"}
+    related: [approaches, fusion]
+  - id: act
+    title: Where you can act
+    question: What can you do, as a person or a company, that adds watts?
+    intro: One person does not add a terawatt. A person adds a skill, and a company adds capital or capacity, into a bottleneck that does. These guides and pages show the trades, jobs and companies that move the build rate.
+    from_deck: Your post
+    related: [fission, solar-grid]
+  - id: approaches
+    title: Approaches map
+    question: Which paths to more watts are running, which are prototypes, and which are still ideas?
+    intro: Every path the research tracks, from an idea to a plant that is already running, with its maturity and where to read more.
+    from_deck: Gate 3 "Open the long path"
+    related: [fusion, space, scale]
+
+entries:
+  # ---- scale ----
+  - slug: energy-baseline
+    kind: kb
+    hub: scale
+    type: Explainer
+    maturity: production
+    title: Energy baseline
+    dek: How the headline figure of 19.02 TW and K 0.7279 is reached, and what it does not claim.
+    from: baseline
+    aliases: [baseline, 19.02 TW, total energy supply]
+  - slug: growth-scenarios
+    kind: kb
+    hub: scale
+    type: Deep dive
+    maturity: production
+    title: Growth scenarios
+    dek: The growth rates needed to reach Type I in 50, 100 or 200 years, set against the rates the world has actually reached.
+    from: growth-scenarios
+    aliases: [Type I, 451 years, required growth]
+  - slug: critical-path
+    kind: kb
+    hub: scale
+    type: Deep dive
+    maturity: production
+    title: Bottlenecks and critical path
+    dek: The limits that bind today, ranked by how much they move the growth rate.
+    from: critical-path
+    aliases: [bottlenecks, critical path]
+  - slug: what-moves-watts
+    kind: kb
+    hub: scale
+    type: Deep dive
+    maturity: production
+    title: What moves watts
+    dek: What is already adding power, what is not on the grid yet, and which moves matter most.
+    from: synthesis
+    aliases: [synthesis]
+  - slug: four-questions
+    kind: kb
+    hub: scale
+    type: Deep dive
+    maturity: production
+    title: Four questions behind the numbers
+    dek: Which watts count, how fast reactors are built, whether fusion arrives before 2040, and what space solar would cost.
+    from: deep-dive-2026-12-03
+    aliases: [deep dive]
+  - slug: kardashev-formula
+    kind: kb
+    hub: scale
+    type: Explainer
+    maturity: production
+    title: The Kardashev formula and how K is measured
+    dek: Where K = (log10 W − 6) / 10 comes from, how it is worked out on published energy figures, and how fast the world has grown.
+    from: approaches-systems
+    sections: ["K formula wikipedia", "K formula origin gray 2020", "K zhang 2022", "K worked iea tes 2024", "Growth iea tes"]
+    aliases: [K formula, Sagan interpolation, Kardashev scale]
+  - slug: cost-and-learning-curves
+    kind: kb
+    hub: scale
+    type: Comparison
+    maturity: production
+    title: Cost per kilowatt and learning curves
+    dek: What solar, nuclear and gas capacity cost per kilowatt, and how solar costs fell as installed capacity grew.
+    from: approaches-systems
+    sections: ["Pv learning itrpv 16", "Pv learning itrpv 17 secondary", "Pv learning irena system", "Pv capex irena 2023", "Nuclear occ lovering 2016", "Capex eia sl 2023usd", "Pv silver and factory itrpv"]
+    aliases: [capex, learning rate, overnight cost]
+  - slug: capital-queues-and-build-balance
+    kind: kb
+    hub: scale
+    type: Deep dive
+    maturity: production
+    title: Capital, grid queues and the nuclear build balance
+    dek: How much capital a terawatt of new capacity takes, how long projects wait in grid queues, and how reactor starts compare with retirements.
+    from: approaches-systems
+    sections: ["Queue lbnl 2026", "Queue lbnl 2025 doubling", "License nrc vogtle col", "Forging wna", "Nuclear build balance wna", "Capital to add 1tw"]
+    tail_sections: ["Bottlenecks", "Low leverage"]
+    aliases: [interconnection queue, capital per TW]
+  - slug: trajectory-risks
+    kind: kb
+    hub: scale
+    type: Deep dive
+    maturity: production
+    title: Trajectory risks
+    dek: What slowed the climb before, from stalled nuclear builds to fleets switched off and concentrated supply.
+    from: approaches-trajectory-risk
+    aliases: [brakes, risks]
+  # ---- fission ----
+  - slug: fission-survey
+    kind: kb
+    hub: fission
+    type: Survey
+    maturity: production
+    title: "Fission: where the fleet stands"
+    dek: Fleet, the 2025 build rate, the construction pipeline, life extension, small modular reactors, costs and fuel.
+    from: approaches-fission
+    aliases: [nuclear fleet, SMR, HALEU, enrichment]
+  - slug: factory-and-crew
+    kind: kb
+    hub: fission
+    type: Deep dive
+    maturity: production
+    title: Factory and crew ceiling
+    dek: Forges can supply 30 large reactors a year. The limit is keeping one crew on the next identical unit.
+    from: fission-factory-crew
+    aliases: [forging, heavy forgings, crew, welders]
+    key_figure: 30 large reactors a year of forging capacity
+  - slug: series-financing
+    kind: kb
+    hub: fission
+    type: Deep dive
+    maturity: production
+    title: Financing a series
+    dek: Who pays for batches of identical large reactors, country by country, and at what cost per kilowatt.
+    from: fission-series-financing
+    aliases: [EPR2, financing]
+  - slug: series-owners
+    kind: kb
+    hub: fission
+    type: Deep dive
+    maturity: prototype
+    title: Who is contracting a batch
+    dek: The owners contracting identical large reactors, and whether any of them is a repeating series.
+    from: series-owners
+    aliases: [batch, Dukovany, series owners]
+  - slug: licensing-cycle-times
+    kind: kb
+    hub: fission
+    type: Comparison
+    maturity: production
+    title: Nuclear licensing cycle times
+    dek: How long nuclear permits and licences take in Korea, the UK, France, China, India and the US.
+    from: licensing-cycle-times
+    aliases: [permits, licensing, regulation]
+  - slug: life-extension-and-uprates
+    kind: kb
+    hub: fission
+    type: Deep dive
+    maturity: production
+    title: Life extension and uprates
+    dek: Keeping existing reactors running longer, and raising their output.
+    from: fission-lto-uprates
+    aliases: [LTO, uprates, lifetime extension]
+  # ---- fusion ----
+  - slug: fusion-survey
+    kind: kb
+    hub: fusion
+    type: Survey
+    maturity: research
+    title: "Fusion: worldwide survey"
+    dek: ITER, national machines, private companies and funding, and why none of it is grid power yet.
+    from: approaches-fusion
+  - slug: fusion-programmes
+    kind: kb
+    hub: fusion
+    type: Deep dive
+    maturity: prototype
+    title: Fusion programmes worldwide
+    dek: State programmes and company claims, with a table of first-electricity dates where any are stated.
+    from: fusion-worldwide
+    aliases: [ITER, EAST, SPARC, fusion table]
+  - slug: fusion-fuel-cycle
+    kind: kb
+    hub: fusion
+    type: Deep dive
+    maturity: research
+    title: Fusion fuel cycle
+    dek: Tritium supply and breeding, still a test programme.
+    from: fusion-fuel-cycle
+    aliases: [tritium, breeding]
+  - slug: high-temperature-materials
+    kind: kb
+    hub: fusion
+    type: Deep dive
+    maturity: research
+    title: High-temperature materials
+    dek: The steels and materials that fusion and advanced reactors need.
+    from: high-temp-materials
+    aliases: [RAFM, materials]
+  # ---- solar, storage, grid ----
+  - slug: solar-plus-storage
+    kind: kb
+    hub: solar-grid
+    type: Deep dive
+    maturity: production
+    title: Solar plus storage
+    dek: Solar additions and generation from 2015 to 2025, and why storage is not generation.
+    from: solar-storage
+    aliases: [solar, batteries, storage]
+  - slug: decade-of-solar-and-grid
+    kind: kb
+    hub: solar-grid
+    type: Deep dive
+    maturity: production
+    title: A decade of solar and grid
+    dek: Ten years of solar additions beside the grid kilometres built to carry them.
+    from: solar-decade-grid
+  - slug: grid-and-transmission
+    kind: kb
+    hub: solar-grid
+    type: Deep dive
+    maturity: production
+    title: Grid and transmission
+    dek: Transmission build-out and connection queues worldwide.
+    from: grid-transmission
+    aliases: [UHV, interconnection, transmission]
+  - slug: where-2025-energy-came-from
+    kind: kb
+    hub: solar-grid
+    type: Survey
+    maturity: production
+    title: Where the added energy came from in 2025
+    dek: The 2025 change in world energy supply, source by source.
+    from: approaches-other-throughput
+    aliases: [energy throughput, wind, coal, gas]
+  - slug: ai-and-compute
+    kind: kb
+    hub: solar-grid
+    type: Deep dive
+    maturity: production
+    title: AI and compute
+    dek: Data-centre electricity demand, and the contracts that pay for new plants.
+    from: ai-compute
+    aliases: [data centres, offtake]
+  # ---- hydro and geothermal ----
+  - slug: remaining-large-hydro
+    kind: kb
+    hub: hydro-geo
+    type: Deep dive
+    maturity: production
+    title: Remaining large hydro
+    dek: Hydro capacity added in 2025, by region, and the projects still in the pipeline.
+    from: hydro-remaining
+    aliases: [hydropower, GERD]
+  - slug: geothermal
+    kind: kb
+    hub: hydro-geo
+    type: Deep dive
+    maturity: production
+    title: Geothermal
+    dek: Conventional geothermal stock and next-generation projects.
+    from: geothermal
+  # ---- space ----
+  - slug: launch-cadence
+    kind: kb
+    hub: space
+    type: Deep dive
+    maturity: production
+    title: Launch cadence
+    dek: Orbital launches and payload mass by year.
+    from: launch-cadence
+    aliases: [launches, mass to orbit, Starship]
+  - slug: space-industry-survey
+    kind: kb
+    hub: space
+    type: Survey
+    maturity: production
+    title: Space industry survey
+    dek: Launch prices, reuse, Starship and off-world resources.
+    from: approaches-space-industry
+  - slug: beamed-power
+    kind: kb
+    hub: space
+    type: Deep dive
+    maturity: prototype
+    title: "Space solar: beamed power"
+    dek: Demonstrations of power beamed over distance, country by country.
+    from: space-solar-beamed
+    aliases: [power beaming, SBSP]
+  - slug: space-solar-survey
+    kind: kb
+    hub: space
+    type: Survey
+    maturity: research
+    title: Space solar survey
+    dek: Studies, designs and demonstrations of space-based solar power.
+    from: approaches-space-solar
+  # ---- act ----
+  - slug: actions-for-people
+    kind: guide
+    hub: act
+    type: Guide
+    maturity: production
+    title: Actions for people
+    dek: What you can do, by what you bring, a trade, plant operations, study, code or research.
+    from: where-to-point-actions
+    sections_h2: ["Small scale — a person with time", "Lower-leverage than it looks", "Looks useful, adds little", "Non-nuclear actions", "How to choose for a specific person"]
+    intro: true
+    aliases: [jobs, careers, trades]
+  - slug: actions-for-companies
+    kind: guide
+    hub: act
+    type: Guide
+    maturity: production
+    title: Actions for companies and funders
+    dek: Where a company or an investor can put capital and capacity so that it adds watts.
+    from: where-to-point-actions
+    sections_h2: ["Company scale — a founder or a check", "Lower-leverage than it looks", "Looks useful, adds little", "Non-nuclear actions"]
+    intro: true
+    aliases: [founders, investors, companies]
+  - slug: where-effort-counts
+    kind: guide
+    hub: act
+    type: Guide
+    maturity: production
+    title: Where your effort counts
+    dek: The short version, where effort counts and what looks useful but adds little.
+    from: where-to-point-people
+  - slug: nuclear-trade-placements
+    kind: kb
+    hub: act
+    type: Deep dive
+    maturity: production
+    title: Nuclear trade placements
+    dek: Welder and pipefitter training and placement programmes worldwide.
+    from: trade-placements
+    aliases: [welders, pipefitters, apprenticeships]
+  - slug: construction-robotics
+    kind: kb
+    hub: act
+    type: Deep dive
+    maturity: prototype
+    title: Construction robotics
+    dek: Robots in plant construction, and what they have delivered so far.
+    from: construction-robotics
+  # ---- approaches / enabling ----
+  - slug: hts-conductors-and-magnets
+    kind: kb
+    hub: approaches
+    type: Deep dive
+    maturity: prototype
+    title: HTS conductors and magnets
+    dek: High-temperature superconducting tape supply and the magnets built from it.
+    from: approaches-enabling
+    sections: ["HTS conductor supply", "HTS magnets"]
+    aliases: [HTS, superconductors, magnets]
+  - slug: enabling-materials-and-robotics
+    kind: kb
+    hub: approaches
+    type: Deep dive
+    maturity: research
+    title: Enabling materials, robotics and self-replicating manufacturing
+    dek: Radiation-hard materials, construction robotics, and the idea of factories that build copies of themselves.
+    from: approaches-enabling
+    sections: ["High-temperature and radiation-hard materials", "Robotics and autonomous construction of energy plants", "Self-replicating or highly autonomous manufacturing"]
+  - slug: ai-for-design
+    kind: kb
+    hub: approaches
+    type: Deep dive
+    maturity: research
+    title: AI for plasma, materials and design
+    dek: Where AI speeds up fusion and materials design, and why that is not yet watts.
+    from: approaches-enabling
+    sections: ["AI for plasma, materials, and design iteration"]
+  - slug: storage-as-generation-unlock
+    kind: kb
+    hub: approaches
+    type: Deep dive
+    maturity: production
+    title: Storage and power electronics as generation unlocks
+    dek: Storage adds watts to the total only where it lets generation that would be lost reach users.
+    from: approaches-enabling
+    sections: ["Storage and power electronics only as generation unlocks"]
+    tail_sections: ["Bottlenecks", "Low leverage"]
+  # ---- data ----
+  - slug: k-score
+    kind: data
+    hub: scale
+    type: Data
+    maturity: production
+    title: K-score tracker
+    dek: World total energy supply from 2015 to 2025, placed on the Kardashev scale.
+    from: k-score
+    aliases: [K-score, tracker]
+  - slug: approaches
+    kind: data
+    hub: approaches
+    type: Data
+    maturity: production
+    title: Approaches map
+    dek: Each approach, its maturity, and where to read more.
+    from: approaches-cells

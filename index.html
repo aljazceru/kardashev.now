@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-base="/kb/">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600&family=Inter:wght@400;500;600&family=Martian+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assets/deck-kb.css">
 </head>
 <body>
 <canvas id="scene" aria-hidden="true"></canvas>
@@ -26,6 +27,8 @@
   <div class="hud-r">
     <span class="hud-t" id="hudT"></span><span class="hud-n" id="hudN"></span>
     <button type="button" class="hbtn" id="btnSrc" title="Sources for this scene (N)">Sources</button>
+    <a class="hbtn" href="topics/" title="Topics and data">Topics</a>
+    <button type="button" class="hbtn" data-search-open title="Search the library (/)">Search</button>
     <button type="button" class="hbtn" id="btnIdx" title="All scenes (O)">Index</button>
     <button type="button" class="hbtn" id="btnRead" title="Read as one page (R)">Read</button>
   </div>
@@ -41,6 +44,7 @@
     <p class="say l" data-b="2">That is <em>526</em> of us.</p>
     <p class="say l" data-b="3">One number decides when we get there: how fast we grow.</p>
     <p class="fine" data-b="1">Illustration: the planet at Type I. The ring stands for power that has left the ground.</p>
+    <nav class="deep" data-b="3" aria-label="Dig deeper"><a href="topics/scale/">Dig deeper: The scale and the critical path <span aria-hidden="true">→</span></a></nav>
   </div>
   <p class="cue" data-b="0-0"><span>Scroll, swipe or press</span> <kbd>→</kbd></p>
 </section>
@@ -64,6 +68,7 @@
         <div class="chips" id="presets" role="group" aria-label="Preset growth rates"></div>
         <div class="c-year"><span>Planet shows</span><div class="seg" id="years" role="group" aria-label="Year shown on the planet"></div></div>
         <div class="readout" id="readout" aria-live="polite"></div>
+        <nav class="deep" aria-label="Dig deeper"><a href="topics/scale/">Dig deeper: The scale and the critical path <span aria-hidden="true">→</span></a></nav>
       </div>
     </div>
   </div>
@@ -76,12 +81,14 @@
     <div class="cells-box" data-b="0"><div class="cells" id="cells" role="img"></div></div>
     <p class="cells-cap" id="cellsCap" data-b="1"></p>
     <div class="readouts" id="readouts" data-b="2"></div>
+  
+    <nav class="deep" data-b="2" aria-label="Dig deeper"><a href="topics/scale/">Dig deeper: The scale and the critical path <span aria-hidden="true">→</span></a></nav>
   </div>
 </section>
 
 <section class="scene s-inst" id="instruments" data-title="Instruments" data-pose="sun">
   <div class="stage layered wide">
-    <div class="intro" data-b="0-0"><h2 class="say l">Four instruments set the slope of the climb.</h2><p class="sub">Solar and launch are climbing. Fission is flat. Fusion has yet to make a watt.</p></div>
+    <div class="intro" data-b="0-0"><h2 class="say l">Four instruments set the slope of the climb.</h2><p class="sub">Solar and launch are climbing. Fission is flat. Fusion has yet to make a watt.</p><nav class="deep" aria-label="Dig deeper"><a href="topics/fission/">Dig deeper: Fission <span aria-hidden="true">→</span></a></nav></div>
     <div class="slides" id="gauges"></div>
   </div>
 </section>
@@ -92,19 +99,21 @@
     <p class="sub" data-b="0" id="raceSub"></p>
     <div class="race" id="raceBox" data-b="1"></div>
     <p class="say m" data-b="2">Everything slowing the climb is a rule, a decision or a habit. All of it can be changed.</p>
+  
+    <nav class="deep" data-b="2" aria-label="Dig deeper"><a href="kb/factory-and-crew/">Dig deeper: Factory and crew ceiling <span aria-hidden="true">→</span></a></nav>
   </div>
 </section>
 
 <section class="scene s-force s-drag" id="brakes" data-title="Brakes" data-pose="low">
   <div class="stage layered wide">
-    <div class="intro" data-b="0-0"><h2 class="say l">The brakes are decisions, not physics.</h2><p class="sub">What has held the climb back, measured.</p></div>
+    <div class="intro" data-b="0-0"><h2 class="say l">The brakes are decisions, not physics.</h2><p class="sub">What has held the climb back, measured.</p><nav class="deep" aria-label="Dig deeper"><a href="topics/scale/#brakes">Dig deeper: The scale and the critical path <span aria-hidden="true">→</span></a></nav></div>
     <div class="slides" id="drag"></div>
   </div>
 </section>
 
 <section class="scene s-force s-thrust" id="thrust" data-title="Thrust" data-pose="orbit">
   <div class="stage layered wide">
-    <div class="intro" data-b="0-0"><h2 class="say l">And the engines that already work.</h2><p class="sub">What is pushing the climb forward, measured.</p></div>
+    <div class="intro" data-b="0-0"><h2 class="say l">And the engines that already work.</h2><p class="sub">What is pushing the climb forward, measured.</p><nav class="deep" aria-label="Dig deeper"><a href="topics/scale/">Dig deeper: The scale and the critical path <span aria-hidden="true">→</span></a></nav></div>
     <div class="slides" id="thrustSlides"></div>
   </div>
 </section>
@@ -113,6 +122,7 @@
   <div class="stage stack wide">
     <h2 class="say l" data-b="0">Three gates between 19 terawatts and Type I.</h2>
     <p class="sub" data-b="0">Ranked by how much each moves the growth rate of total power. The first binds today.</p>
+    <nav class="deep" data-b="0" aria-label="Dig deeper"><a href="topics/fission/">Dig deeper: Fission <span aria-hidden="true">→</span></a></nav>
     <svg class="route" id="route" aria-hidden="true" data-b="0"></svg>
     <div class="slides" id="gateSlides"></div>
   </div>
@@ -124,6 +134,7 @@
     <p class="say l dim2" data-b="0">One person can fill the job that stops one.</p>
     <div class="roles" id="roles" role="group" aria-label="What you bring" data-b="1"></div>
     <div class="briefs" id="briefs" aria-live="polite" data-b="1"></div>
+    <nav class="deep" data-b="2" aria-label="Dig deeper"><a href="topics/act/">Dig deeper: Where you can act <span aria-hidden="true">→</span></a></nav>
     <div class="offcourse" data-b="2"><h3>Off course</h3><ul id="avoid"></ul></div>
   </div>
 </section>
@@ -136,6 +147,8 @@
       <p class="sub" data-b="0">Reactors connected, rockets flown, tonnes lifted. Each entry carries its source and how well it has been checked.</p>
     </div>
     <div class="panel scroll" data-b="1"><div id="watch"></div></div>
+  
+    <nav class="deep" data-b="1" aria-label="Dig deeper"><a href="whats-new/">Dig deeper: What's new <span aria-hidden="true">→</span></a></nav>
   </div>
 </section>
 
@@ -143,10 +156,12 @@
   <div class="stage split">
     <div>
       <h2 class="say l" data-b="0" id="qHead"></h2>
-      <p class="sub" data-b="0">Each one is an open question in the research. Answer one with a primary source and the plan changes.</p>
+      <p class="sub" data-b="0">Each one is still open. Answer one with a primary source and the plan changes.</p>
       <p class="fine" data-b="0" id="qDone"></p>
     </div>
     <ol class="qlist panel scroll" id="qlist" data-b="1"></ol>
+  
+    <nav class="deep" data-b="1" aria-label="Dig deeper"><a href="whats-new/">Dig deeper: answered questions appear in What's new <span aria-hidden="true">→</span></a></nav>
   </div>
 </section>
 
@@ -157,7 +172,7 @@
     <div class="endgrid" data-b="1">
       <div><h3>Signal strength</h3><ul class="legend" id="legend"></ul></div>
       <div><h3>How this works</h3><p id="built"></p>
-        <div class="btns"><a class="cta" href="#open">Start again</a><a class="cta ghost" href="#you/1">Find your post</a><button type="button" class="cta ghost" id="endRead">Read as one page</button></div>
+        <div class="btns"><a class="cta" href="#open">Start again</a><a class="cta ghost" href="#you/1">Find your post</a><a class="cta" href="topics/">Dig deeper: Topics <span aria-hidden="true">→</span></a><button type="button" class="cta ghost" id="endRead">Read as one page</button></div>
       </div>
     </div>
   </div>
@@ -191,10 +206,11 @@
   </dl>
 </div>
 
-<noscript><p class="nojs">The figures on this page are written in by a script from the research data. Turn on JavaScript to see them.</p></noscript>
+<noscript><p class="nojs">The figures here are filled in by a script. Turn on JavaScript to see them.</p></noscript>
 
 <script src="data.js"></script>
 <script src="scene.js"></script>
 <script src="main.js"></script>
+<script src="assets/search.js" defer></script>
 </body>
 </html>
