@@ -358,7 +358,7 @@ for p in ids:
         if re.match(r"(https?|data|mailto):", href):
             continue
         path, _, frag = href.partition("#")
-        target = p if not path else DIST / path[len(BASE):]
+        target = p if not path else DIST / path[len(BASE):].partition("?")[0]
         if target.is_dir() or path.endswith("/"):
             target = target / "index.html"
         if not target.exists() or (frag and frag not in ids.get(target, ())):

@@ -1,5 +1,6 @@
 """Shared pieces of every page: the shell with the scale line, the instruments that appear both in the
 story and on the topic pages (race, rate slider, roles, bars), and those that appear in one of them."""
+import hashlib
 import html
 import json
 import math
@@ -16,6 +17,11 @@ BASE = BASE.replace("//", "/")
 
 def u(path=""):
     return BASE + path.lstrip("/")
+
+
+def code(name):
+    """A stylesheet or script, addressed by its content, so a browser never pairs a new page with an old one."""
+    return u(f"assets/{name}?v={hashlib.sha1((ROOT / 'assets' / name).read_bytes()).hexdigest()[:8]}")
 
 
 def esc(s):
@@ -288,7 +294,7 @@ def page(title, body, current=None, description="", cls=""):
 <link rel="icon" href="{u("favicon.svg")}">
 <link rel="preload" href="{u("assets/fonts/unbounded.woff2")}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{u("assets/fonts/inter.woff2")}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{u("assets/site.css")}"><script>document.documentElement.classList.add('js')</script></head>
+<link rel="stylesheet" href="{code("site.css")}"><script>document.documentElement.classList.add('js')</script></head>
 <body class="{cls}"><a class="skip" href="#main">Skip to content</a>
 <header class="hud"><a class="brand" href="{u()}" aria-label="Kardashev, home">{LOGO}<span>Kardashev</span></a>
 <nav aria-label="Main">{nav}</nav>
@@ -300,6 +306,6 @@ def page(title, body, current=None, description="", cls=""):
 <div><nav aria-label="Reference"><a href="{u("data/k-score/")}">K-score tracker</a><a href="{u("data/measure/")}">How we measure</a><a href="{u("glossary/")}">Glossary</a><a href="{u("sources/")}">Sources</a><a href="{u("about/")}">About</a></nav>
 <p>Figures updated {UPDATED}. Earth at night: NASA Black Marble 2016 and Blue Marble.</p></div></div></footer>
 <script type="application/json" id="climb">{climb}</script>
-{f'<script src="{u("assets/scene.js")}"></script>' if "<canvas" in body else ""}<script src="{u("assets/site.js")}"></script><script src="{u("assets/search.js")}" defer></script>
+{f'<script src="{code("scene.js")}"></script>' if "<canvas" in body else ""}<script src="{code("site.js")}"></script><script src="{code("search.js")}" defer></script>
 </body></html>
 """
