@@ -1,7 +1,7 @@
 {
   "name": "kardashev-now",
   "private": true,
-  "description": "Dependencies for the research importer used by the option B preview build.",
+  "description": "Dependencies for the research importer that re-imports the entries (scripts/import_research.py).",
   "dependencies": {
     "gray-matter": "^4.0.3",
     "marked": "^15.0.12"

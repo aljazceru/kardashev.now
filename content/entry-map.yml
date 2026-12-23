@@ -2,69 +2,140 @@
 # A research page that is not listed here is not published.
 # Fields: slug, kind (kb | guide | data), hub, type, maturity, title, dek, from (research page),
 #         sections (optional list of H3 headings to take), headings (optional heading renames),
-#         related, key_figure, aliases.
+#         related, aliases. The number an entry leads with is in figures.yml.
+# Topic fields: pose (camera position in assets/scene.js) and place (what it shows), scenes (chapters
+#         of the briefing it continues), gauge (id in content.json) or reading (the number the topic
+#         opens with), chart (the instrument: clock, race, roles, board, table, or bars given here,
+#         where proof is copied from the entry and checked by the build), groups (its entries in order).
 
 hubs:
   - id: scale
     title: The scale and the critical path
     question: Where does humanity stand in watts, and what sets the pace of the climb?
     intro: Every year the world uses about 19 terawatts of energy on average, a Kardashev score of 0.73. Reaching Type I means about 526 times that. These pages show how the number is measured, which growth rates would get there within a lifetime, and which limits bind today.
-    from_deck: Situation · The clock · 526 lights · Brakes
-    figures:
-      - {value: "19.02 TW", label: "world total energy supply, average power, 2025", source: "Energy Institute", url: "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf"}
-      - {value: "K 0.7279", label: "Kardashev score on the Sagan interpolation", source: "derived", url: "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf"}
-      - {value: "1.4%/yr", label: "world growth rate, 2015 to 2025", source: "Energy Institute", url: "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf"}
-      - {value: "451 yr", label: "to Type I at 1.4% a year; 93 years at 7%", source: "derived", url: "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf"}
+    pose: scale
+    place: The Nile, Arabia and the Gulf at night
+    scenes: [open, clock, forces]
+    reading: {value: "0.7279", unit: "K, the Kardashev score in 2025", note: "19.02 TW, growing 1.4% a year. Type I is K 1, about 451 years away at that rate.", grade: derived, url: "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf"}
+    chart: {kind: clock, title: Set the growth rate}
+    groups:
+      - [Start here, [energy-baseline, growth-scenarios, critical-path]]
+      - [What moves the climb, [what-moves-watts, four-questions, trajectory-risks]]
+      - ["Measurement, cost and capital", [k-score, kardashev-formula, cost-and-learning-curves, capital-queues-and-build-balance]]
     related: [fission, solar-grid, act]
   - id: fission
     title: Fission
     question: Why does a proven power source add almost nothing to the world's watts?
     intro: The nuclear fleet is large, but new reactors barely replace the ones that retire. What decides the pace is whether identical reactors are ordered in series, and whether the forges, crews, financing and permits can keep up.
-    from_deck: Instruments · Build clock · Brakes · Gate 1 "Order reactors in series"
-    figures:
-      - {value: "377.1 GW(e)", label: "operating fleet, 413 reactors, end 2025", source: "IAEA PRIS", url: "https://www-pub.iaea.org/MTCD/Publications/PDF/RDS-2_46web.pdf"}
-      - {value: "2,956 MW(e)", label: "connected in 2025, against 2.9 GW(e) retired", source: "IAEA PRIS", url: "https://www-pub.iaea.org/MTCD/Publications/PDF/RDS-2_46web.pdf"}
-      - {value: "76.9 GW(e)", label: "under construction in 15 countries; China 39.2 GW(e)", source: "IAEA PRIS", url: "https://www-pub.iaea.org/MTCD/Publications/PDF/RDS-2_46web.pdf"}
-      - {value: "30 / yr", label: "large reactors a year that world forging capacity can supply", source: "IEA, Jan 2025", url: "https://iea.blob.core.windows.net/assets/b6a6fc8c-c62e-411d-a15c-bf211ccc06f3/ThePathtoaNewEraforNuclearEnergy.pdf"}
+    pose: fission
+    place: Eastern China, Korea and Japan at night
+    scenes: [instruments, race, forces, gates]
+    gauge: nuclear
+    chart: {kind: race, title: "Same machine. Different clocks."}
+    groups:
+      - [Start here, [fission-survey, factory-and-crew]]
+      - [Series orders and financing, [series-owners, series-financing]]
+      - ["Permits, lifetime and upgrades", [licensing-cycle-times, life-extension-and-uprates]]
     related: [scale, act, fusion]
   - id: fusion
     title: Fusion
     question: When could fusion add watts to the grid, and what stands in the way?
     intro: Fusion has not yet delivered a watt to the grid. These pages track the state programmes, the private companies, the tritium fuel cycle and the materials a power plant would need.
-    from_deck: Instruments · Thrust · Gate 3 "Open the long path"
+    pose: fusion
+    place: Western Europe at night
+    scenes: [instruments, forces, gates]
+    gauge: fusion
+    chart: {kind: table, title: "First electricity, as each programme states it", entry: fusion-programmes}
+    groups:
+      - [Start here, [fusion-survey, fusion-programmes]]
+      - [Fuel and materials, [fusion-fuel-cycle, high-temperature-materials]]
     related: [scale, approaches, space]
   - id: solar-grid
     title: Solar, storage and grid
     question: Solar adds the most new capacity. When does that raise the world's total power?
     intro: Solar is the source adding the most generation. It raises the total only where it adds average watts, and where transmission and grid connections stop those watts from being thrown away.
-    from_deck: Instruments · Gate 2 "Make solar stack, not swap"
-    figures:
-      - {value: "647 GW", label: "solar additions in 2025, a record, 11% above 2024", source: "Ember", url: "https://ember-energy.org/latest-insights/global-electricity-review-2026/2025-in-review"}
+    pose: solar
+    place: India at night
+    scenes: [instruments, gates]
+    gauge: solar
+    chart:
+      kind: columns
+      title: Solar added each year
+      note: Net additions in gigawatts, worked out from the year-end stock. Nameplate capacity, not average power.
+      rows: [["2017", 94], ["2018", 96], ["2019", 102], ["2020", 131], ["2021", 145], ["2022", 192], ["2023", 366], ["2024", 459], ["2025", 514]]
+      entry: decade-of-solar-and-grid
+      proof: ["93,836 (2017), 95,503, 102,274, 131,102, 144,699, 191,947, 366,120, 459,190, 513,531 (2025)"]
+      url: https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_DAT_RE_Statistics_2026.pdf
+    groups:
+      - [Start here, [solar-plus-storage, where-2025-energy-came-from]]
+      - [Grid and transmission, [decade-of-solar-and-grid, grid-and-transmission]]
+      - [Load, [ai-and-compute]]
     related: [scale, hydro-geo, act]
   - id: hydro-geo
     title: Hydro and geothermal
     question: How much can large hydro and geothermal still add?
     intro: Large hydro and geothermal are real operating stock. Their yearly additions are small next to solar, and hydro output swings with rainfall.
+    pose: hydro
+    place: Southern Brazil at night
+    scenes: [instruments]
+    reading: {value: "18.4", unit: "GW of hydro added in 2025", note: "Geothermal added 0.3 GW, to a stock of 16 GW.", grade: checked, url: "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Mar/IRENA_DAT_RE_Capacity_Highlights_2026.pdf"}
+    chart:
+      kind: lanes
+      title: Added in 2025
+      note: Nameplate capacity. One source, three technologies.
+      unit: GW
+      rows: [["Solar", 511], ["Hydro", 18.4], ["Geothermal", 0.3]]
+      entry: remaining-large-hydro
+      proof: ["Solar nameplate on the same highlights page rose 511 GW. Hydro's 18.4 GW is not that addition", {geothermal: "Additions were 0.3 GW"}]
+      url: https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Mar/IRENA_DAT_RE_Capacity_Highlights_2026.pdf
+    groups:
+      - [Start here, [remaining-large-hydro, geothermal]]
     related: [solar-grid, scale]
   - id: space
     title: Space and launch
     question: Launch cadence is rising. Does any of it become watts on Earth?
     intro: More launches lift more mass to orbit, but mass to orbit is not watts. Space solar power is still a plan, and beamed-power demonstrations are at prototype scale.
-    from_deck: Instruments · Thrust · Gate 3 "Open the long path"
-    figures:
-      - {value: "3,194 t", label: "payload mass to orbit in 2025, 329 orbital attempts", source: "Jonathan McDowell", url: "https://planet4589.org/space/stats/out/msatannual.txt"}
+    pose: space
+    place: Florida and the Caribbean at night
+    scenes: [instruments, forces, gates]
+    gauge: launch
+    chart:
+      kind: lanes
+      title: Who lifted the 3,194 tonnes of 2025
+      note: Payload mass to orbit by country. In 2015 the whole world lifted 347 t.
+      unit: t
+      rows: [["United States", 2712], ["China", 315.9], ["Russia", 61.1], ["Europe", 40.9], ["Other", 64.2]]
+      entry: launch-cadence
+      proof: ["Russia 61.1 t, United States 2,712.0 t, China 315.9 t, Europe 40.9 t, other 64.2 t", "prints 347.1 t in 2015"]
+      url: https://planet4589.org/space/stats/out/msatannual.txt
+    groups:
+      - [Start here, [launch-cadence, space-industry-survey]]
+      - [Space solar, [beamed-power, space-solar-survey]]
     related: [approaches, fusion]
   - id: act
     title: Where you can act
     question: What can you do, as a person or a company, that adds watts?
     intro: One person does not add a terawatt. A person adds a skill, and a company adds capital or capacity, into a bottleneck that does. These guides and pages show the trades, jobs and companies that move the build rate.
-    from_deck: Your post
+    pose: act
+    place: Britain and northern France at night
+    scenes: [you, forces]
+    reading: {value: "2,400", unit: people on one reactor site at its peak, note: "1,600 of them are in the trades. A crew that moves to the next identical unit is what turns a forge into watts.", grade: checked, url: "https://www.nrc.gov/docs/ML1801/ML18019A910.pdf"}
+    chart: {kind: roles, title: "What do you bring?"}
+    groups:
+      - [Guides, [actions-for-people, actions-for-companies, where-effort-counts]]
+      - [Trades and construction, [nuclear-trade-placements, construction-robotics]]
     related: [fission, solar-grid]
   - id: approaches
     title: Approaches map
     question: Which paths to more watts are running, which are prototypes, and which are still ideas?
     intro: Every path the research tracks, from an idea to a plant that is already running, with its maturity and where to read more.
-    from_deck: Gate 3 "Open the long path"
+    pose: paths
+    place: Japan and Korea at night
+    scenes: [gates]
+    chart: {kind: board, title: From idea to running plant}
+    groups:
+      - [The map, [approaches]]
+      - [Enabling technologies, [hts-conductors-and-magnets, enabling-materials-and-robotics, ai-for-design, storage-as-generation-unlock]]
     related: [fusion, space, scale]
 
 entries:
@@ -173,7 +244,6 @@ entries:
     dek: Forges can supply 30 large reactors a year. The limit is keeping one crew on the next identical unit.
     from: fission-factory-crew
     aliases: [forging, heavy forgings, crew, welders]
-    key_figure: 30 large reactors a year of forging capacity
   - slug: series-financing
     kind: kb
     hub: fission

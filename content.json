@@ -1,7 +1,5 @@
 {
-  "_note": "Hand-curated site content. Every item carries a source URL or a repo path and an evidence grade. Grades: checked (re-read primary source), extract (deep-dive extract, quote in raw/deep), scan (horizon-scan note, not re-read), claim (company claim), derived (arithmetic on checked numbers). Run site/build.py after editing; it merges this file with what it reads from wiki/ into site/data.js. Each fact appears once on the site: gauges hold the headline rates, thrust and drag hold everything else.",
-  "wiki_base": "",
-  "site_name": "Kardashev",
+  "_note": "Hand-curated site content. Every item carries a source URL or a repo path and an evidence grade. Grades: checked (re-read primary source), extract (deep-dive extract, quote in raw/deep), scan (horizon-scan note, not re-read), claim (company claim), derived (arithmetic on checked numbers). Run build.py after editing; it merges this file with what it reads from the research wiki into data.json. Each fact appears once on the site: gauges hold the headline rates, thrust and drag hold everything else.",
   "headline": {
     "tw": 19.02,
     "k": 0.7279,

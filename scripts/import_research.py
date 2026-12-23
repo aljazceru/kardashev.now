@@ -2,7 +2,7 @@
 """Import kardashev-research into public entries.
 
 1. Reads a read-only checkout of kardashev-research (default /tmp/knb-research/repo).
-2. Renders and scrubs each mapped wiki page with the mix preview's parser and distiller.
+2. Renders and scrubs each mapped wiki page with the parser and distiller in tools/mixlib.
 3. Splits pages into entries as content/entry-map.yml says, rewrites wiki links to site URLs.
 4. Applies content/fixes.yml (hand corrections that survive re-imports).
 5. Writes content/entries/<slug>.json. Entries with origin: original are never overwritten.
