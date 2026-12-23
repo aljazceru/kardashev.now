@@ -11,6 +11,21 @@ items:
     entry: series-financing
     source: "World Nuclear News"
     url: "https://www.world-nuclear-news.org/articles/edf-takes-epr2-programme-final-investment-decision"
+  - date: 2026-12-11
+    text: "Energy Singularity in Shanghai says its HH70 tokamak held a plasma for 19,835 seconds, about five and a half hours. That passes a Japanese record from 2003. It is a company claim."
+    entry: fusion-survey
+    source: "Xinhua"
+    url: "https://english.news.cn/20261212/7450d8f990ea44b78e45c79c8464b478/c.html"
+  - date: 2026-12-10
+    text: "The WEST tokamak in southern France held a plasma at 40 million degrees for 2,322 seconds, with a record 4.6 GJ put into it."
+    entry: fusion-survey
+    source: "CEA"
+    url: "https://www.cea.fr/english/Pages/News/nuclear-fusion-CEA-WEST-tokamak-sets-new-world-record.aspx"
+  - date: 2026-12-08
+    text: "Itaipu, shared by Brazil and Paraguay, passed 3.2 billion megawatt-hours since 1984. No other hydroelectric plant has made as much."
+    entry: remaining-large-hydro
+    source: "Itaipu Binacional"
+    url: "https://www.itaipu.gov.br/noticias/energia/lider-mundial-em-geracao-acumulada-itaipu-atinge-marca-de-32-bilhoes-de-mwh"
   - date: 2026-12-08
     text: "France moved to the second phase of its EPR2 programme. An agreement in principle with the European Commission is to be formalised in early 2027."
     entry: series-financing
@@ -36,6 +51,11 @@ items:
     entry: beamed-power
     source: "China Daily"
     url: "https://ex.chinadaily.com.cn/exchange/partners/70/rss/channel/www/columns/y38633/stories/WS6b100f7ee4b03ebf8519fed6.html"
+  - date: 2026-12-02
+    text: "Chile's grid operator reported that batteries met close to a fifth of demand at 8 pm from September to November."
+    entry: solar-plus-storage
+    source: "Redimin"
+    url: "https://www.redimin.cl/las-baterias-ya-abastecen-cerca-del-20-de-la-demanda-electrica-de-chile-a-las-ocho-de-la-noche"
   - date: 2026-11-30
     text: "RAPP-8 in India, 700 MWe, reached first criticality. It is not yet on the grid."
     entry: series-financing

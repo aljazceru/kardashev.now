@@ -1,7 +1,8 @@
-/* The Earth at night behind the briefing and the topic pages: measured city lights, sunrise at
-   the limb, an orbital ring. Two inputs. p in [0, 1]: how far the world shown has climbed from
-   today's power toward Type I; it grows the lights and builds the ring. pose(name): where the
-   camera is and which place it looks at; it glides there.
+/* The Earth at night behind the story and the topic pages: measured city lights, sunrise at
+   the limb, an orbital ring. set(p), p in [0, 1]: how far the world shown has climbed from
+   today's power toward Type I; it grows the lights and builds the ring. pose(name, place): where
+   the camera is; it glides there, and a place is marked with a beam. ignite(): the lights go out
+   and spread over the world again from its earliest known fire.
    At p = 0 the lights are data (NASA Black Marble 2016). Everything above 0 is illustration.
    No libraries. WebGL 1. Without WebGL the canvas keeps its CSS picture. */
 window.Scene = (() => {
@@ -27,6 +28,8 @@ uniform vec3 uSp;     // construction head: screen position and strength
 uniform float uAlt;   // camera height above the centre, in planet radii
 uniform float uX;     // exposure
 uniform float uMap;   // 0 until the maps have loaded, then 1
+uniform vec4 uF;      // the first fire: its place on the globe, and how far its light has spread, 0..2
+uniform vec4 uS;      // a marked place on the globe, and how bright the mark is
 uniform sampler2D uNight; // city lights
 uniform sampler2D uLand;  // land and sea colour
 
@@ -121,7 +124,16 @@ void main(){
     float lights=mix(close,far,lod);
     vec3 lc=mix(vec3(1.,.60,.24),vec3(1.,.74,.40),P);
     lc=mix(lc,vec3(1.,.88,.66),min(city*(.55+.35*P)+P*web*region*.25,1.));
+    // the light of the first fire spreads over the world, brightest at its front
+    float gone=length(g-uF.xyz),spread=uF.w;
+    lights*=1.-smoothstep(spread-.3,spread,gone);
+    lights*=1.+2.2*exp(-pow((gone-spread+.22)/.09,2.))*step(spread,2.4);
     srf+=lc*lights*night*(1.-cl*.45)*mix(1.1,.95,lod);
+    float ember=(.8+.2*sin(uT*9.)*sin(uT*5.3+1.))*(1.-smoothstep(.25,1.1,spread));
+    srf+=vec3(1.,.48,.14)*ember*(exp(-gone*gone/2.4e-4)*3.+exp(-gone*gone/.005)*.42);
+    // a marked place: a point of light, and rings going out from it
+    float off=length(g-uS.xyz),wave=fract(uT*.24)*.17;
+    srf+=vec3(1.,.8,.48)*uS.w*(exp(-off*off/1.6e-4)*2.4+exp(-off*off/.004)*.3+exp(-pow((off-wave)/.0045,2.))*(1.-wave/.17)*.8);
     // air seen edge-on near the limb, lit only toward the sun
     float rimSun=smoothstep(-.5,.2,dl);
     srf+=air*pow(1.-mu,6.)*(.12+.8*rimSun);
@@ -162,6 +174,16 @@ void main(){
     col+=vec3(1.,.7,.45)*exp(-abs(dv.y)*.7)*exp(-abs(dv.x)/55.)*.3*uSp.z*tw;
   }
 
+  // the beam that stands on a marked place
+  if(uS.w>.01){
+    vec3 A=uS.xyz*uG;                                // back to world axes
+    float ab=dot(rd,A),ao=dot(A,ro);
+    vec3 at=A*clamp((ao-ab*dot(rd,ro))/max(1.-ab*ab,1e-4),1.,1.5);
+    float ta=dot(at-ro,rd),da=length(ro+rd*ta-at),rise=(length(at)-1.)/.5;
+    float w=max(.0018,ta/(uR.y*foc)*.9);
+    if(ta>0.&&(tp<0.||ta<tp+.03))col+=vec3(1.,.83,.56)*uS.w*(exp(-da*da/(w*w))+exp(-da/(w*5.))*.16)*pow(1.-rise,1.6)*1.5;
+  }
+
   // the sun: disc only when clear of the planet, glare bleeding over the limb
   float occl=1.-cov;
   col+=vec3(1.,.9,.72)*smoothstep(.99992,.99997,sdot)*occl*6.;
@@ -179,42 +201,51 @@ void main(){
 }`;
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const RAD = Math.PI / 180, SPIN = .0022;  // slow turn of the ground, radians a second
+  const RAD = Math.PI / 180;
+  const FIRE = geo(-27.85, 23.55);  // Wonderwerk Cave, South Africa
   let gl, cv, U = {}, p = 0, target = 0, time = 0, last = 0, raf = 0, onScreen = true;
   let quality = 1, frames = 0, slow = 0, mx = 0, my = 0, tmx = 0, tmy = 0, map = 0, maps = 0;
+  let spread = 3, place = null, marked = null, mark = 0;
 
   // Camera poses. hz: where the horizon sits on screen, as a fraction from the top.
   // pitch: set directly instead (deep looks straight down at the whole planet). x, y: where the
-  // camera axis sits on a wide screen, as fractions. ex: exposure. r: radius of the ring, so that
+  // camera axis sits on a wide screen, as fractions; py: the same as y, held upright. ex: exposure. r: radius of the ring, so that
   // it frames the text of a chapter instead of crossing it.
   // at: [latitude, longitude, heading] of the camera; the view reaches 10 to 28 degrees ahead.
+  // sun: azimuth and elevation of the sun as the camera sees it.
   const POSES = {
-    deep:   { alt: 4.2, pitch: -1.5, yaw: .02, foc: 1.12, ex: 1.1, x: .77, r: 1.7, at: [27, 42, 0] },
-    end:    { alt: 3.6, pitch: -1.5, yaw: .02, foc: 1.12, ex: .95, x: .5, y: .98, r: 3.1, at: [30, 60, 0] },
-    nile:   { alt: 1.16, hz: .83, yaw: .1, foc: 1, ex: .95, at: [10, 33, 0] },
-    limb:   { alt: 1.12, hz: .93, yaw: .16, foc: 1.05, ex: .75, at: [24, 14, 4] },
-    china:  { alt: 1.12, hz: .9, yaw: .2, foc: 1.05, ex: .75, at: [19, 110, 14] },
-    europe: { alt: 1.1, hz: .94, yaw: .05, foc: 1.05, ex: .7, at: [33, 4, 4] },
-    us:     { alt: 1.12, hz: .91, yaw: .16, foc: 1.02, ex: .75, at: [20, -90, 12] },
+    fire:   { alt: 2.3, pitch: -1.5, yaw: .02, foc: 1.12, ex: 1.1, x: .76, py: .8, r: 1.42, at: [-14, 24, 0] },
+    deep:   { alt: 3.4, pitch: -1.5, yaw: .02, foc: 1.12, ex: 1.1, x: .76, py: .8, r: 1.42, at: [24, 44, 0] },
+    nile:   { alt: 1.16, hz: .87, yaw: 0, foc: 1, ex: .95, at: [10, 36, 0], sun: [0, -.5] },
+    // looks at a marked place from the south; `at` is how far back, in degrees
+    world:  { alt: 2.6, pitch: -1.12, yaw: 0, foc: 1.22, ex: 1.1, x: .73, y: .34, py: .68, r: 3, at: [30, 0], sun: [1, -.72] },
+    indus:  { alt: 1.12, hz: .9, yaw: .2, foc: 1.05, ex: .75, at: [13, 69, 8], sun: [.52, -.56] },
+    // Europe before the switches are thrown, and after
+    dusk:   { alt: 1.13, hz: .84, yaw: .05, foc: 1.05, ex: .55, at: [30, 6, 4], sun: [-.5, -.62] },
+    europe: { alt: 1.13, hz: .84, yaw: .05, foc: 1.05, ex: .9, at: [30, 6, 4], sun: [-.5, -.485] },
+    plata:  { alt: 1.16, hz: .77, yaw: .1, foc: 1, ex: .9, at: [-46, -55, 4] },
+    java:   { alt: 1.14, hz: .82, yaw: .1, foc: 1.02, ex: .85, at: [-18, 108, 4] },
+    end:    { alt: 3.4, pitch: -1.5, yaw: 0, foc: 1.12, ex: .95, x: .5, y: .98, r: 3.1, at: [24, 44, 0], sun: [0, -1.24] },
     // topic pages: a place that carries the topic, in a picture taller than the screen
     scale:    { alt: 1.17, hz: .66, yaw: .12, foc: 1, ex: 1, at: [9, 38, 0] },
-    fission:  { alt: 1.17, hz: .66, yaw: .12, foc: 1, ex: 1, at: [16, 112, 10] },
+    fission:  { alt: 1.17, hz: .66, yaw: .12, foc: 1, ex: 1, at: [12, 72, 2] },
     fusion:   { alt: 1.15, hz: .66, yaw: .1, foc: 1, ex: 1, at: [31, 3, 6] },
-    solar:    { alt: 1.17, hz: .66, yaw: .12, foc: 1, ex: 1, at: [5, 77, 2] },
+    solar:    { alt: 1.17, hz: .66, yaw: .12, foc: 1, ex: 1, at: [16, 112, 10] },
     hydro:    { alt: 1.17, hz: .66, yaw: .12, foc: 1, ex: 1, at: [-7, -46, 192] },
-    space:    { alt: 1.18, hz: .66, yaw: .12, foc: 1, ex: 1, at: [11, -85, 4] },
-    act:      { alt: 1.12, hz: .66, yaw: .08, foc: 1, ex: 1, at: [36, -5, 8] },
-    paths:    { alt: 1.17, hz: .66, yaw: .12, foc: 1, ex: 1, at: [20, 130, 14] }
+    space:    { alt: 1.18, hz: .66, yaw: .12, foc: 1, ex: 1, at: [28, 66, 0] },
+    act:      { alt: 1.17, hz: .66, yaw: .12, foc: 1, ex: 1, at: [-10, 6, 0] },
+    paths:    { alt: 1.17, hz: .66, yaw: .12, foc: 1, ex: 1, at: [-19, 107, 0] }
   };
-  let goal = 'nile', cam = null;
+  let goal = 'nile', cam = null, opening = false;
 
   // Geometry in planet radii. The camera sits on the ring's axis above the night side, so from
   // low orbit the ring reads as an arc above the limb, and from far out as a full circle.
-  const SUN = norm(sph(.52, -.48));
+  const SUN = [.52, -.48];
   const RING = { n: [0, 1, 0], r: 2.3, w: .0035 };  // r unless the pose says otherwise
-  const E1 = norm(sub(SUN, mul(RING.n, dot(SUN, RING.n)))), E2 = cross(RING.n, E1);
+  let E1, E2;  // in the ring's plane, E1 toward the sun
 
   function sph(az, el) { return [Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el)]; }
+  function geo(lat, lon) { return [Math.cos(lat * RAD) * Math.cos(lon * RAD), Math.sin(lat * RAD), -Math.cos(lat * RAD) * Math.sin(lon * RAD)]; }
   function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
   function sub(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
   function mul(a, k) { return [a[0] * k, a[1] * k, a[2] * k]; }
@@ -294,24 +325,25 @@ void main(){
   function solve(name, w, h) {
     const P = POSES[name], aspect = w / h, portrait = aspect < 1, far = P.pitch != null;
     const foc = P.foc * (portrait ? Math.max(.5, Math.min(.85, aspect * 1.25)) : 1);
-    const hz = portrait && P.hz > .7 ? P.hz + .06 : P.hz;
+    const hz = portrait && P.hz > .7 ? Math.max(P.hz + .06, .9) : P.hz;
     const pitch = P.pitch ?? -Math.acos(1 / P.alt) - Math.atan((.5 - hz) / foc);
+    const at = place ? [place[0] - P.at[0], place[1] - P.at[1], 0] : P.at, sun = P.sun || SUN;
     return {
       alt: P.alt, pitch, yaw: P.yaw + (portrait && !far ? .25 : 0), foc, ex: P.ex, r: portrait && far ? Math.min(P.r, 2) : P.r ?? RING.r,
-      ox: portrait ? 0 : ((P.x ?? .5) - .5) * aspect, oy: .5 - (P.y ?? (portrait && far ? .86 : .5)),
-      lat: P.at[0] * RAD, lon: P.at[1] * RAD, hdg: P.at[2] * RAD
+      ox: portrait ? 0 : ((P.x ?? .5) - .5) * aspect, oy: .5 - ((portrait && P.py) || (P.y ?? .5)),
+      lat: at[0] * RAD, lon: at[1] * RAD, hdg: at[2] * RAD, saz: sun[0], sel: sun[1]
     };
   }
 
   // Glide toward the goal pose; distance changes in log space so the pull-out from orbit feels even,
   // and longitude and heading take the short way round.
   function camera(dt) {
-    const g = solve(goal, cv.clientWidth, cv.clientHeight);
+    const g = solve(opening ? 'fire' : goal, cv.clientWidth, cv.clientHeight);
     if (!cam || reduce) cam = { ...g };
     const k = 1 - Math.exp(-dt * 1.5);
     let far = Math.abs(Math.log(g.alt / cam.alt));
     cam.alt = Math.exp(Math.log(cam.alt) + (Math.log(g.alt) - Math.log(cam.alt)) * k);
-    for (const key of ['pitch', 'yaw', 'foc', 'ex', 'r', 'ox', 'oy', 'lat', 'lon', 'hdg']) {
+    for (const key of ['pitch', 'yaw', 'foc', 'ex', 'r', 'ox', 'oy', 'lat', 'lon', 'hdg', 'saz', 'sel']) {
       let dv = g[key] - cam[key];
       if (key === 'lon' || key === 'hdg') dv = Math.atan2(Math.sin(dv), Math.cos(dv));
       cam[key] += dv * k;
@@ -329,13 +361,25 @@ void main(){
     map += ((maps === 2 ? 1 : 0) - map) * (reduce ? 1 : Math.min(1, dt * 3));
     mx += (tmx - mx) * Math.min(1, dt * 2);
     my += (tmy - my) * Math.min(1, dt * 2);
+    if (spread < 3 && maps === 2) spread += dt * (.14 + spread * .36);  // slow at first, then it runs
+    if (spread > .2) opening = false;
+    // the mark goes out before the globe turns, and comes on at the next place
+    if (marked !== place) { mark -= mark * Math.min(1, dt * 7); if (mark < .03) marked = place; }
+    else mark += ((place ? 1 : 0) - mark) * (reduce ? 1 : Math.min(1, dt * 1.6));
     const C = camera(dt), [pitch, yaw, foc, alt, ox, oy] = C.v;
+    const sun = sph(cam.saz, cam.sel);
+    E1 = norm(sub(sun, mul(RING.n, dot(sun, RING.n))));
+    E2 = cross(RING.n, E1);
+    gl.uniform3fv(U.uL, sun);
+    gl.uniform3fv(U.uE1, E1);
+    gl.uniform4f(U.uF, ...FIRE, spread);
+    gl.uniform4f(U.uS, ...(marked ? geo(...marked) : FIRE), marked ? mark : 0);
     gl.uniform2f(U.uR, cv.width, cv.height);
     gl.uniform2f(U.uO, ox, oy);
     gl.uniform1f(U.uT, time);
     gl.uniform1f(U.uP, p);
     gl.uniform3f(U.uCam, pitch, yaw, foc);
-    gl.uniformMatrix3fv(U.uG, false, globe(cam.lat, cam.lon + time * SPIN, cam.hdg));
+    gl.uniformMatrix3fv(U.uG, false, globe(cam.lat, cam.lon + .03 * Math.sin(time * .07), cam.hdg));  // sways, so a named place stays in view
     gl.uniform1f(U.uAlt, alt);
     gl.uniform1f(U.uX, cam.ex);
     gl.uniform1f(U.uMap, map);
@@ -347,7 +391,7 @@ void main(){
     // Drop resolution on slow devices: judge by the gap between frames.
     if (dt > .034) slow++;
     if (++frames === 45) { if (slow > 25 && quality > .45) { quality *= .8; size(); } frames = slow = 0; }
-    if (onScreen && (!reduce || Math.abs(target - p) > .001 || C.moving || (maps === 2 && map < .999))) kick();
+    if (onScreen && (!reduce || Math.abs(target - p) > .001 || C.moving || marked !== place || (maps === 2 && map < .999))) kick();
   }
 
   function kick() { if (!raf && gl) raf = requestAnimationFrame(frame); }
@@ -369,10 +413,8 @@ void main(){
       const loc = gl.getAttribLocation(pr, 'a');
       gl.enableVertexAttribArray(loc);
       gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-      for (const k of ['uR', 'uO', 'uT', 'uP', 'uCam', 'uG', 'uL', 'uRN', 'uRG', 'uE1', 'uRS', 'uSp', 'uAlt', 'uX', 'uMap', 'uNight', 'uLand']) U[k] = gl.getUniformLocation(pr, k);
-      gl.uniform3fv(U.uL, SUN);
+      for (const k of ['uR', 'uO', 'uT', 'uP', 'uCam', 'uG', 'uL', 'uRN', 'uRG', 'uE1', 'uRS', 'uSp', 'uAlt', 'uX', 'uMap', 'uF', 'uS', 'uNight', 'uLand']) U[k] = gl.getUniformLocation(pr, k);
       gl.uniform3fv(U.uRN, RING.n);
-      gl.uniform3fv(U.uE1, E1);
       gl.uniform1i(U.uNight, 0);
       gl.uniform1i(U.uLand, 1);
       texture(0, gl.LUMINANCE, cv.dataset.lights);
@@ -396,7 +438,22 @@ void main(){
   function set(v) { target = Math.max(0, Math.min(1, v)); kick(); }
 
   // Move the camera to a named pose. The first call places it there without a glide.
-  function pose(name) { goal = name in POSES ? name : 'nile'; kick(); }
+  // With a place [latitude, longitude], the pose looks at it: its own `at` is then the way back to the camera.
+  function pose(name, at = null) {
+    if (name !== 'deep') opening = false;
+    goal = name in POSES ? name : 'nile';
+    place = at;
+    kick();
+  }
 
-  return { init, set, pose, POSES };
+  // The opening: one fire on a dark Earth. The camera draws back once its light has begun to spread.
+  function ignite() {
+    if (reduce || !gl) return;
+    opening = true;
+    spread = 0;
+    cam = null;
+    kick();
+  }
+
+  return { init, set, pose, ignite, POSES };
 })();

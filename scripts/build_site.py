@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the site into dist/: the briefing, the topics and every entry, from one set of parts.
+"""Build the site into dist/: the climb, the topics and every entry, from one set of parts.
 
   python3 scripts/build_site.py                  # serve dist/ at /
   SITE_BASE=/new/ python3 scripts/build_site.py  # serve dist/ under a subpath
@@ -18,9 +18,9 @@ from urllib.parse import urlparse
 
 import yaml
 
-from parts import (BASE, D, EMAP, ENTRY, H, PAGE_ENTRY, ROOT, avoid, canvas, columns, entry_path, esc, ext, fmt_date, gauge,
-                   lanes, link, page, power, race, rate_control, reading, roles, text_of, u)
-from story import CHAPTERS, briefing, questions
+from parts import (BASE, D, EMAP, ENTRY, H, LIGHTS, PAGE_ENTRY, ROOT, T1, avoid, canvas, columns, entry_path, esc, ext, fmt_date, gauge,
+                   ladder_of_power, lanes, lights, link, page, power, race, reading, roles, signal, text_of, trajectory, u)
+from story import CHAPTERS, questions, story
 
 DIST = ROOT / "dist"
 CONTENT = ROOT / "content"
@@ -191,13 +191,13 @@ def topics_grid(tag):
         rows = "".join(f'<li><a href="{u(entry_path(s))}"><b class="fig">{power(entries[s]["figure"]["value"])}</b><span>{esc(entries[s]["title"])}</span></a></li>'
                        for _, g in h["groups"] for s in g)
         out += (f'<section class="topic"><p class="n">{i:02d}</p><{tag}><a href="{u("topics/" + h["id"] + "/")}">{esc(h["title"])}</a></{tag}>'
-                f'<p class="q">{esc(h["question"])}</p><ul>{rows}</ul></section>')
+                f'<p class="q">{esc(h["claim"])}</p><ul>{rows}</ul></section>')
     return f'<div class="topics">{out}</div>'
 
 
-# the briefing, with the topics index as its last chapter
-body = briefing(topics_grid("h3"), len(entries))
-write("index.html", page("Kardashev: the climb to Type I", body, "", "Where humanity stands on the Kardashev scale, what speeds the climb, what holds it back, and where one person can move it. Every number from a primary source.", "is-story"))
+# the climb, with the topics index as its last chapter
+body = story(topics_grid("h3"), len(entries))
+write("index.html", page("Kardashev: the climb to Type I", body, "", "Every light was lit by someone. How humanity climbs from 19 terawatts to a Type I civilization, who is already doing it, and where you come in.", "is-story"))
 IN_SCENE = {}
 for cid, chunk in re.findall(r'<section class="scene [^"]*" id="(\w+)"([\s\S]*?)(?=<section class="scene|<section class="library)', body):
     for slug in ENTRY:
@@ -205,7 +205,7 @@ for cid, chunk in re.findall(r'<section class="scene [^"]*" id="(\w+)"([\s\S]*?)
             IN_SCENE.setdefault(slug, []).append(cid)
 
 
-def in_briefing(ids):
+def on_the_climb(ids):
     return "".join(f'<a class="in" href="{u("#" + c)}">{esc(dict(CHAPTERS)[c])}</a>' for c in ids)
 
 
@@ -214,7 +214,7 @@ def chart(h):
     c = h["chart"]
     kind = c["kind"]
     if kind == "clock":
-        inner = rate_control(chart=True)
+        inner = trajectory()
     elif kind == "race":
         inner = race()
     elif kind == "roles":
@@ -228,7 +228,9 @@ def chart(h):
         inner = columns(c["rows"]) if kind == "columns" else lanes(c["rows"], c["unit"])
     note = f'<p class="sub">{esc(c["note"])}</p>' if c.get("note") else ""
     src = f'<div class="meta">{ext(c["url"]) if c.get("url") else ""}{link(c["entry"])}</div>' if c.get("entry") else ""
-    return f'<section class="chart is-{kind}"><h2>{esc(c["title"])}</h2>{note}{inner}{src}</section>'
+    more = (f'<section class="chart is-lights"><h2>Type I is {LIGHTS} of today\'s civilization</h2>'
+            f'<p class="sub">Each light is everything humanity runs today. The growth rate above lights them.</p>{lights()}</section>') if kind == "clock" else ""
+    return f'<section class="chart is-{kind}"><h2>{esc(c["title"])}</h2>{note}{inner}{src}</section>{more}'
 
 
 GAUGES = {g["id"]: g for g in D["gauges"]}
@@ -236,17 +238,18 @@ counts = f"{len(PATHS['production'])} are running, {len(PATHS['prototype'])} are
 for i, h in enumerate(HUBS, 1):
     first = gauge(GAUGES[h["gauge"]], tag="h2") if h.get("gauge") else reading(h.get("reading") or {"value": str(n_paths), "unit": "approaches tracked, on Earth and in space", "note": counts})
     groups = "".join(f'<h2>{esc(n)}</h2><ul class="rows">{"".join(row(s) for s in g)}</ul>' for n, g in h["groups"])
-    related = "".join(f'<li><a href="{u("topics/" + r + "/")}"><b>{esc(HUB[r]["title"])}</b><span>{esc(HUB[r]["question"])}</span></a></li>' for r in h["related"])
+    related = "".join(f'<li><a href="{u("topics/" + r + "/")}"><b>{esc(HUB[r]["title"])}</b><span>{esc(HUB[r]["claim"])}</span></a></li>' for r in h["related"])
+    backed = f'<div class="meta">{signal("checked")}<span>{esc(h["claim_note"])}</span>{ext(h["claim_url"])}</div>' if h.get("claim_note") else ""
     body = f"""<main id="main" class="hub"><header class="hero">{canvas(h["pose"], h["id"])}<div class="hero-in"><div>{crumbs(("Topics", "topics/"), here=h["title"])}
-<h1>{esc(h["question"])}</h1><p class="lead">{esc(h["intro"])}</p>
-<p class="back"><span>In the briefing</span>{in_briefing(h["scenes"])}</p></div>{first}</div><p class="place">{esc(h["place"])}</p></header>
+<h1>{esc(h["claim"])}</h1>{backed}<p class="ask">{esc(h["question"])}</p><p class="lead">{esc(h["intro"])}</p>
+<p class="back"><span>On the climb</span>{on_the_climb(h["scenes"])}</p></div>{first}</div><p class="place">{esc(h["place"])}</p></header>
 <div class="wrap">{chart(h)}<section class="entries">{groups}</section>
 <section class="related"><h2>Next to this topic</h2><ul>{related}</ul></section></div></main>"""
     write(f"topics/{h['id']}/index.html", page(h["title"], body, "topics/act/" if h["id"] == "act" else "topics/", h["question"]))
     index(h["title"], h["question"], f"topics/{h['id']}/", "Topic", h["intro"])
 
 write("topics/index.html", page("Topics", f"""<main id="main" class="plain"><header class="head"><h1>Topics</h1>
-<p class="lead">{len(entries)} entries in {len(HUBS)} topics, each led by the number it is about. Every figure links to its primary source.</p></header>{topics_grid("h2")}</main>""", "topics/", "Every topic and entry behind the briefing."))
+<p class="lead">{len(entries)} entries in {len(HUBS)} topics, each led by the number it is about. Every figure links to its primary source.</p></header>{topics_grid("h2")}</main>""", "topics/", "Every topic and entry behind the climb."))
 index("Topics", "All eight topics and their entries.", "topics/", "Page")
 
 
@@ -260,7 +263,7 @@ def entry_page(slug):
         heads = [t for t in e["toc"] if t[0] <= 3]
     toc = "".join(f'<li{" class=sub" if d == 3 else ""}><a href="#{i}">{esc(t)}</a></li>' for d, i, t in heads)
     sources = "".join(f'<li><a class="ext" href="{url}" rel="noopener">{esc(label)}</a>{f"<span>{esc(host(url))}</span>" if label != host(url) else ""}</li>' for url, label in e["cited"].items())
-    seen = f'<div><dt>In the briefing</dt><dd>{in_briefing(IN_SCENE[slug])}</dd></div>' if slug in IN_SCENE else ""
+    seen = f'<div><dt>On the climb</dt><dd>{on_the_climb(IN_SCENE[slug])}</dd></div>' if slug in IN_SCENE else ""
     stage = f'<div><dt>Stage</dt><dd>{ladder(e["maturity"])}</dd></div>' if e["kind"] == "kb" and h["id"] not in ("scale", "act") else ""
     top, prose = "", e["body"]
     if slug == "k-score":
@@ -292,6 +295,8 @@ def plain(path, title, lead, inner, current=None, cls="", crumb=()):
 # how we measure
 bounds = [["Primary energy, IEA", 670, 21.23, 0.733], ["Total energy supply, Energy Institute", 600.31, 19.02, 0.728], ["Final energy, IEA", 470, 14.89, 0.717], ["Useful energy, IEA", 275, 8.71, 0.694]]
 table = "".join(f'<tr{" class=on" if b[1] == 600.31 else ""}><td>{b[0]}</td><td>{b[1]}</td><td>{b[2]}</td><td>{b[3]}</td></tr>' for b in bounds)
+rungs = "".join(f'<tr><td>{esc(s["name"])}</td><td>{esc(s["line"])}</td><td>{power(s["how"])} {" ".join(ext(href, name) for name, href in s["sources"])}</td><td>{watts / 1e12:,.{0 if watts >= T1 else 2}f}</td></tr>'
+                for s, watts in ladder_of_power())
 plain("data/measure/index.html", "One number, in watts.", "How the Kardashev number is reached, and which watts count.", f"""<div class="prose">
 <p class="formula">K = (log<sub>10</sub> W − 6) / 10</p>
 <p>W is the power in use, in watts. We take humanity's total energy supply for the latest year and average it into continuous power.</p>
@@ -300,8 +305,10 @@ plain("data/measure/index.html", "One number, in watts.", "How the Kardashev num
 <p>A step of 0.01 on the scale is about +4.9 terawatts, or +155 exajoules a year. Electricity, counted on its own, averaged 3.67 terawatts in 2025 and grows 2.8% a year.</p>
 <h2>Which watts count</h2><p>The same year can be counted in more than one way. The site uses total energy supply, the only yearly world series from 2015 to 2025.</p>
 <div class="table-wrap"><table class="nums"><thead><tr><th>Boundary, 2025</th><th>EJ</th><th>TW</th><th>K</th></tr></thead><tbody>{table}</tbody></table></div>
-<p>{link("four-questions", "Which watts is the K-score?")} {link("kardashev-formula")} {link("k-score")}</p></div>""", "topics/", crumb=[("Topics", "topics/"), (HUB["scale"]["title"], "topics/scale/")])
-index("How we measure", "How the Kardashev number is reached, and which watts count.", "data/measure/", "Data", "K = (log10 W − 6) / 10 watts boundary primary final useful energy", ["measure", "formula"], ["Which watts count"])
+<p>{link("four-questions", "Which watts is the K-score?")} {link("kardashev-formula")} {link("k-score")}</p>
+<h2 id="what-the-power-is-for">What the power is for</h2><p>The five steps on the climb are arithmetic. Each step keeps the ones before it running, so the last column is a running total that starts at today's {H["tw"]} TW. The year beside a step is the year in which growth at the chosen rate reaches that total, counted from {H["year"]}. It says when there is enough power. It does not say that the power goes there.</p></div>
+<div class="table-wrap rungs"><table><thead><tr><th>Step</th><th>What it does</th><th>How it is worked out</th><th>Total, TW</th></tr></thead><tbody>{rungs}</tbody></table></div>""", "topics/", crumb=[("Topics", "topics/"), (HUB["scale"]["title"], "topics/scale/")])
+index("How we measure", "How the Kardashev number is reached, and which watts count.", "data/measure/", "Data", "K = (log10 W − 6) / 10 watts boundary primary final useful energy", ["measure", "formula"], ["Which watts count", "What the power is for"])
 
 # what's new, with the open questions
 log = ""
@@ -320,7 +327,7 @@ for t in sorted(load("glossary.yml")["terms"], key=lambda x: x["term"].lower()):
     i = slugify(t["term"])
     terms += f'<div id="{i}"><dt>{esc(t["term"])}</dt><dd>{power(t["def"])} {link(t["see"], "Read more") if t.get("see") else ""}</dd></div>'
     index(t["term"], t["def"], f"glossary/#{i}", "Term")
-plain("glossary/index.html", "Glossary", "The terms used across the briefing and the topics.", f'<dl class="glossary">{terms}</dl>')
+plain("glossary/index.html", "Glossary", "The terms used on the climb and in the topics.", f'<dl class="glossary">{terms}</dl>')
 
 # sources, by site
 by_host = {}
@@ -335,7 +342,7 @@ plain("about/index.html", "More power. Faster.", "This site shows where humanity
 <p>The aim is a higher growth rate of controllable, usable power, in watts. Using less energy is not the goal. Adding power is.</p>
 <p>Every number is measured, links to its primary source and shows how far it has been checked. <a class="in" href="{u("data/measure/")}">How we measure</a> explains the scale.</p>
 <p>The Earth behind the pages is lit by data too. Its city lights come from NASA's Black Marble composite of 2016 and its land and sea from Blue Marble, both served by {ext("https://www.earthdata.nasa.gov/gibs", "NASA GIBS")}. When the planet shows more power than today, the extra light and the ring around it are an illustration.</p>
-<p>Start with <a class="in" href="{u()}">the briefing</a>, look through <a class="in" href="{u("topics/")}">the topics</a>, or find <a class="in" href="{u("topics/act/")}">where you can act</a>.</p></div>""")
+<p>Start with <a class="in" href="{u()}">the climb</a>, look through <a class="in" href="{u("topics/")}">the topics</a>, or find <a class="in" href="{u("topics/act/")}">where you can act</a>.</p></div>""")
 write("404.html", page("Not found", f'<main id="main" class="plain"><header class="head"><h1>This page is not here.</h1><p class="lead">Try <a class="in" href="{u("topics/")}">the topics</a>, or search with the button above.</p></header></main>'))
 
 # ---------- assets and checks ----------

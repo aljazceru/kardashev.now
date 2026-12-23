@@ -1,5 +1,5 @@
-"""Shared pieces of every page: the shell with the scale line, and the instruments that appear both
-in the briefing and on the topic pages (gauge, race, rate control, roles, bars)."""
+"""Shared pieces of every page: the shell with the scale line, the instruments that appear both in the
+story and on the topic pages (race, rate slider, roles, bars), and those that appear in one of them."""
 import html
 import json
 import math
@@ -42,19 +42,21 @@ def fmt_date(d, short=False):
     return f"{int(m.group(3))} {month[:3] if short else month} {m.group(1)}"
 
 
-# ---------- data of the briefing ----------
+# ---------- data of the story ----------
 D = json.loads((ROOT / "data.json").read_text())
 H = D["headline"]
 EMAP = yaml.safe_load((ROOT / "content" / "entry-map.yml").read_text())
 UPDATED = fmt_date(D["built"])
-FAST = 7  # percent a year: the rate the briefing argues for
+FAST = 7  # percent a year: the rate the story argues for
 
 P0, Y0, T1, K0 = H["tw"] * 1e12, int(H["year"]), H["type1_w"], H["k"]
+NOW = int(D["built"][:4])
 LIGHTS = math.ceil(T1 / P0)
 
 
-def arrival(rate):
-    return round(Y0 + math.log(T1 / P0) / math.log(1 + rate / 100))
+def year_of(watts, rate):
+    """The year in which growth at this rate reaches this power; this year if it needs less than that."""
+    return max(NOW, round(Y0 + math.log(watts / P0) / math.log(1 + rate / 100)))
 
 
 # ---------- research page -> public entry ----------
@@ -69,23 +71,6 @@ ENTRY = {e["slug"]: e for e in EMAP["entries"]}
 
 def entry_path(slug):
     return f"{KIND_DIR[ENTRY[slug]['kind']]}/{slug}/"
-
-
-# Figures whose research page was split, or whose topic sits in another entry, name their entry here.
-FIGURE_ENTRY = {
-    "Years of paperwork before concrete": "licensing-cycle-times",
-    "Enrichment is coming back": "fission-survey",
-    "Capital is flowing into fusion": "fusion-programmes",
-    "A 20 tesla superconducting magnet": "fusion-programmes",
-    "Plasma held for 1,066 seconds": "fusion-survey",
-}
-
-
-def entry_of(item):
-    if item.get("title") in FIGURE_ENTRY:
-        return FIGURE_ENTRY[item["title"]]
-    m = re.match(r"wiki/pages/(.+)\.md$", item.get("page") or "")
-    return PAGE_ENTRY.get(m.group(1)) if m else None
 
 
 # ---------- evidence ----------
@@ -112,10 +97,9 @@ def link(slug, label=None):
 
 
 def meta(item, *slugs):
-    """Signal strength, source, and the entries that carry the finding further."""
+    """Signal strength, the sources, and the entries that carry the finding further."""
     out = signal(item["grade"]) if item.get("grade") else ""
-    if item.get("url"):
-        out += ext(item["url"])
+    out += "".join(ext(href, name) for name, href in item.get("sources") or ([("Source", item["url"])] if item.get("url") else []))
     return f'<div class="meta">{out}{"".join(link(s) for s in slugs if s)}</div>'
 
 
@@ -146,7 +130,7 @@ def gauge(g, more="", tag="h3"):
 
 
 def reading(r):
-    """The number a topic opens with, when the briefing has no gauge for it."""
+    """The number a topic opens with, when there is no gauge for it."""
     return f"""<article class="gauge reading"><p class="big" style="--n:{max(3, len(r["value"]))}">{esc(r["value"])}</p>
 <p class="unit">{esc(r["unit"])}</p><p class="note">{esc(r["note"])}</p>{meta(r) if r.get("grade") else ""}</article>"""
 
@@ -173,28 +157,69 @@ def race():
     b = D["buildtimes"]
     top, low = max(r[1] for r in b["rows"]), min(r[1] for r in b["rows"])
     rows = "".join(
-        f'<div class="lane{" fast" if v == low else " slow" if v == top else ""}" data-v="{v}"><span class="who">{esc(who)}<small>{n} unit{"" if n == 1 else "s"}</small></span>'
+        f'<div class="lane{" fast" if v == low else ""}" data-v="{v}"><span class="who">{esc(who)}<small>{n} unit{"" if n == 1 else "s"}</small></span>'
         f'<span class="beam"><i style="--w:{pct(v, top)}"></i></span><b>{v} yr</b></div>' for who, v, n in b["rows"])
     what, _, caveat = b["note"].partition(" Units completed in brackets. ")
     return f"""<div class="race" data-race data-top="{top}"><p class="sub">{esc(what)}</p>
 <p class="race-clock"><b>{top}</b> years since first concrete</p><div class="lanes">{rows}</div>
-<p class="fine">{esc(caveat)}</p>{meta(b)}</div>"""
+<div class="race-foot"><p class="fine">{esc(caveat)}</p>{meta(b)}</div></div>"""
 
 
-def rate_control(chart=False):
-    """The growth-rate slider. It moves the year, the lights or the chart, the planet and the scale line."""
+def rate_slider(result=""):
+    """How fast world power grows. The years, the lights, the chart, the planet and the scale line follow it."""
     lo, hi = 0.5, 12
     marks = "".join(
         f'<button type="button" data-r="{r["rate"]}" style="--x:{(r["rate"] - lo) / (hi - lo):.4f}">{r["rate"]}%{"<small>" + esc(r["label"]) + "</small>" if r["label"] else ""}</button>'
         for r in D["rates"])
     slow = H["growth"]
-    traj = '<svg class="traj" id="traj" role="img" aria-label="Kardashev score over the next 500 years at different growth rates"></svg>' if chart else ""
-    return f"""<div class="clock" data-clock>
-<p class="pre" id="pre">At today's {slow}% a year, Type I arrives in</p>
-<p class="year" id="yr">{arrival(slow)}</p>{traj}
-<div class="rate"><div class="rate-row"><label for="rate">Set the growth of world power</label><output id="rateOut" for="rate">{slow}% a year</output></div>
+    return f"""<div class="rate"><div class="rate-row"><label for="rate">Set the growth of world power</label><output id="rateOut" for="rate">{slow}% a year</output></div>
 <input id="rate" type="range" min="{lo}" max="{hi}" step="0.1" value="{slow}" style="--v:{(slow - lo) / (hi - lo):.4f}">
-<div class="ticks" role="group" aria-label="Preset growth rates">{marks}</div></div></div>"""
+<div class="ticks" role="group" aria-label="Preset growth rates">{marks}</div>{result}</div>"""
+
+
+def trajectory():
+    """The slider with the year of Type I and the way there."""
+    slow = H["growth"]
+    return f"""<div class="clock"><p class="pre" id="pre">At today's {slow}% a year, Type I arrives in</p>
+<p class="year" id="yr">{year_of(T1, slow)}</p>
+<svg class="traj" id="traj" role="img" aria-label="Kardashev score over the next 500 years at different growth rates"></svg>{rate_slider()}</div>"""
+
+
+def ladder_of_power():
+    """What the power is for: each step with the watts it needs. A step keeps the ones before it running."""
+    out, tw = [], H["tw"]
+    for s in D["steps"]:
+        tw += s.get("adds", 0)
+        out.append((s, T1 if s.get("type1") else tw * 1e12))
+    return out
+
+
+def steps():
+    slow = H["growth"]
+    rows = "".join(f"""<li class="step" data-w="{watts:.4e}"><h3>{esc(s["name"])}</h3><p>{esc(s["line"])}<small>{f'+{s["adds"]:.2g} TW' if s.get("adds") else f"{T1 / 1e12:,.0f} TW in all"}</small></p>
+<b class="when">{year_of(watts, slow)}</b></li>""" for s, watts in ladder_of_power())
+    return f'<ol class="steps">{rows}</ol>'
+
+
+def child():
+    """The same arithmetic, told as a life."""
+    plenty = next(watts for s, watts in ladder_of_power() if s["name"] == "Plenty")
+    return f'<p class="say m" id="child" data-w="{plenty:.4e}">At this pace, a child born today is {year_of(plenty, H["growth"]) - NOW} when everyone has plenty.</p>'
+
+
+def tour():
+    """One lap of the Earth. Where the chapter is pinned the scroll moves from place to place; elsewhere the places are a strip to swipe."""
+    stops = "".join(f"""<article class="stop" data-b="{i}-{i}" data-at="{p["at"][0]},{p["at"][1]}"><p class="kicker">{esc(p["name"])}</p>
+<p class="big" style="--n:{max(3, len(p["big"]))}">{esc(p["big"])}</p><h3>{esc(p["unit"])}</h3><p>{esc(p["body"])}</p>{meta(p, p["entry"])}</article>""" for i, p in enumerate(D["places"]))
+    route = "".join(f'<button type="button">{esc(p["name"])}</button>' for p in D["places"])
+    return f'<div class="tour" id="tour">{stops}</div><div class="route" id="route" role="group" aria-label="Go to a place">{route}</div>'
+
+
+def switches():
+    """Decisions that held the climb back, and what became of them."""
+    return '<ul class="switches">' + "".join(
+        f'<li><h3>{esc(b["who"])}</h3><p class="was">{esc(b["was"])}</p><i class="sw" aria-hidden="true"></i><div class="is" data-b="1"><p>{esc(b["now"])}</p>{meta(b)}</div></li>'
+        for b in D["brakes"]) + "</ul>"
 
 
 def lights():
@@ -214,10 +239,10 @@ ICON = {
     "found": '<path d="M12 2.5c3 2.4 4.4 5.8 4.2 10.2L14 17h-4l-2.2-4.3C7.6 8.3 9 4.9 12 2.5z"/><circle cx="12" cy="9.2" r="1.7"/>',
     "research": '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 5.1 5.1"/>',
 }
-ROLE_ENTRY = {"found": "actions-for-companies", "hands": "nuclear-trade-placements"}
 
 
 def roles():
+    """What a person can bring, and the doors that are open for it, by country."""
     labels = dict((a["who"], a["label"]) for a in D["actions"])
     tabs = "".join(
         f'<button type="button" role="tab" id="tab-{k}" aria-controls="role-{k}" aria-selected="{str(i == 0).lower()}"{"" if i == 0 else " tabindex=-1"}>'
@@ -226,12 +251,10 @@ def roles():
     for k, l in labels.items():
         briefs = ""
         for a in (x for x in D["actions"] if x["who"] == k):
-            more = (f'<a class="in" href="{u("whats-new/#questions")}">See the open questions</a>' if k == "research"
-                    else link(ROLE_ENTRY.get(k, "actions-for-people")))
-            step = f'<a class="cta" href="{esc(a["url"])}" rel="noopener">First step</a>' if a["url"] else ""
+            more = link(a["entry"]) if a["entry"] else f'<a class="in" href="{u("whats-new/#questions")}">See the open questions</a>'
+            doors = "".join(f"<li><span>{esc(where)}</span>{ext(href, what)}</li>" for where, what, href in a["doors"])
             briefs += f"""<article class="brief"><h3>{esc(a["title"])}</h3><p>{esc(a["body"])}</p>
-<dl><div><dt>Why it matters</dt><dd>{esc(a["fact"])}</dd></div><div><dt>Time to first contribution</dt><dd>{esc(a["time"])}</dd></div></dl>
-<p class="brief-go">{step}{more}</p></article>"""
+{f'<ul class="doors">{doors}</ul>' if doors else ""}<p class="to">{more}</p></article>"""
         panels += f'<div class="role" role="tabpanel" id="role-{k}" aria-labelledby="tab-{k}"><p class="role-h">{esc(l)}</p>{briefs}</div>'
     return f'<div class="roles" data-roles><div class="role-tabs" role="tablist" aria-label="What you bring">{tabs}</div><div class="role-panels">{panels}</div></div>'
 
@@ -243,7 +266,7 @@ def avoid():
 # ---------- the shell ----------
 LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="6" fill="#ffb65c"/><ellipse cx="16" cy="16" rx="14" ry="5" '
         'transform="rotate(-22 16 16)" fill="none" stroke="#9fd6ff" stroke-width="1.3"/></svg>')
-NAV = [("Briefing", ""), ("Topics", "topics/"), ("Act", "topics/act/"), ("What's new", "whats-new/")]
+NAV = [("Climb", ""), ("Topics", "topics/"), ("Act", "topics/act/"), ("What's new", "whats-new/")]
 K_LOW = .7  # the scale line runs from K 0.7 to K 1
 
 
@@ -254,7 +277,7 @@ def canvas(pose, still):
 
 def page(title, body, current=None, description="", cls=""):
     nav = "".join(f'<a href="{u(p)}"{" aria-current=page" if current == p else ""}>{esc(n)}</a>' for n, p in NAV)
-    climb = json.dumps({"tw": H["tw"], "k": K0, "growth": H["growth"], "year": Y0, "type1": T1, "fast": FAST, "low": K_LOW})
+    climb = json.dumps({"tw": H["tw"], "k": K0, "growth": H["growth"], "year": Y0, "now": NOW, "type1": T1, "fast": FAST, "low": K_LOW})
     legend = "".join(f"<li>{signal(g)}<span>{tip}</span></li>" for g, (_, _, tip) in GRADE.items())
     here = f"{(K0 - K_LOW) / (1 - K_LOW):.4f}"
     full = title if title.startswith("Kardashev") else f"{title} · Kardashev"

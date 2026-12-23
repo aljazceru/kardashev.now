@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build data.json, the figures of the briefing, from the research wiki plus content.json.
+"""Build data.json, the figures of the climb, from the research wiki plus content.json.
 
 Stdlib only. Point it at a checkout of the research repository:
 

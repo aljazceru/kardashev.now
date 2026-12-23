@@ -1,7 +1,7 @@
 /* What moves on a page. Every figure is already in the HTML; this file only animates it.
    1. The world: one power in watts drives the planet and the scale line under the header.
-   2. The instruments, wherever they appear: rate control, build race, roles, bars.
-   3. The briefing: the scroll moves each chapter's beats and the camera.
+   2. The instruments, wherever they appear: rate slider, build race, roles, bars.
+   3. The climb: the scroll moves each chapter's beats and the camera, and the lap of the Earth.
    4. The contents list of an entry. */
 (() => {
 'use strict';
@@ -9,18 +9,24 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const root = document.documentElement, body = document.body;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const mark = (el, on) => on ? el.setAttribute('aria-current', 'true') : el.removeAttribute('aria-current');
 
 /* ---------- 1. the world ---------- */
 const C = JSON.parse($('#climb').textContent), P0 = C.tw * 1e12;
 const kOf = W => (Math.log10(W) - 6) / 10;
-const yearsTo = r => Math.log(C.type1 / P0) / Math.log(1 + r / 100);
-const arrival = r => Math.round(C.year + yearsTo(r));
+const yearsTo = (r, W = C.type1) => Math.log(W / P0) / Math.log(1 + r / 100);
+const yearOf = (r, W) => Math.max(C.now, Math.round(C.year + yearsTo(r, W)));
 const powerAt = (r, y) => Math.min(C.type1, P0 * Math.pow(1 + r / 100, y - C.year));
 const fmtW = W => W >= 1e15 ? `${(W / 1e15).toFixed(W >= 9.95e15 ? 0 : 1)} PW` : `${(W / 1e12).toFixed(W >= 9.95e13 ? 0 : 1)} TW`;
 const fmtX = m => m >= 100 ? Math.round(m).toLocaleString('en') : m.toFixed(m >= 10 ? 0 : 1);
 
 const planet = $('#scene'), Sc = window.Scene;
-if (planet && Sc) { Sc.pose(planet.dataset.pose); root.classList.toggle('flat', !Sc.init(planet)); }
+if (planet && Sc) {
+  Sc.pose(planet.dataset.pose);
+  root.classList.toggle('flat', !Sc.init(planet));
+  // The story opens on one fire. Coming back to it, or following a link into it, the lights are already on.
+  if (body.classList.contains('is-story') && !location.hash && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') Sc.ignite();
+}
 
 const kline = $('#kline');
 let shown = P0, goal = P0, tick = 0;
@@ -40,39 +46,50 @@ function follow() {
 }
 
 /* ---------- 2. instruments ---------- */
-const clock = $('[data-clock]');
-let rate = C.growth, view = 2100, touched = false, yearNow = null, yearRaf = 0;
-function countYear(to) {
-  const el = $('#yr');
-  cancelAnimationFrame(yearRaf);
-  if (yearNow === null || reduce) { el.textContent = yearNow = to; return; }
-  const from = yearNow, t0 = performance.now(), dur = Math.min(1400, 400 + Math.abs(to - from) * 2.5);
+const dial = $('#rate'), LIFE = 84;  // years: life expectancy in South Korea, 2023
+let rate = C.growth, view = 2100, touched = false;
+const counting = new Map();
+function countYear(el, to) {
+  const from = +el.textContent;
+  cancelAnimationFrame(counting.get(el));
+  if (from === to || reduce) { el.textContent = to; return; }
+  const t0 = performance.now(), dur = Math.min(1400, 400 + Math.abs(to - from) * 2.5);
   const step = now => {
     const k = Math.min(1, (now - t0) / dur);
-    el.textContent = yearNow = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 4)));
-    if (k < 1) yearRaf = requestAnimationFrame(step);
+    el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 4)));
+    if (k < 1) counting.set(el, requestAnimationFrame(step));
   };
-  yearRaf = requestAnimationFrame(step);
+  counting.set(el, requestAnimationFrame(step));
 }
 function setRate(r) {
   rate = r;
-  const input = $('#rate'), lo = +input.min, hi = +input.max, today = Math.abs(r - C.growth) < .05;
-  input.value = r;
-  input.style.setProperty('--v', (r - lo) / (hi - lo));
-  input.setAttribute('aria-valuetext', `${r.toFixed(1)}% a year, Type I in ${arrival(r)}`);
+  const lo = +dial.min, hi = +dial.max, today = Math.abs(r - C.growth) < .05, child = $('#child');
+  dial.value = r;
+  dial.style.setProperty('--v', (r - lo) / (hi - lo));
+  let said = `${r.toFixed(1)}% a year, Type I in ${yearOf(r)}`;
   $('#rateOut').textContent = `${r.toFixed(1)}% a year`;
-  $('#pre').textContent = `At ${today ? "today's " : ''}${r.toFixed(1)}% a year, Type I arrives in`;
-  countYear(arrival(r));
   for (const b of $$('.ticks button')) b.setAttribute('aria-pressed', Math.abs(+b.dataset.r - r) < .05);
-  drawLights();
-  drawChart();
-  // In the briefing the world follows while the chapter is on screen; on a topic page once it is touched.
-  if (scenes.length ? scenes[cur]?.id === 'clock' : touched) world(powerAt(rate, view));
+  if (child) {   // on the climb: when each step comes within reach, and for whom
+    for (const s of $$('.step')) {
+      const y = yearOf(r, +s.dataset.w);
+      countYear($('.when', s), y);
+      s.classList.toggle('ours', y - C.now <= LIFE);
+    }
+    const age = yearOf(r, +child.dataset.w) - C.now;
+    child.textContent = age > 110 ? 'At this pace, nobody alive today sees plenty for everyone.' : `At this pace, a child born today is ${age} when everyone has plenty.`;
+    said += `. ${child.textContent}`;
+  } else {
+    $('#pre').textContent = `At ${today ? "today's " : ''}${r.toFixed(1)}% a year, Type I arrives in`;
+    countYear($('#yr'), yearOf(r));
+    drawLights();
+    drawChart();
+  }
+  dial.setAttribute('aria-valuetext', said);
+  // On the climb the world follows while the chapter is on screen; on a topic page once it is touched.
+  if (scenes.length ? scenes[cur]?.id === 'for' : touched) world(powerAt(rate, view));
 }
 function drawLights() {
-  const cells = $('#cells');
-  if (!cells) return;
-  const m = powerAt(rate, view) / P0, all = cells.children.length;
+  const cells = $('#cells'), m = powerAt(rate, view) / P0, all = cells.children.length;
   [...cells.children].forEach((c, i) => {
     const f = clamp(m - i, 0, 1);
     c.className = f >= 1 ? 'on' : f > 0 ? 'part' : '';
@@ -82,9 +99,7 @@ function drawLights() {
   $('#cellsCap').innerHTML = m >= all - 1 ? `In ${view} we would run <b>all ${all}</b> of them: Type I.` : `In ${view} we would run <b>${fmtX(m)}</b> of them.`;
 }
 function drawChart() {
-  const svg = $('#traj');
-  if (!svg) return;
-  const W = svg.clientWidth, Hh = svg.clientHeight;
+  const svg = $('#traj'), W = svg.clientWidth, Hh = svg.clientHeight;
   if (!W || !Hh) return;
   const l = 34, r = 8, t = 24, b = 26, span = 500, kmin = .7;
   const x = v => l + v / span * (W - l - r), y = k => t + (1 - (Math.min(k, 1) - kmin) / (1 - kmin)) * (Hh - t - b);
@@ -141,11 +156,40 @@ for (const box of $$('[data-roles]')) {
   pick(tabs[0]);
 }
 
-/* ---------- 3. the briefing ---------- */
+/* ---------- 3. the climb ---------- */
 const scenes = $$('.scene'), library = $('#library'), STEP = .8;
 let cur = -1, beat = -1;
-// The power the planet shows in each chapter; the clock chapter follows the rate control.
-const POWER = { open: b => b ? C.type1 : P0, clock: () => powerAt(rate, view), end: () => C.type1 };
+// The power the planet shows in each chapter. One follows the slider; the three moves climb to Type I.
+const POWER = {
+  open: b => b === 2 ? C.type1 : P0,
+  for: () => powerAt(rate, view),
+  gates: b => P0 * Math.pow(C.type1 / P0, b / 2),
+  end: () => C.type1
+};
+const pinned = s => root.classList.contains('pin') && !s.classList.contains('flow');
+const beatTop = (s, b) => Math.round(s.getBoundingClientRect().top + scrollY + b * innerHeight * STEP);
+
+// The lap of the Earth: the globe turns to the place on show.
+const tour = $('#tour'), stops = $$('.stop'), route = $$('#route button');
+let here = 0;
+function visit(i) {
+  here = i;
+  route.forEach((b, j) => mark(b, j === i));
+  $('#route').scrollLeft = route[i].offsetLeft - route[0].offsetLeft - 90;   // a row that scrolls, on a phone
+  Sc?.pose('world', stops[i].dataset.at.split(',').map(Number));
+}
+if (tour) {
+  const chapter = tour.closest('.scene');
+  tour.addEventListener('scroll', () => {
+    const i = clamp(Math.round(tour.scrollLeft / (stops[1].offsetLeft - stops[0].offsetLeft)), 0, stops.length - 1);
+    if (!pinned(chapter) && i !== here && scenes[cur] === chapter) visit(i);
+  }, { passive: true });
+  route.forEach((b, i) => b.addEventListener('click', () => {
+    const behavior = reduce ? 'auto' : 'smooth';
+    if (pinned(chapter)) scrollTo({ top: beatTop(chapter, i), behavior });
+    else tour.scrollTo({ left: stops[i].offsetLeft - stops[0].offsetLeft, behavior });
+  }));
+}
 
 function apply(i, b) {
   const s = scenes[i], fresh = i !== cur;
@@ -159,15 +203,17 @@ function apply(i, b) {
       const [from, to = 99] = n.dataset.b.split('-').map(Number);
       n.classList.toggle('on', b >= from && b <= to);
     }
-    if (s.id === 'clock' && !touched) setRate(b ? C.fast : C.growth);
-    if (fresh) Sc?.pose(s.dataset.pose);
+    if (s.id === 'for' && !touched) setRate(b ? C.fast : C.growth);
+    const poses = s.dataset.pose.split(' ');
+    if (s.id === 'world') visit(pinned(s) ? b : here);
+    else if (fresh || poses[1]) Sc?.pose(poses[Math.min(b, poses.length - 1)]);
   }
   world((POWER[s?.id] || (() => P0))(b));
   const at = s ? $(`.chapters a[href="#${s.id === 'end' ? 'library' : s.id}"]`) : null;
   let past = true;
   for (const a of $$('.chapters a')) {
     if (a === at) past = false;
-    a.toggleAttribute('aria-current', a === at);
+    mark(a, a === at);
     a.style.setProperty('--f', a === at ? (b + 1) / +s.dataset.beats : past ? 1 : 0);
   }
 }
@@ -176,9 +222,11 @@ function read() {
   if (library.getBoundingClientRect().top < mid) { if (cur !== scenes.length) apply(scenes.length, 0); return; }
   let i = scenes.length - 1;
   while (i > 0 && scenes[i].getBoundingClientRect().top > mid) i--;
-  // A chapter that is not pinned shows all its text; its beats then only move the planet.
-  const s = scenes[i], pinned = root.classList.contains('pin') && !s.classList.contains('flow');
-  const b = clamp(Math.round(-s.getBoundingClientRect().top / (innerHeight * (pinned ? STEP : .3))), 0, s.dataset.beats - 1);
+  const s = scenes[i];
+  let b = clamp(Math.round(-s.getBoundingClientRect().top / (innerHeight * (pinned(s) ? STEP : .3))), 0, s.dataset.beats - 1);
+  // A chapter that is not pinned shows all its text; a beat then waits until its words are well in view.
+  const cues = pinned(s) ? [] : $$('[data-b]', s).filter(n => n.getClientRects().length);
+  if (cues.length) b = Math.min(b, Math.max(0, ...cues.filter(n => n.getBoundingClientRect().top < innerHeight * .7).map(n => parseInt(n.dataset.b))));
   if (i !== cur || b !== beat) apply(i, b);
 }
 // Hold a chapter still only where all of it fits on the screen; otherwise it scrolls like any page.
@@ -218,23 +266,24 @@ if (scenes.length) {
   addEventListener('resize', () => {   // a phone hiding its address bar is not a new layout
     if (innerWidth !== seenW || Math.abs(innerHeight - seenH) > 120) { seenW = innerWidth; seenH = innerHeight; layout(); }
   });
+  // A beat still to come can be read by a screen reader; focus moving into it brings it on screen.
+  addEventListener('focusin', e => {
+    const n = e.target.closest('[data-b]:not(.on)'), s = n?.closest('.scene');
+    if (s && pinned(s)) scrollTo({ top: beatTop(s, parseInt(n.dataset.b)), behavior: 'instant' });
+  });
   // Right and left arrows step through the beats, for presenting.
   addEventListener('keydown', e => {
     const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
     if (!d || e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input,[role=tablist],dialog')) return;
     e.preventDefault();
-    const stops = [...scenes, library].flatMap(s => {
-      const top = Math.round(s.getBoundingClientRect().top + scrollY);
-      const n = root.classList.contains('pin') && !s.classList.contains('flow') ? +(s.dataset.beats || 1) : 1;
-      return Array.from({ length: n }, (_, b) => Math.round(top + b * innerHeight * STEP));
-    });
+    const stops = [...scenes, library].flatMap(s => Array.from({ length: pinned(s) ? +(s.dataset.beats || 1) : 1 }, (_, b) => beatTop(s, b)));
     const to = d > 0 ? stops.find(y => y > scrollY + 4) : stops.findLast(y => y < scrollY - 4);
     if (to != null) scrollTo({ top: to, behavior: reduce ? 'auto' : 'smooth' });
   });
 }
 
-if (clock) {
-  $('#rate').addEventListener('input', e => { touched = true; setRate(+e.target.value); });
+if (dial) {
+  dial.addEventListener('input', () => { touched = true; setRate(+dial.value); });
   $('.ticks').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { touched = true; setRate(+b.dataset.r); } });
   $('#years')?.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { view = +b.dataset.y; setRate(rate); } });
   if (!scenes.length) setRate(C.growth);
@@ -258,7 +307,7 @@ addEventListener('load', () => setTimeout(() => root.classList.add('ready'), 100
 const toc = new Map($$('.toc a').map(a => [a.hash.slice(1), a]));
 if (toc.size) {
   const spy = new IntersectionObserver(es => {
-    for (const e of es) if (e.isIntersecting) for (const [id, a] of toc) a.toggleAttribute('aria-current', id === e.target.id);
+    for (const e of es) if (e.isIntersecting) for (const [id, a] of toc) mark(a, id === e.target.id);
   }, { rootMargin: '-90px 0px -70% 0px' });
   for (const id of toc.keys()) spy.observe(document.getElementById(id));
 }

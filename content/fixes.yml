@@ -256,7 +256,7 @@ fixes:
     replace: "It defines the continuous score this site uses."
   - slug: "kardashev-formula"
     find: "This confirms the operator baseline 2e13 W and K 0.73"
-    replace: "This confirms the briefing figure of 2e13 W and K 0.73"
+    replace: "This confirms the site figure of 2e13 W and K 0.73"
   - slug: "kardashev-formula"
     find: "Do not treat 10^16 W Type I as a 1964 Kardashev anchor."
     replace: "10^16 W for Type I is not a 1964 Kardashev anchor."
@@ -401,7 +401,7 @@ fixes:
     replace: ""
   - slug: "kardashev-formula"
     find: "This confirms the operator baseline about 2e13 W"
-    replace: "This confirms the briefing figure of about 2e13 W"
+    replace: "This confirms the site figure of about 2e13 W"
   # Tone pass 3: "the page" -> "the source", note-style labels rewritten. Facts unchanged.
   - slug: "*"
     find: '/\bThe page does not print\b/g'

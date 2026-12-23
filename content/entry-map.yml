@@ -3,19 +3,23 @@
 # Fields: slug, kind (kb | guide | data), hub, type, maturity, title, dek, from (research page),
 #         sections (optional list of H3 headings to take), headings (optional heading renames),
 #         related, aliases. The number an entry leads with is in figures.yml.
-# Topic fields: pose (camera position in assets/scene.js) and place (what it shows), scenes (chapters
-#         of the briefing it continues), gauge (id in content.json) or reading (the number the topic
+# Topic fields: claim (the headline: something that is already true), claim_note and claim_url (what
+#         backs it), pose (camera position in assets/scene.js) and place (what it shows), scenes (chapters
+#         of the story it continues), gauge (id in content.json) or reading (the number the topic
 #         opens with), chart (the instrument: clock, race, roles, board, table, or bars given here,
 #         where proof is copied from the entry and checked by the build), groups (its entries in order).
 
 hubs:
   - id: scale
     title: The scale and the critical path
+    claim: We have climbed thirtyfold since 1800.
+    claim_note: "5,653 TWh in 1800, 166,754 TWh in 2025."
+    claim_url: "https://ourworldindata.org/grapher/global-energy-substitution"
     question: Where does humanity stand in watts, and what sets the pace of the climb?
     intro: Every year the world uses about 19 terawatts of energy on average, a Kardashev score of 0.73. Reaching Type I means about 526 times that. These pages show how the number is measured, which growth rates would get there within a lifetime, and which limits bind today.
     pose: scale
     place: The Nile, Arabia and the Gulf at night
-    scenes: [open, clock, forces]
+    scenes: [open, for, gates]
     reading: {value: "0.7279", unit: "K, the Kardashev score in 2025", note: "19.02 TW, growing 1.4% a year. Type I is K 1, about 451 years away at that rate.", grade: derived, url: "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf"}
     chart: {kind: clock, title: Set the growth rate}
     groups:
@@ -25,11 +29,14 @@ hubs:
     related: [fission, solar-grid, act]
   - id: fission
     title: Fission
+    claim: A reactor in under six years. Pakistan has done it four times.
+    claim_note: "Four units finished between 2016 and 2025, 5.6 years each on average."
+    claim_url: "http://www.worldnuclearreport.org/IMG/pdf/wnisr2026-table02.pdf"
     question: Why does a proven power source add almost nothing to the world's watts?
     intro: The nuclear fleet is large, but new reactors barely replace the ones that retire. What decides the pace is whether identical reactors are ordered in series, and whether the forges, crews, financing and permits can keep up.
     pose: fission
-    place: Eastern China, Korea and Japan at night
-    scenes: [instruments, race, forces, gates]
+    place: Pakistan and northern India at night
+    scenes: [world, race, brakes, gates]
     gauge: nuclear
     chart: {kind: race, title: "Same machine. Different clocks."}
     groups:
@@ -39,11 +46,14 @@ hubs:
     related: [scale, act, fusion]
   - id: fusion
     title: Fusion
+    claim: We can hold a star for 38 minutes.
+    claim_note: "The WEST tokamak in southern France, 2,322 seconds on 10 December 2026."
+    claim_url: "https://www.cea.fr/english/Pages/News/nuclear-fusion-CEA-WEST-tokamak-sets-new-world-record.aspx"
     question: When could fusion add watts to the grid, and what stands in the way?
     intro: Fusion has not yet delivered a watt to the grid. These pages track the state programmes, the private companies, the tritium fuel cycle and the materials a power plant would need.
     pose: fusion
     place: Western Europe at night
-    scenes: [instruments, forces, gates]
+    scenes: [world, gates]
     gauge: fusion
     chart: {kind: table, title: "First electricity, as each programme states it", entry: fusion-programmes}
     groups:
@@ -52,11 +62,14 @@ hubs:
     related: [scale, approaches, space]
   - id: solar-grid
     title: Solar, storage and grid
+    claim: One hour of sunlight carries a year of everything we use.
+    claim_note: "Sunlight on the Earth: 173,600 TWh an hour. All we used in 2025: 166,754 TWh."
+    claim_url: "https://arxiv.org/abs/1510.07674"
     question: Solar adds the most new capacity. When does that raise the world's total power?
     intro: Solar is the source adding the most generation. It raises the total only where it adds average watts, and where transmission and grid connections stop those watts from being thrown away.
     pose: solar
-    place: India at night
-    scenes: [instruments, gates]
+    place: Eastern China, Korea and Japan at night
+    scenes: [world, for, gates]
     gauge: solar
     chart:
       kind: columns
@@ -73,11 +86,14 @@ hubs:
     related: [scale, hydro-geo, act]
   - id: hydro-geo
     title: Hydro and geothermal
+    claim: Brazil and Paraguay share the dam that has made more electricity than any other.
+    claim_note: "Itaipu passed 3.2 billion megawatt-hours on 8 December 2026."
+    claim_url: "https://www.itaipu.gov.br/noticias/energia/lider-mundial-em-geracao-acumulada-itaipu-atinge-marca-de-32-bilhoes-de-mwh"
     question: How much can large hydro and geothermal still add?
     intro: Large hydro and geothermal are real operating stock. Their yearly additions are small next to solar, and hydro output swings with rainfall.
     pose: hydro
     place: Southern Brazil at night
-    scenes: [instruments]
+    scenes: [world, for]
     reading: {value: "18.4", unit: "GW of hydro added in 2025", note: "Geothermal added 0.3 GW, to a stock of 16 GW.", grade: checked, url: "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Mar/IRENA_DAT_RE_Capacity_Highlights_2026.pdf"}
     chart:
       kind: lanes
@@ -93,11 +109,14 @@ hubs:
     related: [solar-grid, scale]
   - id: space
     title: Space and launch
+    claim: In ten years we learned to lift nine times more.
+    claim_note: "347 tonnes reached orbit in 2015, 3,194 in 2025."
+    claim_url: "https://planet4589.org/space/stats/out/msatannual.txt"
     question: Launch cadence is rising. Does any of it become watts on Earth?
     intro: More launches lift more mass to orbit, but mass to orbit is not watts. Space solar power is still a plan, and beamed-power demonstrations are at prototype scale.
     pose: space
-    place: Florida and the Caribbean at night
-    scenes: [instruments, forces, gates]
+    place: Central Asia at night. The first human left the Earth from Baikonur
+    scenes: [world, gates]
     gauge: launch
     chart:
       kind: lanes
@@ -114,12 +133,13 @@ hubs:
     related: [approaches, fusion]
   - id: act
     title: Where you can act
+    claim: Every watt starts with somebody's hands.
     question: What can you do, as a person or a company, that adds watts?
     intro: One person does not add a terawatt. A person adds a skill, and a company adds capital or capacity, into a bottleneck that does. These guides and pages show the trades, jobs and companies that move the build rate.
     pose: act
-    place: Britain and northern France at night
-    scenes: [you, forces]
-    reading: {value: "2,400", unit: people on one reactor site at its peak, note: "1,600 of them are in the trades. A crew that moves to the next identical unit is what turns a forge into watts.", grade: checked, url: "https://www.nrc.gov/docs/ML1801/ML18019A910.pdf"}
+    place: The Gulf of Guinea at night. Most of the people still waiting for light live south of the Sahara
+    scenes: [you, for]
+    reading: {value: "655 million", unit: people still have no electricity, note: "More than 560 million of them live in sub-Saharan Africa.", grade: checked, url: "https://www.irena.org/News/pressreleases/2026/Jun/655-million-people-living-without-electricity-underscore-need-to-deliver-universal-energy-access"}
     chart: {kind: roles, title: "What do you bring?"}
     groups:
       - [Guides, [actions-for-people, actions-for-companies, where-effort-counts]]
@@ -127,10 +147,11 @@ hubs:
     related: [fission, solar-grid]
   - id: approaches
     title: Approaches map
+    claim: There are 42 ways up.
     question: Which paths to more watts are running, which are prototypes, and which are still ideas?
     intro: Every path the research tracks, from an idea to a plant that is already running, with its maturity and where to read more.
     pose: paths
-    place: Japan and Korea at night
+    place: Java, Singapore and Malaysia at night
     scenes: [gates]
     chart: {kind: board, title: From idea to running plant}
     groups:
