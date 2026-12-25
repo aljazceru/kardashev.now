@@ -34,3 +34,126 @@ terms:
   - {term: "Rectenna", def: "A receiving antenna that converts beamed microwave power back into electricity.", see: space-solar-survey}
   - {term: "Payload mass", def: "The mass delivered to orbit by launches.", see: launch-cadence}
   - {term: "Maturity", def: "How far a path has come: theory, research, prototype or production."}
+  - {term: "RAB (regulated asset base)", def: "A way to pay for a plant in which customers start paying while it is being built and a regulator sets the return the owners may earn. Used for Sizewell C in Britain.", see: "series-financing"}
+  - {term: "CfD (contract for difference)", def: "A long contract that fixes the price of a plant’s power. If the market pays less, the state tops it up. If it pays more, the owner returns the difference.", see: "series-financing"}
+  - {term: "Mankala", def: "A Finnish model in which companies own a power plant together, cover its costs and take its power at cost price.", see: "series-financing"}
+  - {term: "Build, own, operate (BOO)", def: "The seller of a plant also pays for it, keeps it and sells the power. Rosatom does this at Akkuyu in Türkiye.", see: "series-financing"}
+  - {term: "All-in cost", def: "What a plant costs with interest and price rises during construction included. Compare overnight cost.", see: "series-financing"}
+  - {term: "Generic design assessment (GDA)", def: "The British check of a reactor design on paper, before any site is chosen.", see: "licensing-cycle-times"}
+  - {term: "Refurbishment", def: "Replacing the worn main parts of a reactor so that it can run for decades more.", see: "life-extension-and-uprates"}
+  - {term: "HVDC (high-voltage direct current)", def: "A way to send power very far, or under the sea, on a current that flows one way. Each end needs a converter station.", see: "hvdc-and-uhv"}
+  - {term: "Converter station", def: "The building at each end of an HVDC line that turns alternating current into direct current and back.", see: "hvdc-and-uhv"}
+  - {term: "Interconnector", def: "A line that joins the grids of two countries or regions so they can trade power.", see: "hvdc-and-uhv"}
+  - {term: "Reconductoring", def: "Hanging better wire on towers that already stand, so the same route carries more power.", see: "grid-and-transmission"}
+  - {term: "Dynamic line rating", def: "Letting a line carry more when sensors show that wind or cold air is cooling it.", see: "grid-and-transmission"}
+  - {term: "Line losses", def: "Electricity generated but never metered at the customer: heat in the wires, and in the usual statistic also theft.", see: "grid-and-transmission"}
+  - {term: "Transformer", def: "Two coils of wire around a steel core that raise or lower the voltage of alternating current.", see: "transformers-and-cables"}
+  - {term: "Grain-oriented electrical steel", def: "Steel rolled so its crystals line up and magnetise easily. It forms the core of a transformer.", see: "transformers-and-cables"}
+  - {term: "Switchgear", def: "The switches and breakers that connect parts of a grid and cut them off when something fails.", see: "transformers-and-cables"}
+  - {term: "Flexible connection", def: "A place on the grid given sooner, in return for being turned down in the hours when the line is full. Also called non-firm.", see: "interconnection-cycle-times"}
+  - {term: "PPA (power purchase agreement)", def: "A long contract to buy a plant's electricity, often signed before the plant is built so that lenders will pay for it.", see: "ai-and-compute"}
+  - {term: "VVER", def: "A family of pressurised water reactors of Russian design. The VVER-1000 gives about 1,000 MW and the VVER-1200 about 1,200 MW.", see: "russia-and-central-asia"}
+  - {term: "Heavy-water reactor", def: "A reactor that uses water made with heavy hydrogen, which lets it run on natural uranium. India's own 700 MW units are of this kind.", see: "india"}
+  - {term: "Utilisation rate", def: "The share of the wind or solar power offered to the grid that was actually used. What is left over is curtailment.", see: "china"}
+  - {term: "Feed-in tariff", def: "A fixed price, guaranteed for years, for every unit of electricity a plant sends to the grid.", see: "southeast-asia"}
+  - {term: "LNG (liquefied natural gas)", def: "Natural gas cooled until it turns liquid, so that it takes little room and can travel by ship.", see: "natural-gas"}
+  - {term: "Combined cycle", def: "A gas plant in which hot exhaust from a gas turbine boils water for a second, steam turbine. It turns about half of the heat into power.", see: "natural-gas"}
+  - {term: "Slot reservation", def: "A payment that holds a place in a manufacturer's production queue before a firm order is signed.", see: "natural-gas"}
+  - {term: "Proved reserves", def: "Deposits known well enough, and cheap enough to extract, to be counted on at today's prices and with today's methods.", see: "oil"}
+  - {term: "Shale oil", def: "Oil held in rock too tight for it to flow, reached by sideways wells and by cracking the rock with water and sand.", see: "oil"}
+  - {term: "Ultra-supercritical", def: "A coal plant whose steam is so hot and compressed that water and vapour are no longer separate, which raises its efficiency.", see: "coal"}
+  - {term: "Coke", def: "Coal baked without air. In a blast furnace it gives heat and pulls the oxygen out of iron ore.", see: "coal"}
+  - {term: "Traditional biomass", def: "Firewood, charcoal, dung and crop waste burned at home, mostly for cooking. It is missing from most world energy totals.", see: "bioenergy"}
+  - {term: "Biomethane", def: "Biogas cleaned until it can go into the ordinary gas network.", see: "bioenergy"}
+  - {term: "Clinker", def: "Limestone and clay burned into hard lumps. Ground to powder, it is the part of cement that sets.", see: "industry-and-materials"}
+  - {term: "Direct reduction", def: "Making iron from ore with gas or hydrogen, without melting it in a blast furnace.", see: "industry-and-materials"}
+  - {term: "DC and AC capacity", def: "Two ways to rate a solar plant: by its panels (DC), or by what its inverters can send to the grid (AC). The DC figure is usually about 1.3 times the AC one.", see: "solar-plus-storage"}
+  - {term: "Inverter", def: "The box that turns the direct current of a solar panel or battery into the alternating current of the grid.", see: "solar-plus-storage"}
+  - {term: "Perovskite", def: "A family of crystals that can be laid down as a thin film and turn light into electricity. On top of silicon they make tandem cells.", see: "solar-cells"}
+  - {term: "Tandem cell", def: "A solar cell with two layers that catch different colours of light, which lets it pass the limit of a single material.", see: "solar-cells"}
+  - {term: "Shockley–Queisser limit", def: "The most a solar cell of one material can turn into electricity in plain sunlight, about 33.7%.", see: "solar-cells"}
+  - {term: "TOPCon", def: "The silicon cell design in most panels shipped in 2025. A thin layer of oxide keeps electrons from being lost at the metal contacts.", see: "solar-cells"}
+  - {term: "LFP (lithium iron phosphate)", def: "The battery chemistry in nine out of ten new grid batteries. It contains no nickel or cobalt.", see: "batteries"}
+  - {term: "Round-trip efficiency", def: "The share of the electricity put into a store that comes back out. Batteries and pumped storage return about 80 to 90%.", see: "batteries"}
+  - {term: "Pumped storage", def: "Two lakes and a turbine: water is pumped up when power is plentiful and run down when it is needed.", see: "pumped-storage"}
+  - {term: "Behind the meter", def: "Panels or batteries on the customer's side of the electricity meter, such as on a roof. Grid statistics often miss them.", see: "solar-plus-storage"}
+  - {term: "SWU (separative work unit)", def: "The measure of enrichment service, sold by weight like a commodity. A plant's capacity is given in SWU a year.", see: "uranium-enrichment"}
+  - {term: "Conversion", def: "The step that turns mined uranium concentrate into the gas an enrichment plant works with.", see: "conversion-capacity"}
+  - {term: "tU", def: "Tonnes of uranium metal content. Mines often report U3O8 instead, which weighs about 18% more for the same uranium.", see: "uranium-mining"}
+  - {term: "In situ leaching", def: "Mining uranium by pumping a solution through the ore underground and bringing the dissolved metal up through wells. Over half of world output is mined this way.", see: "uranium-mining"}
+  - {term: "LEU+", def: "Reactor fuel enriched to between 5% and 10%, slightly stronger than today's. It lets existing reactors run longer between stops.", see: "uranium-enrichment"}
+  - {term: "MOX (mixed oxide)", def: "Fuel made from recycled plutonium mixed with uranium.", see: "advanced-reactors"}
+  - {term: "TRISO", def: "Fuel made of tiny grains, each sealed in layers of carbon and ceramic, used in high-temperature gas reactors.", see: "advanced-reactors"}
+  - {term: "Fast reactor", def: "A reactor that does not slow its neutrons. It can turn common uranium into new fuel and draw about 60 times more energy from it.", see: "advanced-reactors"}
+  - {term: "Closed fuel cycle", def: "Recovering uranium and plutonium from spent fuel and using them again, instead of storing the fuel for good.", see: "advanced-reactors"}
+  - {term: "Passive safety", def: "Cooling a reactor after shutdown by gravity and natural circulation, without pumps or outside power.", see: "reactor-designs"}
+  - {term: "Core catcher", def: "A chamber under a reactor that would catch, spread and cool a melted core.", see: "reactor-designs"}
+  - {term: "INES", def: "The international scale for nuclear events, from 1 (anomaly) to 7 (major accident).", see: "safety-and-waste"}
+  - {term: "Dry cask", def: "A sealed steel and concrete cylinder, cooled by air, that stores spent fuel once it has left the cooling pool.", see: "safety-and-waste"}
+  - {term: "Deep geological repository", def: "Tunnels several hundred metres down in stable rock, where spent fuel is sealed for good.", see: "safety-and-waste"}
+  - {term: "Waste heat", def: "The heat that all used energy ends up as. On Earth it warms the ground, air and sea.", see: "limits-of-earth"}
+  - {term: "Energy imbalance", def: "The difference between the sunlight the Earth absorbs and the heat it gives off, about 1.12 watts per square metre over 2013 to 2025.", see: "limits-of-earth"}
+  - {term: "Albedo", def: "The share of sunlight a surface reflects. A dark solar panel reflects less than the ground it covers.", see: "limits-of-earth"}
+  - {term: "Primary energy", def: "Energy as it is first captured, before losses in power plants, refineries and engines.", see: "energy-baseline"}
+  - {term: "Final energy", def: "Energy as it reaches homes, vehicles and factories.", see: "energy-baseline"}
+  - {term: "Useful energy", def: "The light, heat and motion people actually get, after the last losses. It is estimated, never metered.", see: "energy-baseline"}
+  - {term: "Physical energy content", def: "A way to add up sources: nuclear power counts as the heat its reactors make, and wind, solar and hydro as the electricity they deliver.", see: "history-of-energy"}
+  - {term: "Type II", def: "About 10^26 W, a quarter of the Sun's output.", see: "kardashev-types"}
+  - {term: "Type III", def: "About 10^36 W, the scale of a galaxy.", see: "kardashev-types"}
+  - {term: "Dyson swarm", def: "Many separate collectors in orbit around a star, gathering much of its light.", see: "kardashev-types"}
+  - {term: "Technosignature", def: "A trace of technology that could be seen from far away, such as excess heat around a star.", see: "kardashev-types"}
+  - {term: "Reverse osmosis", def: "Making fresh water by pressing salt water against a membrane that lets water through and holds salt back.", see: "desalination"}
+  - {term: "Brine", def: "The very salty water a desalination plant returns to the sea, about twice as salty as seawater.", see: "desalination"}
+  - {term: "Direct air capture", def: "Machines that take carbon dioxide out of open air with a chemical that binds it, then release it with heat for storage.", see: "air-capture"}
+  - {term: "Thermodynamic minimum", def: "The least energy a job can take by the laws of physics, whatever the machine.", see: "air-capture"}
+  - {term: "HDI (Human Development Index)", def: "The UN's score from 0 to 1 that combines life expectancy, schooling and income.", see: "energy-and-living-standards"}
+  - {term: "Modern energy minimum", def: "A proposed floor of 1,000 kWh of electricity per person a year, at least 250 of them at home.", see: "energy-access"}
+  - {term: "Tier (of electricity access)", def: "A five-step scale for household electricity. Tier 1 is four hours a day and 12 watt-hours; Tier 5 is nearly round the clock.", see: "energy-access"}
+  - {term: "Mini-grid", def: "A small local electricity network with its own supply, often solar panels and batteries, that can run without the main grid.", see: "energy-access"}
+  - {term: "Solar home system", def: "A solar panel, a battery and a few lamps and sockets for one house.", see: "energy-access"}
+  - {term: "Load shedding", def: "Switching off districts in turn when a grid has too little power, so that the whole system does not fail. The word is best known from South Africa.", see: "africa"}
+  - {term: "Power pool", def: "A group of countries or utilities that share their lines and trade electricity under common rules.", see: "africa"}
+  - {term: "Capacity auction", def: "A sale in which a grid operator pays plants years ahead for the promise to be available when demand peaks.", see: "north-america"}
+  - {term: "Plasma", def: "Gas so hot that electrons have come loose from their atoms, so it conducts electricity and responds to magnets.", see: "how-fusion-works"}
+  - {term: "Triple product", def: "Density multiplied by temperature multiplied by the time heat is held. It shows how close a fusion plasma is to a net gain.", see: "how-fusion-works"}
+  - {term: "Lawson criterion", def: "The combination of density, temperature and holding time a fusion plasma needs before it can keep itself hot.", see: "how-fusion-works"}
+  - {term: "Q (fusion gain)", def: "Fusion energy divided by the energy used to heat the fuel. A power plant needs far more than 1, because its own machinery uses power too.", see: "how-fusion-works"}
+  - {term: "Ignition", def: "The point at which fusion heats the fuel enough to keep the burn going. At NIF it means more fusion energy than laser energy on the target.", see: "inertial-fusion"}
+  - {term: "Inertial fusion", def: "Fusion made by crushing a small fuel pellet so fast that it burns before it flies apart.", see: "inertial-fusion"}
+  - {term: "Direct drive and indirect drive", def: "Two ways to crush a fuel pellet with lasers: hitting it directly, or heating a small metal can whose X-rays do the work.", see: "inertial-fusion"}
+  - {term: "Disruption", def: "A sudden collapse of the plasma in a tokamak, which dumps its energy on the walls.", see: "stellarators"}
+  - {term: "High-confinement mode", def: "A state of tokamak plasma that holds heat much better than the ordinary state. Also called H-mode.", see: "fusion-survey"}
+  - {term: "Breeding blanket", def: "The layer around a fusion plasma where neutrons turn lithium into tritium and become heat.", see: "fusion-fuel-cycle"}
+  - {term: "Breeding ratio", def: "Tritium atoms made for each one burned. A fusion plant needs more than 1.", see: "fusion-fuel-cycle"}
+  - {term: "dpa (displacements per atom)", def: "A measure of neutron damage: how many times each atom in a metal has been knocked out of place on average.", see: "high-temperature-materials"}
+  - {term: "Divertor", def: "The part of a fusion machine that takes away waste heat and helium. It faces the most intense heat of all.", see: "high-temperature-materials"}
+  - {term: "LEO and GEO", def: "Low Earth orbit is a few hundred kilometres up, where a satellite circles in about 90 minutes. Geostationary orbit is 36,000 kilometres up, where a satellite stays above one place on the equator.", see: "launch-prices"}
+  - {term: "Rideshare", def: "A launch shared by many small satellites, each paying by the kilogram.", see: "launch-prices"}
+  - {term: "Reflight", def: "A second or later flight of a rocket stage that was recovered. The days between two flights are its turnaround.", see: "launch-cadence"}
+  - {term: "Specific power", def: "Watts of output for each kilogram of equipment. In space it largely decides what a watt costs, because launch is paid by mass.", see: "power-in-space"}
+  - {term: "RTG (radioisotope thermoelectric generator)", def: "A generator that turns the heat of decaying plutonium-238 into electricity with no moving parts. It powers probes too far from the Sun for solar panels.", see: "power-in-space"}
+  - {term: "Regolith", def: "The loose dust and broken rock that covers the Moon and asteroids.", see: "space-resources"}
+  - {term: "Helium-3", def: "A light form of helium, rare on Earth and thinly spread in lunar soil. It could fuel a kind of fusion that no machine has yet used to make net power.", see: "space-resources"}
+  - {term: "Light sail", def: "A thin mirror pushed by sunlight or a laser beam, so that a craft needs no fuel on board.", see: "starflight"}
+  - {term: "Cost of capital", def: "What a project pays each year for its money, as a blend of interest to lenders and return to owners. Also called WACC. A high rate can double the price of power from the same solar farm.", see: "energy-investment"}
+  - {term: "LCOE (levelised cost of electricity)", def: "All the costs of a plant over its life divided by all the electricity it makes. It leaves out storage, lines and the hour at which the power comes.", see: "cost-and-learning-curves"}
+  - {term: "REBCO", def: "A superconductor made of rare earth, barium, copper and oxygen, coated on metal tape. It carries current without loss in very strong magnetic fields.", see: "hts-conductors-and-magnets"}
+  - {term: "Tesla (magnetic field)", def: "The unit of magnetic field strength. Fusion magnets built with REBCO tape aim for about 20 tesla at the coil. The strongest steady field so far is 48.7.", see: "hts-conductors-and-magnets"}
+  - {term: "Mineral reserves", def: "The part of a deposit that can be mined at a profit with today's prices and methods. The figure grows when prices rise or new ore is found.", see: "critical-materials"}
+  - {term: "Refining (metals)", def: "Turning ore or concentrate into metal or chemicals pure enough to use. For most battery and magnet metals it is concentrated in one country.", see: "critical-materials"}
+  - {term: "Rare earths", def: "Seventeen similar metals. Neodymium, dysprosium and terbium go into strong magnets for wind turbines and motors.", see: "critical-materials"}
+  - {term: "Job-year", def: "One person working full time for one year. Ten people for a year and one person for ten years are both ten job-years.", see: "energy-jobs"}
+  - {term: "EPC", def: "Engineering, procurement and construction: a contract in which one company designs a plant, buys the parts and builds it.", see: "actions-for-companies"}
+  - {term: "Dual study", def: "A degree or trade course that alternates between a school and a paid job at a company, common in Germany.", see: "study-and-scholarships"}
+  - {term: "Outage", def: "A planned stop of a power plant for refuelling, inspection and repair. Large crews are hired for a few weeks.", see: "life-extension-and-uprates"}
+  - {term: "Rotor diameter", def: "The width of the circle a turbine's blades sweep. Doubling it lets the turbine catch four times as much wind.", see: "wind-turbine-makers"}
+  - {term: "Nacelle", def: "The housing at the top of a wind turbine's tower. It holds the shaft, the gearbox and the generator.", see: "wind-turbine-makers"}
+  - {term: "Floating wind", def: "Wind turbines on anchored floats, for water too deep for a foundation on the seabed.", see: "offshore-wind"}
+  - {term: "Tidal range", def: "Power from the difference in height between high and low tide, held back by a wall across a bay (a barrage) or around a pool (a lagoon).", see: "tidal-and-wave"}
+  - {term: "Tidal stream", def: "Power from the current that the tide drives through a strait, caught by turbines under water.", see: "tidal-and-wave"}
+  - {term: "Hydrothermal field", def: "A place where hot rock, water and natural cracks occur together. Nearly all geothermal plants stand on one.", see: "geothermal"}
+  - {term: "Binary plant", def: "A geothermal plant in which hot water boils a second liquid with a lower boiling point, and that vapour drives the turbine.", see: "geothermal"}
+  - {term: "EGS (enhanced geothermal system)", def: "Geothermal power from hot, dry rock that has been cracked on purpose so that water can flow through it.", see: "next-generation-geothermal"}
+  - {term: "Closed-loop geothermal", def: "A sealed loop of wells that takes heat from the rock around it without water ever touching the rock.", see: "next-generation-geothermal"}
+  - {term: "Superhot rock", def: "Rock hot enough, roughly 400 °C, that water in it is neither liquid nor steam and carries far more energy than either.", see: "next-generation-geothermal"}
+  - {term: "Cascade (of dams)", def: "Several dams on one river, each using the same water again after the one above it.", see: "largest-plants"}

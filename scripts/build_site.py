@@ -20,7 +20,8 @@ import yaml
 
 from parts import (BASE, D, EMAP, ENTRY, H, LIGHTS, PAGE_ENTRY, ROOT, T1, avoid, canvas, columns, entry_path, esc, ext, fmt_date, gauge,
                    ladder_of_power, lanes, lights, link, page, power, race, reading, roles, signal, text_of, trajectory, u)
-from story import CHAPTERS, questions, story
+from more import MORE, Bad, render, split
+from story import CHAPTERS, spelled, story
 
 DIST = ROOT / "dist"
 CONTENT = ROOT / "content"
@@ -36,8 +37,19 @@ if os.environ.get("KARDASHEV_RESEARCH"):
 HUBS = EMAP["hubs"]
 HUB = {h["id"]: h for h in HUBS}
 FIGURES = load("figures.yml")
-entries = {s: json.loads((CONTENT / "entries" / f"{s}.json").read_text()) for s in ENTRY}
 search, problems = [], []
+
+
+def load_entry(slug):
+    """The imported text and what the map says about it. An entry written for the site has no imported text."""
+    e, p = {"html": "", "sources": [], "updated": ""}, CONTENT / "entries" / f"{slug}.json"
+    if ENTRY[slug]["from"] != "site":
+        e.update(json.loads(p.read_text()))
+    e.update(ENTRY[slug])
+    return e
+
+
+entries = {s: load_entry(s) for s in ENTRY}
 
 # ---------- entry text ----------
 LINK_TEXT = {
@@ -130,32 +142,90 @@ def grade_tables(h):
     return re.sub(r"(<tr><td>[\s\S]*?</td>)<td>([\s\S]*?)</td>", rep, h)
 
 
+def cut(h, titles, slug):
+    """Leave out imported sections that the site's own text replaces."""
+    for title in titles:
+        heads = list(re.finditer(r"<h([23])[^>]*>([\s\S]*?)</h\1>", h))
+        at = next((i for i, m in enumerate(heads) if text_of(m.group(2)) == title), None)
+        if at is None:
+            problems.append(f"content/more/{slug}.md: no imported section to cut: {title}")
+            continue
+        end = next((m.start() for m in heads[at + 1:] if m.group(1) <= heads[at].group(1)), len(h))
+        h = h[:heads[at].start()] + h[end:]
+    return h
+
+
+def inside(target):
+    """[text](entry:slug#id), (topic:id) and (page:path) in the site's own text."""
+    kind, _, rest = target.partition(":")
+    slug, _, frag = rest.partition("#")
+    if kind == "entry" and slug not in ENTRY or kind == "topic" and slug not in HUB:
+        raise Bad(f"no {kind} {slug}")
+    path = entry_path(slug) if kind == "entry" else f"topics/{slug}/" if kind == "topic" else slug
+    return u(path) + (f"#{frag}" if frag else "")
+
+
+def draw(c):
+    """A chart inside an entry, from the same parts as the ones on the topic pages."""
+    bars = columns(c["rows"]) if c["kind"] == "columns" else lanes(c["rows"], c.get("unit", ""))
+    note = f'<p class="sub">{esc(c["note"])}</p>' if c.get("note") else ""
+    return (f'<figure class="chart is-{c["kind"]}"><figcaption>{esc(c["title"])}</figcaption>{note}{bars}'
+            f'<div class="meta">{ext(c["url"], c["source"])}</div></figure>')
+
+
+def compose(slug, e):
+    """Imported text with the site's own text around it."""
+    h, p = level(clean_links(e["html"])), MORE / f"{slug}.md"
+    if not p.exists():
+        if not h:
+            problems.append(f"{slug}: written for the site, but content/more/{slug}.md is missing")
+        return findings(h)
+    try:
+        meta, above, title, below = split(p)
+        if title is None and h:
+            problems.append(f"content/more/{slug}.md: say where the imported text goes, with %% research %%")
+        h = findings(cut(h, meta.get("cut") or [], slug))
+        e["updated"] = max(str(e["updated"]), str(meta["updated"]))
+        head = f"<h2>{esc(title)}</h2>" if title and h.strip() else ""
+        return "\n".join([render(above, inside, draw), head, h, render(below, inside, draw)])
+    except Bad as x:
+        problems.append(f"content/more/{slug}.md: {x}")
+        return h
+
+
 for slug, e in entries.items():
-    text = text_of(e["html"])
+    h = compose(slug, e)
+    text = text_of(h)
     if slug in FIGURES:
         e["figure"] = FIGURES[slug]
         if FIGURES[slug]["proof"] not in text:
             problems.append(f"figures.yml: {slug} no longer says: {FIGURES[slug]['proof']}")
-    h, e["toc"] = add_ids(findings(level(clean_links(e["html"]))))
-    e["body"] = re.sub(r"10\^(\d+)", r"10<sup>\1</sup>", h)
+    e["text"] = text
+    h, e["toc"] = add_ids(h)
+    e["body"] = re.sub(r"10\^(-?\d+)", r"10<sup>\1</sup>", h)
     e["cited"] = cited(h, e.get("sources"))
     e["minutes"] = max(1, round(len(text.split()) / 220))
 
 for h in HUBS:
     for p in h["chart"].get("proof", []):
         slug, quote = (h["chart"]["entry"], p) if isinstance(p, str) else next(iter(p.items()))
-        if quote not in text_of(entries[slug]["html"]):
+        if quote not in entries[slug]["text"]:
             problems.append(f"entry-map.yml: chart of {h['id']}: {slug} no longer says: {quote}")
 
-# The approaches map by maturity: the energy, space and enabling axes, A to F.
+# The approaches map by maturity: every table of the page whose first column is headed Path.
 PATHS = {r: [] for r in LADDER}
-for axis, table in re.findall(r"<h2[^>]*>([A-F])\. [^<]+</h2>[\s\S]*?(<table[\s\S]*?</table>)", entries["approaches"]["html"]):
-    for name, stage in re.findall(r"<tr><td>([\s\S]*?)</td><td>([\s\S]*?)</td>", table):
+for table in re.findall(r"<table[\s\S]*?</table>", entries["approaches"]["body"]):
+    if text_of(table).split()[0] != "Path":
+        continue
+    for name, stage in re.findall(r"<tr><td[^>]*>([\s\S]*?)</td><td[^>]*>([\s\S]*?)</td>", table):
         rung = next((r for r in LADDER if text_of(stage).lower().startswith(r)), None)
         if rung:
-            PATHS[rung].append((text_of(name), axis))
+            PATHS[rung].append(text_of(name))
+        else:
+            problems.append(f"content/more/approaches.md: no stage for {text_of(name)}")
 n_paths = sum(map(len, PATHS.values()))
-entries["approaches"]["figure"] = {"value": str(n_paths), "label": "approaches tracked, from idea to running plant"}
+entries["approaches"]["figure"] = {"value": str(n_paths), "label": "paths tracked, from idea to running plant"}
+HUB["approaches"]["claim"] = HUB["approaches"]["claim"].replace("{paths}", str(n_paths))
 
 
 # ---------- pages ----------
@@ -216,14 +286,14 @@ def chart(h):
     if kind == "clock":
         inner = trajectory()
     elif kind == "race":
-        inner = race()
+        inner = race(every=True)
     elif kind == "roles":
         inner = roles() + avoid()
     elif kind == "table":
         inner = re.search(r'<div class="table-wrap">[\s\S]*?</table></div>', entries[c["entry"]]["body"]).group(0)
     elif kind == "board":
         inner = '<div class="board">' + "".join(
-            f'<section><h3>{ladder(r)}<span>{len(PATHS[r])}</span></h3><ul>{"".join(f"<li>{esc(n)}</li>" for n, _ in PATHS[r])}</ul></section>' for r in LADDER) + "</div>"
+            f'<section><h3>{ladder(r)}<span>{len(PATHS[r])}</span></h3><ul>{"".join(f"<li>{esc(n)}</li>" for n in PATHS[r])}</ul></section>' for r in LADDER) + "</div>"
     else:
         inner = columns(c["rows"]) if kind == "columns" else lanes(c["rows"], c["unit"])
     note = f'<p class="sub">{esc(c["note"])}</p>' if c.get("note") else ""
@@ -236,7 +306,7 @@ def chart(h):
 GAUGES = {g["id"]: g for g in D["gauges"]}
 counts = f"{len(PATHS['production'])} are running, {len(PATHS['prototype'])} are prototypes, {len(PATHS['research'])} are in research and {len(PATHS['theory'])} are still ideas."
 for i, h in enumerate(HUBS, 1):
-    first = gauge(GAUGES[h["gauge"]], tag="h2") if h.get("gauge") else reading(h.get("reading") or {"value": str(n_paths), "unit": "approaches tracked, on Earth and in space", "note": counts})
+    first = gauge(GAUGES[h["gauge"]], tag="h2") if h.get("gauge") else reading(h.get("reading") or {"value": str(n_paths), "unit": "paths tracked, on Earth and in space", "note": counts})
     groups = "".join(f'<h2>{esc(n)}</h2><ul class="rows">{"".join(row(s) for s in g)}</ul>' for n, g in h["groups"])
     related = "".join(f'<li><a href="{u("topics/" + r + "/")}"><b>{esc(HUB[r]["title"])}</b><span>{esc(HUB[r]["claim"])}</span></a></li>' for r in h["related"])
     backed = f'<div class="meta">{signal("checked")}<span>{esc(h["claim_note"])}</span>{ext(h["claim_url"])}</div>' if h.get("claim_note") else ""
@@ -250,7 +320,7 @@ for i, h in enumerate(HUBS, 1):
 
 write("topics/index.html", page("Topics", f"""<main id="main" class="plain"><header class="head"><h1>Topics</h1>
 <p class="lead">{len(entries)} entries in {len(HUBS)} topics, each led by the number it is about. Every figure links to its primary source.</p></header>{topics_grid("h2")}</main>""", "topics/", "Every topic and entry behind the climb."))
-index("Topics", "All eight topics and their entries.", "topics/", "Page")
+index("Topics", f"All {len(HUBS)} topics and their entries.", "topics/", "Page")
 
 
 # entries
@@ -303,10 +373,10 @@ plain("data/measure/index.html", "One number, in watts.", "How the Kardashev num
 <p>In 2025 that supply was 600.31 exajoules, or 19.023 terawatts. On the scale, K is 0.7279. {ext(H["source"], "Energy Institute, Statistical Review 2026")}</p>
 <p>Type I on this scale is about 10<sup>16</sup> W. At 1.4% a year it is about 451 years away. That is arithmetic from the recent growth rate, not a prediction of what we will do.</p>
 <p>A step of 0.01 on the scale is about +4.9 terawatts, or +155 exajoules a year. Electricity, counted on its own, averaged 3.67 terawatts in 2025 and grows 2.8% a year.</p>
-<h2>Which watts count</h2><p>The same year can be counted in more than one way. The site uses total energy supply, the only yearly world series from 2015 to 2025.</p>
+<h2>Which watts count</h2><p>The same year can be counted in more than one way. The site uses the Energy Institute's total energy supply, because it is free, yearly and covers every large country up to 2025. It leaves out firewood and other fuel that people gather themselves. That would add about 1.2 terawatts and lift K to 0.731. {link("bioenergy", "How that is counted")}</p>
 <div class="table-wrap"><table class="nums"><thead><tr><th>Boundary, 2025</th><th>EJ</th><th>TW</th><th>K</th></tr></thead><tbody>{table}</tbody></table></div>
 <p>{link("four-questions", "Which watts is the K-score?")} {link("kardashev-formula")} {link("k-score")}</p>
-<h2 id="what-the-power-is-for">What the power is for</h2><p>The five steps on the climb are arithmetic. Each step keeps the ones before it running, so the last column is a running total that starts at today's {H["tw"]} TW. The year beside a step is the year in which growth at the chosen rate reaches that total, counted from {H["year"]}. It says when there is enough power. It does not say that the power goes there.</p></div>
+<h2 id="what-the-power-is-for">What the power is for</h2><p>The {spelled(len(D["steps"])).lower()} steps on the climb are arithmetic. Each step keeps the ones before it running, so the last column is a running total that starts at today's {H["tw"]} TW. The year beside a step is the year in which growth at the chosen rate reaches that total, counted from {H["year"]}. It says when there is enough power. It does not say that the power goes there.</p></div>
 <div class="table-wrap rungs"><table><thead><tr><th>Step</th><th>What it does</th><th>How it is worked out</th><th>Total, TW</th></tr></thead><tbody>{rungs}</tbody></table></div>""", "topics/", crumb=[("Topics", "topics/"), (HUB["scale"]["title"], "topics/scale/")])
 index("How we measure", "How the Kardashev number is reached, and which watts count.", "data/measure/", "Data", "K = (log10 W − 6) / 10 watts boundary primary final useful energy", ["measure", "formula"], ["Which watts count", "What the power is for"])
 
@@ -314,12 +384,29 @@ index("How we measure", "How the Kardashev number is reached, and which watts co
 log = ""
 for it in sorted(load("whats-new.yml")["items"], key=lambda x: str(x["date"]), reverse=True):
     log += f'<li><time datetime="{it["date"]}">{fmt_date(it["date"], True)}</time><div><p>{esc(it["text"])}</p><div class="meta">{ext(it["url"], it["source"])}{link(it["entry"])}</div></div></li>'
-asks = questions()
-qs = "".join(f'<li><span class="p">{q["p"]}</span><p>{esc(q["q"])}</p></li>' for q in asks)
+asked = load("questions.yml")
+for q in asked["open"] + asked["answered"]:
+    if q["entry"] not in ENTRY:
+        problems.append(f"questions.yml: no entry {q['entry']}")
+
+
+def question(q, text):
+    return f'<li><p>{esc(q["q"])}</p><p class="note">{esc(text)}</p><div class="meta">{link(q["entry"])}</div></li>'
+
+
+def asks(group):
+    return "".join(question(q, q["settle"]) for q in asked["open"] if q["group"] == group)
+
+
+n_asks = len(asked["open"])
 plain("whats-new/index.html", "What's new", "Dated movements on the climb, newest first.", f"""<ul class="log">{log}</ul>
-<section id="questions"><h2>{len(asks)} questions would change the plan</h2><p class="lead">Each one is still open. Answer one with a primary source and the plan changes. P2 comes before P3.</p><ul class="qlist">{qs}</ul></section>""", "whats-new/")
+<section id="questions"><h2>{n_asks} open questions</h2><p class="lead">Nobody has published an answer that we could find. Find the primary source and the page changes.</p>
+<h3>These could change which path comes first</h3><ul class="qlist">{asks("plan")}</ul>
+<h3>These would sharpen a number</h3><ul class="qlist">{asks("number")}</ul></section>
+<section id="answered"><h2>Settled lately</h2><ul class="qlist">{"".join(question(q, q["a"]) for q in asked["answered"])}</ul></section>""", "whats-new/")
 index("What's new", "Dated movements on the climb, newest first.", "whats-new/", "Page", text_of(log), ["changelog", "news"])
-index("Open questions", f"{len(asks)} questions that would change the plan.", "whats-new/#questions", "Page", " ".join(q["q"] for q in asks))
+index("Open questions", f"{n_asks} questions nobody has settled, and what would settle them.", "whats-new/#questions", "Page", " ".join(q["q"] for q in asked["open"]))
+index("Settled questions", "Questions this site has answered, with where to read more.", "whats-new/#answered", "Page", " ".join(q["q"] + " " + q["a"] for q in asked["answered"]))
 
 # glossary
 terms = ""

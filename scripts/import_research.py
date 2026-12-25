@@ -106,8 +106,10 @@ def main():
     render_research()
     entries = emap["entries"]
     OUT.mkdir(parents=True, exist_ok=True)
-    written = 0
+    written, idle = 0, set(range(len(fixes)))
     for e in entries:
+        if e["from"] == "site":
+            continue  # written for the site, in content/more
         dest = OUT / f"{e['slug']}.json"
         if dest.exists():
             old = json.loads(dest.read_text())
@@ -121,15 +123,20 @@ def main():
         if e.get("sections"):
             h = re.sub(r"<(/?)h3\b", r"<\1h2", h)
             h = re.sub(r"<h2>Findings</h2>\n?", "", h)
-        h = tidy_headings(h)
-        for f in fixes:
+        h, links = tidy_headings(h), list(meta["sources"])
+        for i, f in enumerate(fixes):
             if f["slug"] in ("*", e["slug"]):
-                h = apply_fix(h, f["find"], f["replace"])
+                was, h = h, apply_fix(h, f["find"], f["replace"])
+                links = [apply_fix(x, f["find"], f["replace"]) for x in links]
+                if h != was or links != meta["sources"]:
+                    idle.discard(i)
         rec = {k: e[k] for k in e if k not in ("sections", "sections_h2", "tail_sections", "intro", "headings")}
         rec.update(origin="research", source=meta["rel"], updated=str(meta["updated"] or ""),
-                   sources=meta["sources"], html=h)
+                   sources=links, html=h)
         dest.write_text(json.dumps(rec, ensure_ascii=False, indent=1))
         written += 1
+    for i in sorted(idle):  # the research page has changed since the fix was written
+        print(f"fixes.yml: nothing left to fix in {fixes[i]['slug']}: {fixes[i]['find'][:90]}")
     print(f"imported {written} entries from {RESEARCH}")
 
 if __name__ == "__main__":

@@ -13,8 +13,8 @@ hubs:
   - id: scale
     title: The scale and the critical path
     claim: We have climbed thirtyfold since 1800.
-    claim_note: "5,653 TWh in 1800, 166,754 TWh in 2025."
-    claim_url: "https://ourworldindata.org/grapher/global-energy-substitution"
+    claim_note: "5,653 TWh in 1800 and 177,865 TWh in 2025, both counting firewood."
+    claim_url: "https://ourworldindata.org/grapher/global-primary-energy-by-source"
     question: Where does humanity stand in watts, and what sets the pace of the climb?
     intro: Every year the world uses about 19 terawatts of energy on average, a Kardashev score of 0.73. Reaching Type I means about 526 times that. These pages show how the number is measured, which growth rates would get there within a lifetime, and which limits bind today.
     pose: scale
@@ -23,10 +23,36 @@ hubs:
     reading: {value: "0.7279", unit: "K, the Kardashev score in 2025", note: "19.02 TW, growing 1.4% a year. Type I is K 1, about 451 years away at that rate.", grade: derived, url: "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf"}
     chart: {kind: clock, title: Set the growth rate}
     groups:
-      - [Start here, [energy-baseline, growth-scenarios, critical-path]]
+      - [Start here, [energy-baseline, history-of-energy, growth-scenarios, critical-path]]
+      - [The scale itself, [k-score, kardashev-formula, kardashev-types, limits-of-earth]]
       - [What moves the climb, [what-moves-watts, four-questions, trajectory-risks]]
-      - ["Measurement, cost and capital", [k-score, kardashev-formula, cost-and-learning-curves, capital-queues-and-build-balance]]
-    related: [fission, solar-grid, act]
+      - [Cost and capital, [cost-and-learning-curves, energy-investment, capital-queues-and-build-balance]]
+    related: [uses, regions, approaches]
+  - id: uses
+    title: What the power is for
+    claim: Cambodia switched the lights on in ten years.
+    claim_note: "20.2% of its people had electricity in 2007 and 89.1% in 2017, the largest ten-year gain of any country since 1990."
+    claim_url: "https://ourworldindata.org/grapher/share-of-the-population-with-access-to-electricity"
+    question: What does a watt do for a person, and what would more of them make possible?
+    intro: "The first watts bring light, clean water and children who live. The next ones bring schooling, income and room to choose. These pages show what power has done country by country, and what far more of it would allow: fresh water from the sea, air by choice, steel and food without limit, and ships to other stars."
+    pose: uses
+    place: Korea at night. The South is lit, the North is dark
+    scenes: [for]
+    reading: {value: "8.0", unit: "kW of steady power behind one person in South Korea", note: "The world average is 2.3 kW, and in Bangladesh it is 0.37 kW. All energy is counted, averaged over the year.", grade: derived, url: "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf"}
+    chart:
+      kind: lanes
+      title: Steady power per person, 2025
+      note: All energy, not only electricity. Kilowatts, averaged over the year.
+      unit: kW
+      rows: [["United States", 8.56], ["South Korea", 7.96], ["Japan", 4.24], ["China", 3.63], ["Spain", 3.44], ["Denmark", 2.73], ["World", 2.31], ["Brazil", 1.67], ["India", 0.85], ["Bangladesh", 0.37]]
+      entry: energy-and-living-standards
+      proof: ["The world average is 2.3 kW, and in Bangladesh it is 0.37 kW"]
+      url: https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf
+    groups:
+      - [Start here, [energy-and-living-standards, energy-access]]
+      - ["Water, air and materials", [desalination, air-capture, industry-and-materials]]
+      - [Further out, [starflight]]
+    related: [act, scale, fuels]
   - id: fission
     title: Fission
     claim: A reactor in under six years. Pakistan has done it four times.
@@ -40,30 +66,33 @@ hubs:
     gauge: nuclear
     chart: {kind: race, title: "Same machine. Different clocks."}
     groups:
-      - [Start here, [fission-survey, factory-and-crew]]
+      - [Start here, [fission-survey, nuclear-by-country, factory-and-crew]]
+      - [The machines, [reactor-designs, small-reactors, advanced-reactors, safety-and-waste]]
       - [Series orders and financing, [series-owners, series-financing]]
       - ["Permits, lifetime and upgrades", [licensing-cycle-times, life-extension-and-uprates]]
+      - [The fuel, [uranium-mining, conversion-capacity, uranium-enrichment, fuel-fabrication]]
     related: [scale, act, fusion]
   - id: fusion
     title: Fusion
-    claim: We can hold a star for 38 minutes.
-    claim_note: "The WEST tokamak in southern France, 2,322 seconds on 10 December 2026."
+    claim: We can hold a plasma hotter than the heart of the Sun for 38 minutes.
+    claim_note: "The WEST tokamak in southern France, 2,322 seconds at about 40 million °C on 10 December 2026. Japan's LHD, now closed, held 23 million °C for 48 minutes in 2013."
     claim_url: "https://www.cea.fr/english/Pages/News/nuclear-fusion-CEA-WEST-tokamak-sets-new-world-record.aspx"
     question: When could fusion add watts to the grid, and what stands in the way?
-    intro: Fusion has not yet delivered a watt to the grid. These pages track the state programmes, the private companies, the tritium fuel cycle and the materials a power plant would need.
+    intro: Fusion has not yet delivered a watt to the grid. It has given back more energy than it took on a laser target, and never in a magnetic machine. These pages track the state programmes, the private companies, the tritium fuel cycle and the materials a power plant would need.
     pose: fusion
     place: Western Europe at night
     scenes: [world, gates]
     gauge: fusion
     chart: {kind: table, title: "First electricity, as each programme states it", entry: fusion-programmes}
     groups:
-      - [Start here, [fusion-survey, fusion-programmes]]
+      - [Start here, [how-fusion-works, fusion-survey]]
+      - [Machines and builders, [fusion-programmes, stellarators, inertial-fusion, fusion-companies]]
       - [Fuel and materials, [fusion-fuel-cycle, high-temperature-materials]]
     related: [scale, approaches, space]
   - id: solar-grid
     title: Solar, storage and grid
     claim: One hour of sunlight carries a year of everything we use.
-    claim_note: "Sunlight on the Earth: 173,600 TWh an hour. All we used in 2025: 166,754 TWh."
+    claim_note: "Sunlight reaching the top of the atmosphere: 173,600 TWh an hour. All we used in 2025: 166,754 TWh."
     claim_url: "https://arxiv.org/abs/1510.07674"
     question: Solar adds the most new capacity. When does that raise the world's total power?
     intro: Solar is the source adding the most generation. It raises the total only where it adds average watts, and where transmission and grid connections stop those watts from being thrown away.
@@ -80,10 +109,36 @@ hubs:
       proof: ["93,836 (2017), 95,503, 102,274, 131,102, 144,699, 191,947, 366,120, 459,190, 513,531 (2025)"]
       url: https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_DAT_RE_Statistics_2026.pdf
     groups:
-      - [Start here, [solar-plus-storage, where-2025-energy-came-from]]
-      - [Grid and transmission, [decade-of-solar-and-grid, grid-and-transmission]]
+      - [Start here, [solar-plus-storage, where-2025-energy-came-from, decade-of-solar-and-grid]]
+      - [Cells and factories, [solar-cells, pv-manufacturing]]
+      - [Storage, [batteries, pumped-storage]]
+      - [Grid and transmission, [grid-and-transmission, interconnection-cycle-times, hvdc-and-uhv, transformers-and-cables]]
       - [Load, [ai-and-compute]]
-    related: [scale, hydro-geo, act]
+    related: [wind, hydro-geo, regions]
+  - id: wind
+    title: Wind and sea
+    claim: Denmark makes more than half of its electricity from the wind.
+    claim_note: "19.1 of 34.0 TWh in 2025."
+    claim_url: "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf"
+    question: Wind is the second-fastest way we add electricity. What decides how much more it can carry?
+    intro: Wind turbines made 2,714 TWh of electricity in 2025, almost as much as solar panels. Three quarters of the new capacity went up in China. These pages follow the machines on land and at sea, the companies that build them, and the older idea of taking power from the tides.
+    pose: wind
+    place: Scandinavia and the North Sea at night, seen from the Arctic
+    scenes: [for, gates]
+    reading: {value: "2,714", unit: "TWh of electricity from wind in 2025", note: "About 310 GW of average power, 8.2% more than in 2024.", grade: derived, url: "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf"}
+    chart:
+      kind: columns
+      title: Wind power installed worldwide
+      note: Gigawatts at the end of each year, on land and at sea. Nameplate capacity, not average power.
+      rows: [["2016", 467], ["2017", 515], ["2018", 564], ["2019", 623], ["2020", 733], ["2021", 824], ["2022", 903], ["2023", 1018], ["2024", 1133], ["2025", 1291]]
+      entry: onshore-wind
+      proof: ["467,316 (2016), 514,972, 563,516, 623,076, 733,271, 824,190, 903,011, 1,018,318, 1,132,587, 1,291,015 (2025)"]
+      url: https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_DAT_RE_Statistics_2026.pdf
+    groups:
+      - [Start here, [onshore-wind, offshore-wind]]
+      - [The machines, [wind-turbine-makers]]
+      - [The sea, [tidal-and-wave]]
+    related: [solar-grid, hydro-geo, regions]
   - id: hydro-geo
     title: Hydro and geothermal
     claim: Brazil and Paraguay share the dam that has made more electricity than any other.
@@ -102,35 +157,87 @@ hubs:
       unit: GW
       rows: [["Solar", 511], ["Hydro", 18.4], ["Geothermal", 0.3]]
       entry: remaining-large-hydro
-      proof: ["Solar nameplate on the same highlights page rose 511 GW. Hydro's 18.4 GW is not that addition", {geothermal: "Additions were 0.3 GW"}]
+      proof: ["Solar nameplate on the same highlights page rose 511 GW. Hydro's 18.4 GW is not that addition", {geothermal: "the world added 0.3 GW of geothermal plant"}]
       url: https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Mar/IRENA_DAT_RE_Capacity_Highlights_2026.pdf
     groups:
-      - [Start here, [remaining-large-hydro, geothermal]]
-    related: [solar-grid, scale]
+      - [Water, [remaining-large-hydro, largest-plants]]
+      - [Heat of the Earth, [geothermal, next-generation-geothermal]]
+    related: [wind, solar-grid, regions]
+  - id: fuels
+    title: "Coal, oil and gas"
+    claim: Six of every seven watts still come from burning coal, oil and gas.
+    claim_note: "517.7 of 600.3 exajoules in 2025."
+    claim_url: "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf"
+    question: What do the fuels that carry the world today still add, and how long can they?
+    intro: "Oil, coal and gas gave 16.4 of the 19 terawatts we ran on in 2025. Together they added 1.6 terawatts in ten years, two thirds of everything the world gained. These pages show who digs, who burns, what is being built, and why the whole known stock would run a Type I world for only seven weeks."
+    pose: fuels
+    place: Texas, the Gulf of Mexico and Florida at night
+    scenes: [open, race]
+    reading: {value: "16.4", unit: "TW of the world's 19.0 TW", note: "Oil 6.4, coal 5.3 and gas 4.8 TW on average through 2025.", grade: derived, url: "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf"}
+    chart:
+      kind: lanes
+      title: What each fuel added in ten years
+      note: "Growth in yearly energy supply from 2015 to 2025, in exajoules. Firewood and charcoal are not in the count."
+      unit: EJ
+      rows: [["Natural gas", 25.8], ["Oil", 16.4], ["Coal", 8.7]]
+      entry: natural-gas
+      proof: ["gas use grew by 25.8 EJ between 2015 and 2025, or 0.82 TW"]
+      url: https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf
+    groups:
+      - [Start here, [coal, oil, natural-gas]]
+      - [The oldest fuel, [bioenergy]]
+    related: [uses, regions, scale]
   - id: space
     title: Space and launch
-    claim: In ten years we learned to lift nine times more.
-    claim_note: "347 tonnes reached orbit in 2015, 3,194 in 2025."
+    claim: In ten years we learned to lift eight times more.
+    claim_note: "347 tonnes reached orbit in 2015 and about 2,830 in 2025, leaving out empty test ships."
     claim_url: "https://planet4589.org/space/stats/out/msatannual.txt"
     question: Launch cadence is rising. Does any of it become watts on Earth?
-    intro: More launches lift more mass to orbit, but mass to orbit is not watts. Space solar power is still a plan, and beamed-power demonstrations are at prototype scale.
+    intro: More launches lift more mass to orbit, and none of it sends power home yet. Space solar power is still a plan. The first two satellites built to beam power went up on 1 October 2026 and have published no result.
     pose: space
     place: Central Asia at night. The first human left the Earth from Baikonur
     scenes: [world, gates]
     gauge: launch
     chart:
       kind: lanes
-      title: Who lifted the 3,194 tonnes of 2025
-      note: Payload mass to orbit by country. In 2015 the whole world lifted 347 t.
+      title: Who lifted the tonnes of 2025
+      note: Payload to orbit by launching country, without empty Starship test ships. In 2015 the whole world lifted 347 t.
       unit: t
-      rows: [["United States", 2712], ["China", 315.9], ["Russia", 61.1], ["Europe", 40.9], ["Other", 64.2]]
+      rows: [["United States", 2420], ["China", 318], ["Russia", 62], ["Europe", 16], ["All others", 47]]
       entry: launch-cadence
-      proof: ["Russia 61.1 t, United States 2,712.0 t, China 315.9 t, Europe 40.9 t, other 64.2 t", "prints 347.1 t in 2015"]
+      proof: ["United States 2,352 2,420", "China 316 318", "Russia 61 62", "Europe 41 16", "All others 64 47"]
       url: https://planet4589.org/space/stats/out/msatannual.txt
     groups:
-      - [Start here, [launch-cadence, space-industry-survey]]
-      - [Space solar, [beamed-power, space-solar-survey]]
-    related: [approaches, fusion]
+      - [Getting there, [launch-cadence, launch-prices, space-industry-survey]]
+      - [Power from orbit, [space-solar-survey, beamed-power]]
+      - [Power and material out there, [power-in-space, space-resources]]
+    related: [approaches, fusion, uses]
+  - id: regions
+    title: Country by country
+    claim: China added more power in ten years than the rest of the world put together.
+    claim_note: "China's yearly energy supply rose by 43.8 EJ from 2015 to 2025, and the whole world's by 76.5 EJ."
+    claim_url: "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf"
+    question: Who is adding the world's power, and what holds back the ones who are not?
+    intro: "The world climbs one grid at a time. Some countries build faster than any before them, some have barely grown in ten years, and more than half a billion people still wait for a first connection. Each page here gives the numbers, what is being built, what slows it down and what has worked."
+    pose: regions
+    place: Arabia, Iran and India at night
+    scenes: [world, race, brakes]
+    reading: {value: "0.45", unit: "kW of steady power for each person in Africa", note: "The world average is 2.31 kW and the American one 8.56 kW, counting traded energy in 2025.", grade: derived, url: "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf"}
+    chart:
+      kind: lanes
+      title: Who added the energy, 2015 to 2025
+      note: Change in yearly supply. Europe fell by 7.3 EJ, so the net total is 76.5 EJ.
+      unit: EJ
+      rows: [["China", 43.8], ["India", 11.7], ["Rest of Asia and the Pacific", 9.0], ["Middle East", 6.9], ["Russia and its neighbours", 5.6], ["Africa", 4.0], ["North America", 2.2], ["South and Central America", 0.7]]
+      entry: europe
+      proof: ["Asia and the Pacific added 64.5 EJ a year, the Middle East 6.9 EJ and Africa 4.0 EJ"]
+      url: https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf
+    groups:
+      - [Asia, [china, india, southeast-asia, japan-and-korea]]
+      - [Africa and the Middle East, [africa, middle-east]]
+      - [Europe and Central Asia, [europe, russia-and-central-asia]]
+      - [The Americas, [latin-america, north-america]]
+    related: [uses, solar-grid, fission]
   - id: act
     title: Where you can act
     claim: Every watt starts with somebody's hands.
@@ -143,20 +250,21 @@ hubs:
     chart: {kind: roles, title: "What do you bring?"}
     groups:
       - [Guides, [actions-for-people, actions-for-companies, where-effort-counts]]
+      - [Work and study, [energy-jobs, study-and-scholarships]]
       - [Trades and construction, [nuclear-trade-placements, construction-robotics]]
-    related: [fission, solar-grid]
+    related: [fission, solar-grid, regions]
   - id: approaches
     title: Approaches map
-    claim: There are 42 ways up.
+    claim: "There are {paths} ways up."
     question: Which paths to more watts are running, which are prototypes, and which are still ideas?
-    intro: Every path the research tracks, from an idea to a plant that is already running, with its maturity and where to read more.
+    intro: Every path to more power, from an idea to a plant that is already running, with what it gives today and what holds it back.
     pose: paths
     place: Java, Singapore and Malaysia at night
     scenes: [gates]
     chart: {kind: board, title: From idea to running plant}
     groups:
       - [The map, [approaches]]
-      - [Enabling technologies, [hts-conductors-and-magnets, enabling-materials-and-robotics, ai-for-design, storage-as-generation-unlock]]
+      - [Enabling technologies, [hts-conductors-and-magnets, enabling-materials-and-robotics, critical-materials, ai-for-design, storage-as-generation-unlock]]
     related: [fusion, space, scale]
 
 entries:
@@ -185,7 +293,7 @@ entries:
     type: Deep dive
     maturity: production
     title: Bottlenecks and critical path
-    dek: The limits that bind today, ranked by how much they move the growth rate.
+    dek: "The limits that bind today, ranked by how much average power each one holds back."
     from: critical-path
     aliases: [bottlenecks, critical path]
   - slug: what-moves-watts
@@ -308,8 +416,9 @@ entries:
     type: Survey
     maturity: research
     title: "Fusion: worldwide survey"
-    dek: ITER, national machines, private companies and funding, and why none of it is grid power yet.
+    dek: "What has been shown, how long a plasma has been held, and what still stands between fusion and the grid."
     from: approaches-fusion
+    aliases: ["WEST", "EAST", "HH70", "JET", "plasma record"]
   - slug: fusion-programmes
     kind: kb
     hub: fusion
@@ -318,16 +427,16 @@ entries:
     title: Fusion programmes worldwide
     dek: State programmes and company claims, with a table of first-electricity dates where any are stated.
     from: fusion-worldwide
-    aliases: [ITER, EAST, SPARC, fusion table]
+    aliases: ["ITER", "EAST", "SPARC", "fusion table", "BEST", "JT-60SA", "KSTAR", "STEP", "T-15MD"]
   - slug: fusion-fuel-cycle
     kind: kb
     hub: fusion
     type: Deep dive
     maturity: research
     title: Fusion fuel cycle
-    dek: Tritium supply and breeding, still a test programme.
+    dek: Where the tritium comes from, and how a plant would have to make its own.
     from: fusion-fuel-cycle
-    aliases: [tritium, breeding]
+    aliases: ["tritium", "breeding", "lithium-6", "breeding blanket", "helium-3"]
   - slug: high-temperature-materials
     kind: kb
     hub: fusion
@@ -336,7 +445,7 @@ entries:
     title: High-temperature materials
     dek: The steels and materials that fusion and advanced reactors need.
     from: high-temp-materials
-    aliases: [RAFM, materials]
+    aliases: ["RAFM", "materials", "dpa", "divertor", "IFMIF-DONES", "tungsten"]
   # ---- solar, storage, grid ----
   - slug: solar-plus-storage
     kind: kb
@@ -344,16 +453,16 @@ entries:
     type: Deep dive
     maturity: production
     title: Solar plus storage
-    dek: Solar additions and generation from 2015 to 2025, and why storage is not generation.
+    dek: "How much power the sun gives today, country by country, what it costs, and how batteries carry it into the evening."
     from: solar-storage
-    aliases: [solar, batteries, storage]
+    aliases: ["solar", "solar power", "photovoltaics", "storage", "AC and DC capacity", "round-the-clock solar"]
   - slug: decade-of-solar-and-grid
     kind: kb
     hub: solar-grid
     type: Deep dive
     maturity: production
     title: A decade of solar and grid
-    dek: Ten years of solar additions beside the grid kilometres built to carry them.
+    dek: "Ten years of solar additions, who passed 20 percent, why 2026 is slower, and the lines built to carry it."
     from: solar-decade-grid
   - slug: grid-and-transmission
     kind: kb
@@ -361,7 +470,7 @@ entries:
     type: Deep dive
     maturity: production
     title: Grid and transmission
-    dek: Transmission build-out and connection queues worldwide.
+    dek: The lines the world is building, and the queues to connect to them.
     from: grid-transmission
     aliases: [UHV, interconnection, transmission]
   - slug: where-2025-energy-came-from
@@ -370,7 +479,7 @@ entries:
     type: Survey
     maturity: production
     title: Where the added energy came from in 2025
-    dek: The 2025 change in world energy supply, source by source.
+    dek: "What each source added to world energy, in 2025 and over ten years."
     from: approaches-other-throughput
     aliases: [energy throughput, wind, coal, gas]
   - slug: ai-and-compute
@@ -398,7 +507,7 @@ entries:
     type: Deep dive
     maturity: production
     title: Geothermal
-    dek: Conventional geothermal stock and next-generation projects.
+    dek: "Heat from the ground: who has it, what it costs, and why it grows slowly."
     from: geothermal
   # ---- space ----
   - slug: launch-cadence
@@ -538,5 +647,74 @@ entries:
     type: Data
     maturity: production
     title: Approaches map
-    dek: Each approach, its maturity, and where to read more.
-    from: approaches-cells
+    dek: Each path to more power, how proven it is, what it gives now and what limits it.
+    from: site
+  # ==== entries added 24 Dec 2026. `from: site` is written for the site in content/more/<slug>.md ====
+  # ---- scale ----
+  - {slug: history-of-energy, kind: data, hub: scale, type: Data, maturity: production, title: "How we climbed: 1800 to today", dek: "World power by source since 1800, and how long each new source took to matter.", from: site, aliases: ["energy history", "world energy by source", "Smil", "energy transitions", "since 1800"]}
+  - {slug: limits-of-earth, kind: kb, hub: scale, type: Explainer, maturity: theory, title: "How much power the Earth can hold", dek: "Sunlight, wind, water and heat, how much of each there is, and where waste heat sets the ceiling.", from: site, aliases: ["waste heat", "heat limit", "planetary limits", "solar constant", "uranium in seawater", "deuterium"]}
+  - {slug: kardashev-types, kind: kb, hub: scale, type: Explainer, maturity: theory, title: "Type I, Type II, Type III", dek: "What Kardashev proposed in 1964, how the scale changed, and what each type would take.", from: site, aliases: ["Type I", "Type II", "Type III", "Dyson sphere", "Dyson swarm", "Sagan", "Barrow", "technosignature", "Project Hephaistos"]}
+  - {slug: energy-investment, kind: data, hub: scale, type: Data, maturity: production, title: Where the money goes, dek: "World energy investment by source and region, and how many watts it buys.", from: site}
+  # ---- fission ----
+  - {slug: nuclear-by-country, kind: data, hub: fission, type: Data, maturity: production, title: "The fleet, country by country", dek: "Reactors running, being built and retired in every country that has them.", from: site}
+  - {slug: reactor-designs, kind: kb, hub: fission, type: Comparison, maturity: production, title: "Large reactor designs compared", dek: "Hualong One, VVER-1200, AP1000, APR1400, EPR and the rest: size, builder, how many run, how many are being built, and how long each takes.", from: site, aliases: ["HPR1000", "Hualong One", "AP1000", "CAP1000", "CAP1400", "VVER-1200", "VVER-TOI", "APR1400", "APR1000", "EPR", "EPR2", "ABWR", "IPHWR-700", "Candu Monark"]}
+  - {slug: small-reactors, kind: kb, hub: fission, type: Comparison, maturity: prototype, title: "Small modular reactors", dek: "Two power stations use them today. What runs, what has concrete in the ground, what is licensed, and what each has cost.", from: site, aliases: ["SMR", "Linglong One", "ACP100", "BWRX-300", "NuScale", "RITM-200", "Rolls-Royce SMR", "Akademik Lomonosov", "i-SMR", "SMR-300"]}
+  - {slug: advanced-reactors, kind: kb, hub: fission, type: Survey, maturity: prototype, title: "Fast, gas-cooled and molten-salt reactors", dek: "Three such plants feed a grid. What has run, for how long and how well, and what recycling and thorium could add.", from: site, aliases: ["Fast breeder", "BN-800", "BN-600", "CFR-600", "PFBR", "HTR-PM", "Natrium", "Xe-100", "BREST", "TMSR", "Molten salt reactor", "Thorium", "Generation IV"]}
+  - {slug: safety-and-waste, kind: kb, hub: fission, type: Explainer, maturity: production, title: "Safety and spent fuel", dek: "Deaths per unit of energy, what is known and disputed about Chernobyl, how much spent fuel there is, and where it will go.", from: site, aliases: ["Nuclear waste", "Spent fuel", "Onkalo", "Yucca Mountain", "Cigéo", "Chernobyl", "Fukushima", "INES", "Deaths per TWh"]}
+  - {slug: uranium-mining, kind: kb, hub: fission, type: Deep dive, maturity: production, title: Uranium mining, dek: "Where the uranium comes from, how much there is, and whether mines can keep up.", from: uranium-mining}
+  - {slug: conversion-capacity, kind: kb, hub: fission, type: Deep dive, maturity: production, title: Uranium conversion, dek: "The step between the mine and enrichment, done by five companies.", from: conversion-capacity}
+  - {slug: uranium-enrichment, kind: kb, hub: fission, type: Deep dive, maturity: production, title: Uranium enrichment, dek: "World capacity, who holds it, and the shortage of fuel for advanced reactors.", from: uranium-enrichment}
+  - {slug: fuel-fabrication, kind: kb, hub: fission, type: Deep dive, maturity: production, title: Fuel fabrication, dek: "The plants that make fuel assemblies, and why they are not the limit.", from: fuel-fabrication}
+  # ---- fusion ----
+  - {slug: how-fusion-works, kind: kb, hub: fusion, type: Explainer, maturity: research, title: "How fusion works", dek: "Temperature, density and time, what gain means, and the records so far.", from: site, aliases: ["Lawson criterion", "triple product", "fusion gain", "Q", "ignition", "breakeven", "plasma"]}
+  - {slug: stellarators, kind: kb, hub: fusion, type: Deep dive, maturity: research, title: "Stellarators", dek: "The twisted cousin of the tokamak: machines, records and companies.", from: site, aliases: ["Wendelstein 7-X", "W7-X", "LHD", "Proxima", "Type One Energy", "twisted coils"]}
+  - {slug: inertial-fusion, kind: kb, hub: fusion, type: Deep dive, maturity: research, title: "Laser and pulsed fusion", dek: "Ignition at the National Ignition Facility, what it proved, and what a power plant would need.", from: site, aliases: ["laser fusion", "NIF", "National Ignition Facility", "Laser Megajoule", "Shenguang", "pulsed power", "Z machine"]}
+  - {slug: fusion-companies, kind: data, hub: fusion, type: Data, maturity: prototype, title: "Fusion companies, side by side", dek: "Approach, funding, machine and stated dates, each marked as a company claim.", from: site, aliases: ["Commonwealth Fusion Systems", "CFS", "SPARC", "ARC", "Helion", "TAE", "General Fusion", "Tokamak Energy", "Pacific Fusion", "fusion startups"]}
+  # ---- solar, storage, grid ----
+  - {slug: solar-cells, kind: kb, hub: solar-grid, type: Explainer, maturity: production, title: "Solar cells and records", dek: "How a cell turns light into power, the efficiency limits, and what the factories ship.", from: site, aliases: ["solar cell efficiency", "perovskite", "tandem cell", "TOPCon", "Shockley-Queisser limit", "solar land use"]}
+  - {slug: pv-manufacturing, kind: kb, hub: solar-grid, type: Deep dive, maturity: production, title: "Solar factories", dek: "How many modules the world can make, where, and how much of that is used.", from: pv-manufacturing, aliases: ["solar factories", "polysilicon", "wafers", "module makers"]}
+  - {slug: batteries, kind: kb, hub: solar-grid, type: Deep dive, maturity: production, title: "Grid batteries", dek: "How much storage is running, what it costs, how long it lasts, and where it carries the evening.", from: site, aliases: ["battery storage", "BESS", "sodium-ion", "LFP", "iron-air", "long-duration storage"]}
+  - {slug: pumped-storage, kind: kb, hub: solar-grid, type: Deep dive, maturity: production, title: "Pumped storage", dek: "The oldest large storage: two lakes and a turbine, 200 GW of it.", from: pumped-storage, aliases: ["pumped hydro", "water battery"]}
+  - {slug: interconnection-cycle-times, kind: kb, hub: solar-grid, type: Comparison, maturity: production, title: How long a grid connection takes, dek: "The wait between asking for a connection and getting one, region by region.", from: interconnection-cycle-times}
+  - {slug: hvdc-and-uhv, kind: kb, hub: solar-grid, type: Deep dive, maturity: production, title: Long-distance lines, dek: "HVDC, ultra-high voltage and new wire on old towers.", from: hvdc-uhv-reconductoring}
+  - {slug: transformers-and-cables, kind: kb, hub: solar-grid, type: Deep dive, maturity: production, title: Transformers and cables, dek: "The parts a grid waits for: lead times, prices and who makes them.", from: site}
+  # ---- wind and sea ----
+  - {slug: onshore-wind, kind: kb, hub: wind, type: Deep dive, maturity: production, title: Onshore wind, dek: "A decade of additions by country, and what the turbines actually deliver.", from: onshore-wind}
+  - {slug: offshore-wind, kind: kb, hub: wind, type: Deep dive, maturity: production, title: "Offshore wind", dek: "Turbines at sea, fixed and floating, by country.", from: offshore-wind, aliases: ["floating wind", "wind at sea"]}
+  - {slug: wind-turbine-makers, kind: kb, hub: wind, type: Deep dive, maturity: production, title: "Who makes the turbines", dek: "The manufacturers, how large the machines have become, and what they cost.", from: site, aliases: ["wind turbine manufacturers", "OEM", "Goldwind", "Vestas", "turbine prices"]}
+  - {slug: tidal-and-wave, kind: kb, hub: wind, type: Survey, maturity: prototype, title: "Tides and waves", dek: "Sixty years of tidal power, two large plants, and many prototypes.", from: site, aliases: ["ocean energy", "marine energy", "La Rance", "Sihwa", "Swansea lagoon"]}
+  # ---- fuels ----
+  - {slug: coal, kind: kb, hub: fuels, type: Deep dive, maturity: production, title: "Coal", dek: "The largest source of electricity in the world: who burns it, who digs it, who still builds plants.", from: site, aliases: ["coal power", "coal plants", "lignite", "thermal coal", "coking coal"]}
+  - {slug: oil, kind: kb, hub: fuels, type: Deep dive, maturity: production, title: "Oil", dek: "The largest single source of energy: production, reserves and what it moves.", from: site, aliases: ["petroleum", "crude oil", "shale oil", "petrol", "diesel", "OPEC", "Hormuz"]}
+  - {slug: natural-gas, kind: kb, hub: fuels, type: Deep dive, maturity: production, title: "Natural gas", dek: "Pipelines, ships and turbines, and the rush for new gas plants.", from: site, aliases: ["gas", "LNG", "liquefied natural gas", "gas turbines", "methane", "pipelines", "combined cycle"]}
+  - {slug: bioenergy, kind: kb, hub: fuels, type: Deep dive, maturity: production, title: "Wood, waste and biofuel", dek: "The oldest fuel, how much of it is still burned, and what its modern form adds.", from: site, aliases: ["biomass", "firewood", "charcoal", "biofuels", "ethanol", "biodiesel", "biogas", "waste to energy", "SAF", "clean cooking"]}
+  # ---- hydro and geothermal ----
+  - {slug: largest-plants, kind: data, hub: hydro-geo, type: Data, maturity: production, title: "The largest power plants on Earth", dek: "The biggest dams beside the biggest nuclear, solar, wind and coal plants, by what they really produce.", from: site, aliases: ["largest power stations", "Three Gorges", "Itaipu", "biggest power plant"]}
+  - {slug: next-generation-geothermal, kind: kb, hub: hydro-geo, type: Deep dive, maturity: prototype, title: "Next-generation geothermal", dek: "Heat from rock without natural hot water: who has drilled, and what flowed.", from: site, aliases: ["enhanced geothermal", "EGS", "Fervo", "closed-loop geothermal", "superhot rock"]}
+  # ---- space ----
+  - {slug: launch-prices, kind: data, hub: space, type: Data, maturity: production, title: The price of a kilogram in orbit, dek: "From the Saturn V to Starship: published prices, and what they include.", from: site}
+  - {slug: power-in-space, kind: kb, hub: space, type: Survey, maturity: production, title: Power already in space, dek: "Solar arrays, radioisotope generators and reactors that have flown or are planned.", from: site}
+  - {slug: space-resources, kind: kb, hub: space, type: Survey, maturity: research, title: Moon and asteroid resources, dek: "What has been measured, what has been brought back, and what a factory out there would need.", from: site}
+  # ---- what power does ----
+  - {slug: energy-access, kind: kb, hub: uses, type: Deep dive, maturity: production, title: "Light for everyone", dek: "The people still without electricity, where they live, and what has worked fastest.", from: site, aliases: ["electricity access", "electrification", "Mission 300", "energy poverty", "clean cooking"]}
+  - {slug: desalination, kind: kb, hub: uses, type: Deep dive, maturity: production, title: "Fresh water from the sea", dek: "How much power it takes, who already lives on it, and what more power would allow.", from: site, aliases: ["reverse osmosis", "seawater", "fresh water", "brine"]}
+  - {slug: air-capture, kind: kb, hub: uses, type: Deep dive, maturity: prototype, title: "Taking CO₂ out of the air", dek: "The machines that exist, the energy each tonne takes, and what a trillion tonnes would need.", from: site, aliases: ["direct air capture", "DAC", "carbon removal", "CO2 removal", "Climeworks", "Stratos"]}
+  - {slug: industry-and-materials, kind: kb, hub: uses, type: Deep dive, maturity: production, title: "Steel, cement, ammonia", dek: "The power inside the things we build with, and the food we eat.", from: site, aliases: ["steel", "cement", "ammonia", "fertiliser", "aluminium", "plastics", "glass", "chips", "green steel", "hydrogen steel"]}
+  - {slug: energy-and-living-standards, kind: data, hub: uses, type: Data, maturity: production, title: "Power and a good life", dek: "Energy per person beside life expectancy, income and schooling, country by country.", from: site, aliases: ["energy per person", "HDI", "human development", "life expectancy", "quality of life", "energy per capita"]}
+  - {slug: starflight, kind: kb, hub: uses, type: Explainer, maturity: theory, title: Power for the stars, dek: "The energy a ship to another star would need, and the ways proposed to supply it.", from: site}
+  # ---- country by country ----
+  - {slug: china, kind: data, hub: regions, type: Data, maturity: production, title: China, dek: "Over a quarter of the world's energy, and more than half of what was added in ten years.", from: site}
+  - {slug: india, kind: data, hub: regions, type: Data, maturity: production, title: India, dek: "The second-largest source of growth: coal, sun and a grid for 1.5 billion people.", from: site}
+  - {slug: southeast-asia, kind: data, hub: regions, type: Data, maturity: production, title: Southeast Asia, dek: "Indonesia, Vietnam and their neighbours, the fastest-growing energy systems of their size.", from: site}
+  - {slug: japan-and-korea, kind: data, hub: regions, type: Data, maturity: production, title: Japan and South Korea, dek: "Two rich islands of the grid: restarts in one, series building in the other.", from: site}
+  - {slug: russia-and-central-asia, kind: data, hub: regions, type: Data, maturity: production, title: Russia and Central Asia, dek: "Gas, uranium and the largest reactor export business in the world.", from: site}
+  - {slug: europe, kind: data, hub: regions, type: Data, maturity: production, title: Europe, dek: "A region that runs on a tenth less energy than in 2015, while its wind and solar grow.", from: site}
+  - {slug: middle-east, kind: data, hub: regions, type: Data, maturity: production, title: "Middle East", dek: "Oil and gas exporters that now run reactors and some of the cheapest solar parks.", from: site}
+  - {slug: africa, kind: data, hub: regions, type: Data, maturity: production, title: Africa, dek: "Nearly a fifth of humanity on under four percent of its energy, and where that is changing.", from: site}
+  - {slug: latin-america, kind: data, hub: regions, type: Data, maturity: production, title: Latin America, dek: "Rivers, desert sun and lithium: the region with the most hydropower in its mix.", from: site}
+  - {slug: north-america, kind: data, hub: regions, type: Data, maturity: production, title: North America, dek: "The largest oil and gas producer in the world, and a grid with 2,000 GW waiting to connect.", from: site}
+  # ---- act ----
+  - {slug: energy-jobs, kind: guide, hub: act, type: Guide, maturity: production, title: "Energy jobs", dek: "How many people the world’s energy takes, where they work, which trades are short, and how many watts one job builds.", from: site, aliases: ["energy employment", "jobs in energy", "workforce"]}
+  - {slug: study-and-scholarships, kind: guide, hub: act, type: Guide, maturity: production, title: "Where to study energy, and who pays", dek: "About forty working programmes, from three-week solar courses to funded doctorates, sorted by region.", from: site, aliases: ["scholarships", "training courses", "degrees"]}
+  # ---- approaches ----
+  - {slug: critical-materials, kind: kb, hub: approaches, type: Deep dive, maturity: production, title: "Copper, silver, lithium, rare earths", dek: "How much metal a terawatt takes, and which supply could run short.", from: site}

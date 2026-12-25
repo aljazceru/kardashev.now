@@ -12,7 +12,7 @@ from parts import (D, ENTRY, FAST, H, LIGHTS, NOW, T1, Y0, canvas, child, esc, e
 # Chapters in order: id, name in the chapter bar and in the topic pages' "On the climb" links.
 CHAPTERS = [("open", "The lights"), ("for", "What it is for"), ("world", "Around the world"), ("race", "Build clock"),
             ("brakes", "The brakes"), ("gates", "Three moves"), ("you", "Your part"), ("library", "Topics")]
-GATE_ENTRIES = {1: ["factory-and-crew", "fission-survey", "series-financing"], 2: ["solar-plus-storage", "grid-and-transmission", "decade-of-solar-and-grid"], 3: ["fusion-programmes", "beamed-power"]}
+GATE_ENTRIES = {1: ["factory-and-crew", "series-financing"], 2: ["solar-plus-storage", "grid-and-transmission", "decade-of-solar-and-grid"], 3: ["fusion-programmes", "beamed-power"]}
 
 
 def scene(cid, pose, inner, beats=1, cls=""):
@@ -22,6 +22,11 @@ def scene(cid, pose, inner, beats=1, cls=""):
 </div></div></section>"""
 
 
+def spelled(n):
+    words = "No One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen".split()
+    return words[n] if n < len(words) else str(n)
+
+
 def deeper(*slugs):
     return '<p class="deeper"><span>Dig deeper</span>' + "".join(link(s) for s in slugs) + "</p>"
 
@@ -29,7 +34,7 @@ def deeper(*slugs):
 def story(topics_html, n_entries):
     """The body of the landing page."""
     gates = "".join(f"""<li class="gate" data-g="{g["rank"]}"><span class="n">{g["rank"]}</span><p class="kicker">{esc(g["when"])}</p><h3>{esc(g["title"])}</h3><p>{esc(g["body"])}</p>
-<div class="meta">{"".join(link(s) for s in GATE_ENTRIES[g["rank"]])}</div></li>""" for g in D["gates"])
+<div class="meta">{"".join(ext(href, name) for name, href in g.get("sources", []))}{"".join(link(s) for s in GATE_ENTRIES[g["rank"]])}</div></li>""" for g in D["gates"])
     places = D["places"]
 
     parts = [
@@ -47,15 +52,15 @@ def story(topics_html, n_entries):
 {rate_slider(child())}<div class="pace" data-b="1"><p class="say s">{esc(D["pace"]["text"])}</p>{meta(D["pace"])}</div></div>
 <div>{steps()}<div class="meta">{signal("derived")}<span>Arithmetic, not a forecast.</span><a class="in" href="{u("data/measure/#what-the-power-is-for")}">How each step is worked out</a>{link("growth-scenarios")}</div></div></div>""", 2, "s-for"),
 
-        scene("world", "world", f"""<header class="intro"><h2 class="say l">It is already happening.</h2><p class="sub">Eight places, one lap of the Earth.</p></header>
+        scene("world", "world", f"""<header class="intro"><h2 class="say l">It is already happening.</h2><p class="sub">{spelled(len(places))} places, one lap of the Earth.</p></header>
 {tour()}""", len(places), "s-world"),
 
         scene("race", "indus", f"""<header class="intro"><h2 class="say l">Same machine. Different clocks.</h2></header>
 {race()}
 <div class="foot-line"><div><p class="say s">{esc(D["batches"]["text"])}</p>{meta(D["batches"])}</div>{deeper("factory-and-crew", "licensing-cycle-times", "series-financing")}</div>""", 1, "s-race"),
 
-        scene("brakes", "dusk europe", f"""<header class="intro"><h2 class="say l">Nothing in the way is physics.</h2><p class="sub">Every brake was somebody's decision. <span data-b="1">People are changing their minds.</span></p></header>
-{switches()}{deeper("trajectory-risks", "critical-path", "grid-and-transmission")}""", 2, "s-brakes"),
+        scene("brakes", "dusk europe", f"""<header class="intro"><h2 class="say l">Nothing in the way today is physics.</h2><p class="sub">Every brake was somebody's decision. <span data-b="1">People are changing their minds.</span></p></header>
+{switches()}{deeper("limits-of-earth", "trajectory-risks", "critical-path", "grid-and-transmission")}""", 2, "s-brakes"),
 
         scene("gates", "plata", f"""<header class="intro"><h2 class="say l">Three moves from 19 terawatts to Type I.</h2>
 <p class="sub">Ranked by how much each one speeds the climb.</p></header>
@@ -75,15 +80,3 @@ def story(topics_html, n_entries):
 <p class="sub">{n_entries} entries in {len(set(e["hub"] for e in ENTRY.values()))} topics, each led by the number it is about.</p></header>
 {topics_html}</section>
 </main><nav class="chapters" aria-label="Chapters">{bar}</nav>"""
-
-
-def questions():
-    """Open questions, each cut to its question sentence, without the research notes that follow it."""
-    out = []
-    for q in D["questions"]:
-        if q.get("answered"):
-            continue
-        t = re.sub(r"\s+", " ", q["q"]).strip()
-        m = re.match(r"(.+?\?)(\s|$)", t) or re.match(r"(.+?\.)(\s|$)", t)
-        out.append({"p": q["p"], "q": m.group(1) if m else t})
-    return out

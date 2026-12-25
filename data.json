@@ -15,7 +15,7 @@
  },
  "history": {
   "fire": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0347480",
-  "since_1800": "https://ourworldindata.org/grapher/global-energy-substitution"
+  "since_1800": "https://ourworldindata.org/grapher/global-primary-energy-by-source"
  },
  "rates": [
   {
@@ -46,7 +46,7 @@
    "rate": 10,
    "years": 66,
    "doubling": 7,
-   "label": ""
+   "label": "Its best 30 years"
   }
  ],
  "pace": {
@@ -77,18 +77,38 @@
    ]
   },
   {
+   "name": "Home",
+   "line": "Clean cooking for two billion people, cooling for nearly four.",
+   "adds": 0.128,
+   "how": "1,991 million people cooked over smoke in 2024. Kenyan families who cooked everything on electricity used 0.46 kWh a person a day, which makes 335 TWh a year for all of them. Researchers at IIASA put the electricity that would keep 3.7 billion people in warm countries at 26 °C at 786 TWh a year.",
+   "sources": [
+    [
+     "SEforALL, from Tracking SDG7 2026",
+     "https://www.seforall.org/system/files/2026-07/SEforALL%20Tracking%20SDG7%20-%20The%20Energy%20Progress%20Report%202026_22Jul2026.pdf"
+    ],
+    [
+     "World Bank",
+     "https://openknowledge.worldbank.org/bitstreams/9eae0eef-b227-5f6a-a2e7-bc8aa6904849/download"
+    ],
+    [
+     "IIASA",
+     "https://pure.iiasa.ac.at/id/eprint/15739/1/1-s2.0-S0378778818323958-main.pdf"
+    ]
+   ]
+  },
+  {
    "name": "Water",
    "line": "All the fresh water we use, made from the sea.",
    "adds": 1.37,
-   "how": "Humanity draws just under 4,000 cubic kilometres of fresh water a year. The best large plants make it from seawater for 2.9 kWh a cubic metre; 3 is used here.",
+   "how": "Humanity draws just under 4,000 cubic kilometres of fresh water a year. Large plants make it from seawater for 2.5 to 4 kWh a cubic metre; 3 is used here. Pumping it inland is not counted.",
    "sources": [
     [
      "UN World Water Development Report 2025",
      "https://www.unesco.de/assets/dokumente/UNESCO/01_Publikationen/WWDR_2025_ff_EN_WEB.pdf"
     ],
     [
-     "Veolia",
-     "https://www.veolia.com/en/our-media/press-releases/veolia-contract-most-energy-efficient-desalination-plant-uae"
+     "UN World Ocean Assessment",
+     "https://woa.un.org/third-world-ocean-assessment/socioecological-systems/sustainable-and-inclusive-ocean-economy/chapter-8-desalination"
     ]
    ]
   },
@@ -96,7 +116,7 @@
    "name": "Air",
    "line": "A trillion tonnes of CO₂ taken back out of the sky, in fifty years.",
    "adds": 5.07,
-   "how": "Catching a tonne from the air takes 5.5 to 9.5 GJ; 8 is used here. The air holds 53% more CO₂ than in 1750, which is a little over a trillion tonnes.",
+   "how": "Catching a tonne from the air takes 5.5 to 9.5 GJ; 8 is used here. Most of that energy is heat. The air holds 53% more CO₂ than in 1750, which is a little over a trillion tonnes.",
    "sources": [
     [
      "IEA, Direct Air Capture",
@@ -122,10 +142,15 @@
   },
   {
    "name": "Stars",
-   "line": "Type I. A thousand-tonne ship leaves for the next star every 13 hours.",
+   "line": "Type I: a ship to the next star every 13 hours.",
    "type1": true,
-   "how": "A thousand tonnes at a tenth of the speed of light carry 4.5 × 10^20 J. At 10^16 W that takes 12.6 hours, with no losses counted. The nearest star is then 42 years away.",
-   "sources": []
+   "how": "If all of it went to ships of a thousand tonnes. A thousand tonnes at a tenth of the speed of light carry 4.5 × 10^20 J. At 10^16 W that takes 12.6 hours, with no losses counted and nothing kept for slowing down. The nearest star, 4.2 light years off, is then 42 years away. Pushed by a laser on a sail, the same ship would take 5.5 days of that power.",
+   "sources": [
+    [
+     "NASA",
+     "https://imagine.gsfc.nasa.gov/features/cosmic/nearest_star_info.html"
+    ]
+   ]
   }
  ],
  "places": [
@@ -136,13 +161,13 @@
     36.3
    ],
    "big": "41%",
-   "unit": "of the country's electricity comes from the heat of the Earth.",
-   "body": "Iceland trained more than 160 Kenyan geothermal engineers. Kenyan crews have since drilled in Ethiopia and Djibouti.",
+   "unit": "of the country's electricity came from the heat of the Earth in the year to June 2026.",
+   "body": "Iceland has trained more than 160 Kenyan specialists. Kenyan crews went on to drill in Ethiopia and Djibouti.",
    "grade": "scan",
    "sources": [
     [
-     "EPRA",
-     "https://www.epra.go.ke/sites/default/files/2026-09/Energy%20%26%20Petroleum%20Statistics%20Report%202026.pdf"
+     "Business Radar, citing the regulator EPRA",
+     "https://businessradar.co.ke/?p=17099"
     ],
     [
      "GRÓ",
@@ -156,19 +181,49 @@
    "entry": "geothermal"
   },
   {
+   "name": "Tanzania",
+   "at": [
+    -7.81,
+    37.85
+   ],
+   "big": "1 dam",
+   "unit": "gave the country 43.5% of its grid electricity in 2025.",
+   "body": "Tanzania paid the $2.8 billion from its own budget. In 2026 the nine turbines supplied about half of the grid.",
+   "grade": "scan",
+   "sources": [
+    [
+     "The Citizen",
+     "https://thecitizen.co.tz/tanzania/news/national/julius-nyerere-hydropower-dam-becomes-backbone-of-national-grid-supplies-half-of-tanzania-s-electricity-5567144"
+    ],
+    [
+     "Enerdata",
+     "https://www.enerdata.net/publications/daily-energy-news/tanzania-commissions-21-gw-julius-nyerere-hydropower-plant.html"
+    ]
+   ],
+   "entry": "africa"
+  },
+  {
    "name": "Emirates",
    "at": [
     23.97,
     52.24
    ],
-   "big": "25%",
-   "unit": "of a country's electricity, from reactors it did not have in 2019.",
+   "big": "22%",
+   "unit": "of a country's electricity in 2025, from reactors it did not have in 2019.",
    "body": "Four identical units, one after another, by the same Korean builder. They are the first in the Arab world.",
    "grade": "checked",
    "sources": [
     [
+     "IAEA",
+     "https://www-pub.iaea.org/MTCD/Publications/PDF/RDS-2_46web.pdf"
+    ],
+    [
      "ENEC",
      "https://www.enec.ae/barakah-plant/"
+    ],
+    [
+     "Power Technology",
+     "https://www.power-technology.com/news/uae-issues-operating-licence-for-arab-world-first-nuclear-plant"
     ]
    ],
    "entry": "series-owners"
@@ -197,15 +252,11 @@
     26.6,
     74.9
    ],
-   "big": "1,600",
+   "big": "1,708",
    "unit": "village women trained as solar engineers at one school in Rajasthan.",
-   "body": "They came from 96 countries, and many had never learned to read. They went home and lit 60,000 houses.",
+   "body": "They came from 96 countries, and many had never learned to read. They brought power to more than 75,000 homes.",
    "grade": "scan",
    "sources": [
-    [
-     "India's energy ministry",
-     "https://mnre.gov.in/en/barefoot-college-tilonia"
-    ],
     [
      "Barefoot College",
      "https://barefoot.college/impact/solar"
@@ -221,7 +272,7 @@
    ],
    "big": "3,293 km",
    "unit": "on one power line, from the deserts of Xinjiang to the east.",
-   "body": "It carries 12 gigawatts at 1.1 million volts. The trip takes about a hundredth of a second.",
+   "body": "It carries up to 12 gigawatts at 1.1 million volts. The trip takes about a hundredth of a second.",
    "grade": "scan",
    "sources": [
     [
@@ -233,7 +284,29 @@
      "https://www.hitachienergy.com/news-and-events/customer-stories/changji-guquan-uhvdc-link"
     ]
    ],
-   "entry": "grid-and-transmission"
+   "entry": "hvdc-and-uhv"
+  },
+  {
+   "name": "Vietnam",
+   "at": [
+    19.5,
+    105.6
+   ],
+   "big": "519 km",
+   "unit": "of high-voltage line, built in about six months.",
+   "body": "Lines like it used to take three to four years. More than 23,000 people worked on this one.",
+   "grade": "checked",
+   "sources": [
+    [
+     "EVN",
+     "https://en.evn.com.vn/d6/news/500kV-circuit-3-transmission-line-from-Quang-Trach-to-Pho-Noi-Success-from-entire-political-system-strength-66-163-4294.aspx"
+    ],
+    [
+     "VTV",
+     "https://english.vtv.vn/news/inauguration-of-the-circuit-3-500kv-transmission-line-project-of-willpower-determination-and-efforts-to-overcome-challenges-20240831134448678.htm"
+    ]
+   ],
+   "entry": "southeast-asia"
   },
   {
    "name": "United States",
@@ -243,7 +316,7 @@
    ],
    "big": "37",
    "unit": "flights by one and the same rocket booster.",
-   "body": "Boosters used to be thrown away after a single flight. In August 2026 a Chinese start-up landed one too.",
+   "body": "Boosters used to be thrown away. In the summer of 2026 two Chinese rockets landed theirs for the first time.",
    "grade": "scan",
    "sources": [
     [
@@ -251,8 +324,12 @@
      "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-record-37th-booster-flight-100-falcon-9-launches"
     ],
     [
-     "AP",
-     "https://apnews.com/article/china-space-rocket-reuse-land-7280ab07f29771e2034a917ff679e1a6"
+     "Space.com on Zhuque-3",
+     "https://www.space.com/space-exploration/launches-spacecraft/touchdown-private-chinese-rocket-aces-landing-on-2nd-ever-flight"
+    ],
+    [
+     "China Daily",
+     "https://global.chinadaily.com.cn/a/202607/10/WS6a507465a310986e2b464988_2.html"
     ]
    ],
    "entry": "launch-cadence"
@@ -265,7 +342,7 @@
    ],
    "big": "1 in 5",
    "unit": "kilowatt-hours at eight in the evening come out of batteries.",
-   "body": "They fill while the desert sun shines and empty after dark. In a year the country went from 1.4 to 3.9 gigawatts of them.",
+   "body": "They fill while the desert sun shines and empty after dark. In the year to October 2026 the country went from 1.4 to 3.9 gigawatts of them.",
    "grade": "scan",
    "sources": [
     [
@@ -287,7 +364,7 @@
    ],
    "big": "38:42",
    "unit": "minutes with a plasma hotter than the heart of the Sun.",
-   "body": "That was 10 December 2026. Next door China, Europe, India, Japan, Korea, Russia and the United States are building ITER together.",
+   "body": "On 10 December 2026, with a record amount of heat put in. Next door, 33 countries are building ITER together.",
    "grade": "checked",
    "sources": [
     [
@@ -300,6 +377,24 @@
     ]
    ],
    "entry": "fusion-survey"
+  },
+  {
+   "name": "Finland",
+   "at": [
+    61.24,
+    21.44
+   ],
+   "big": "40%",
+   "unit": "of the country's electricity comes from five reactors.",
+   "body": "Beside the newest one, a store deep in the rock got the first licence in the world to take used fuel for good. That was in October 2026.",
+   "grade": "checked",
+   "sources": [
+    [
+     "World Nuclear Association",
+     "https://world-nuclear.org/information-library/country-profiles/countries-a-f/finland"
+    ]
+   ],
+   "entry": "safety-and-waste"
   }
  ],
  "buildtimes": {
@@ -307,7 +402,8 @@
   "grade": "checked",
   "url": "http://www.worldnuclearreport.org/IMG/pdf/wnisr2026-table02.pdf",
   "page": "wiki/pages/deep-dive-2026-12-03.md",
-  "note": "Mean years from first concrete to grid connection, reactors completed 2016 to 2025. Units completed in brackets. One of the three US units took 42.8 years, so the US mean is not a forecast for a new build. Russia, Belarus, Finland and Slovakia also finished reactors; the source lists them.",
+  "note": "Mean years from first concrete to grid connection, reactors completed 2016 to 2025. Units completed in brackets. One of the three US units took 42.8 years, so the US mean is not a forecast for a new build. Russia, Belarus, Finland and Slovakia also finished reactors; the topic page has every country.",
+  "note_all": "Years in which work was suspended count too: the Slovak unit took 38.1 years, one Russian unit 35.1 and one US unit 42.8.",
   "rows": [
    [
     "Pakistan",
@@ -349,15 +445,37 @@
     21.1,
     3
    ]
+  ],
+  "rows_more": [
+   [
+    "Belarus",
+    8.0,
+    2
+   ],
+   [
+    "Russia",
+    13.3,
+    8
+   ],
+   [
+    "Finland",
+    16.6,
+    1
+   ],
+   [
+    "Slovakia",
+    38.1,
+    1
+   ]
   ]
  },
  "batches": {
-  "text": "China orders six to ten identical units at a time, and the crew moves straight to the next one.",
+  "text": "China approves eight to eleven reactors at a time, most of them one design, so crews can move from one to the next.",
   "grade": "checked",
   "sources": [
    [
-    "US EIA",
-    "https://www.eia.gov/todayinenergy/detail.php?id=67746"
+    "World Nuclear Association",
+    "https://world-nuclear.org/information-library/country-profiles/countries-a-f/china-nuclear-power"
    ]
   ]
  },
@@ -387,9 +505,21 @@
    ]
   },
   {
+   "who": "Bangladesh",
+   "was": "A reactor site stood empty from 1963 to 2017.",
+   "now": "Since November 2026 a reactor there feeds the grid.",
+   "grade": "checked",
+   "sources": [
+    [
+     "World Nuclear Association",
+     "https://world-nuclear.org/information-library/country-profiles/countries-a-f/bangladesh"
+    ]
+   ]
+  },
+  {
    "who": "Britain",
-   "was": "More than 700 GW of projects sat in one grid queue, first come, first served.",
-   "now": "The ones that are ready go first. 300 GW of dead projects are out.",
+   "was": "Over 700 GW of projects sat in one grid queue.",
+   "now": "300 GW of dead ones are out. Half must restart.",
    "grade": "checked",
    "sources": [
     [
@@ -404,8 +534,8 @@
   },
   {
    "who": "World Bank",
-   "was": "For years it would not fund a nuclear plant anywhere.",
-   "now": "In June 2025 it lifted the ban.",
+   "was": "For years it would not fund a nuclear plant.",
+   "now": "In June 2025 it lifted the ban, within limits.",
    "grade": "scan",
    "sources": [
     [
@@ -416,13 +546,13 @@
   },
   {
    "who": "The world",
-   "was": "New reactors fell from 15 GW a year in the 1970s and 80s to 3 GW in the 1990s.",
+   "was": "New reactors fell by two thirds in the 1990s.",
    "now": "About 80 are being built now, in 16 countries.",
    "grade": "checked",
    "sources": [
     [
      "IAEA",
-     "https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1304_web.pdf"
+     "https://www-pub.iaea.org/MTCD/Publications/PDF/RDS-2_46web.pdf"
     ],
     [
      "World Nuclear Association",
@@ -436,8 +566,14 @@
    "rank": 1,
    "when": "Waiting now",
    "title": "Order the same reactor, again and again",
-   "body": "The world can forge 30 large reactors a year. In 2025 it connected three. What is missing outside China and Russia is one order for many of the same design, so a crew that has learned goes straight to the next.",
-   "page": "wiki/pages/critical-path.md"
+   "body": "The world can forge 30 large reactors a year. In 2026 it connected eight, six of them in China. What is missing outside China and Russia is one order for many of the same design, so a trained crew goes straight to the next. France has now decided on six.",
+   "page": "wiki/pages/critical-path.md",
+   "sources": [
+    [
+     "World Nuclear News",
+     "https://www.world-nuclear-news.org/articles/edf-takes-epr2-programme-final-investment-decision"
+    ]
+   ]
   },
   {
    "rank": 2,
@@ -473,8 +609,18 @@
      "https://careers.edfenergy.com/jobs-at-hinkley-point-c"
     ],
     [
+     "India",
+     "Free 90-day solar installer course, Suryamitra",
+     "https://sm.nise.res.in/"
+    ],
+    [
+     "Brazil",
+     "Free electricians' school at Neoenergia",
+     "https://www.neoenergia.com/escola-de-eletricistas"
+    ],
+    [
      "South Korea",
-     "Jobs at KHNP, builder of Shin Hanul 3 and 4",
+     "Jobs at KHNP, owner of Shin Hanul 3 and 4",
      "https://www.khnp.co.kr/trecruit"
     ],
     [
@@ -493,12 +639,22 @@
    "doors": [
     [
      "Iceland",
-     "Geothermal training for engineers from developing countries",
+     "Geothermal training, if a public body nominates you",
      "https://www.grocentre.is/gtp/capacity-development-gtp/admission"
     ],
     [
+     "Kenya",
+     "Short courses beside working steam fields, GDC",
+     "https://www.gdc.co.ke/gce/"
+    ],
+    [
+     "India",
+     "One-year grid apprenticeships at POWERGRID",
+     "https://powergrid.in/en/rolling-advertisement-for-enagagement-of-apprentices"
+    ],
+    [
      "Emirates",
-     "Talent programmes at the operator of Barakah",
+     "Training at the operator of Barakah, for UAE citizens",
      "https://www.enec.ae/careers-and-scholarships/talent-pipeline-programs/"
     ]
    ]
@@ -507,13 +663,28 @@
    "who": "study",
    "label": "You are an engineer or scientist",
    "title": "Get paid to learn it",
-   "body": "Since 2020 the UN's nuclear agency has picked 860 women for master's scholarships, most of them from Asia and Africa.",
-   "entry": "actions-for-people",
+   "body": "Since 2020 the UN's nuclear agency has picked 860 women from 135 countries for master's scholarships.",
+   "entry": "study-and-scholarships",
    "doors": [
     [
      "Any country",
      "Marie Skłodowska-Curie Fellowship, for women",
      "https://www.iaea.org/MSCFP"
+    ],
+    [
+     "Africa",
+     "Funded master's in energy, Pan African University",
+     "https://www.au-pau.org/submission/"
+    ],
+    [
+     "Argentina",
+     "Nuclear engineering at Instituto Balseiro, all on scholarship",
+     "https://www.ib.edu.ar/academicas/carreras-de-grado/ingreso-grado/"
+    ],
+    [
+     "Japan",
+     "Government scholarships",
+     "https://www.studyinjapan.go.jp/en/planning/scholarships/about-scholarships/"
     ],
     [
      "ITER members",
@@ -524,6 +695,12 @@
      "Latin America",
      "Free energy courses from CapevLAC",
      "https://capevlac.olade.org/en/"
+    ]
+   ],
+   "sources": [
+    [
+     "IAEA statement to the UN, 2026",
+     "https://docs-library.unoda.org/General_Assembly_First_Committee_-Eighty-First_session_(2026)/79-57-IAEA-en.pdf"
     ]
    ]
   },
@@ -543,6 +720,16 @@
      "Anywhere",
      "PyPSA-Earth, how to contribute",
      "https://pypsa-earth.readthedocs.io/en/latest/community/contributing/"
+    ],
+    [
+     "Anywhere",
+     "MapYourGrid: trace power lines, no code needed",
+     "https://mapyourgrid.org/"
+    ],
+    [
+     "France",
+     "PowSyBl, which simulates whole grids",
+     "https://www.powsybl.org/"
     ]
    ]
   },
@@ -552,19 +739,35 @@
    "title": "Build the second one. Then the tenth.",
    "body": "The firm the world is missing finances a batch of identical plants and keeps one crew working. A single first of a kind is how such firms fail.",
    "entry": "actions-for-companies",
-   "doors": []
+   "doors": [
+    [
+     "Africa",
+     "Matching funds for young firms, AECF",
+     "https://www.aecfafrica.org/"
+    ],
+    [
+     "Asia",
+     "Start-up support from New Energy Nexus",
+     "https://www.newenergynexus.com/"
+    ],
+    [
+     "Europe",
+     "EIC Accelerator, grants up to €2.5 million",
+     "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en"
+    ]
+   ]
   },
   {
    "who": "found",
    "label": "You can start a company",
    "title": "Light the places that are still dark",
-   "body": "World Bank projects connected 63.8 million Africans between July 2023 and September 2026. The goal, with the African Development Bank, is 300 million by 2030.",
+   "body": "World Bank projects have connected about 64 million Africans since July 2023, by the bank's own count. The goal, with the African Development Bank, is 300 million by 2030.",
    "entry": "where-effort-counts",
    "doors": [
     [
      "Africa",
-     "Mission 300",
-     "https://www.worldbank.org/ext/en/energizingafrica"
+     "Mission 300, progress so far",
+     "https://www.worldbank.org/ext/en/energizingafrica/progress-portal"
     ]
    ]
   },
@@ -574,7 +777,18 @@
    "title": "Answer an open question",
    "body": "Pick one, find the primary source, and settle it. Every answer can change where people and money go.",
    "entry": "",
-   "doors": []
+   "doors": [
+    [
+     "Any country",
+     "A public list of the world's power plants",
+     "https://globalenergymonitor.org/projects/global-integrated-power-tracker"
+    ],
+    [
+     "Australia",
+     "Open Electricity, live grid data",
+     "https://openelectricity.org.au/"
+    ]
+   ]
   }
  ],
  "avoid": [
@@ -589,18 +803,18 @@
   {
    "id": "nuclear",
    "name": "Nuclear net build",
-   "status": "stalled",
-   "display": "~0",
-   "unit": "GW a year, net",
-   "value": 0.06,
-   "max": 30,
-   "target": 26,
-   "target_label": "26 GW a year: IAEA high case",
-   "ghost": 5.9,
-   "ghost_label": "5.9 GW a year: recent gross additions",
-   "note": "2,956 MWe connected and 2.9 GWe retired in 2025. The fleet stands where it stood.",
-   "grade": "checked",
-   "url": "https://www-pub.iaea.org/MTCD/Publications/PDF/RDS-2_46web.pdf",
+   "status": "moving",
+   "display": "+8.3",
+   "unit": "GW net in 2026, to 24 December",
+   "value": 8.3,
+   "max": 32,
+   "target": 29,
+   "target_label": "29 GW a year: IAEA high case, 2026",
+   "ghost": 0.13,
+   "ghost_label": "0.13 GW net in 2025",
+   "note": "Eight reactors connected in 2026 and none closed for good. In 2025 closures cancelled almost everything that was added.",
+   "grade": "derived",
+   "url": "https://world-nuclear.org/information-library/facts-and-figures/world-nuclear-power-reactors-and-uranium-requireme",
    "page": "wiki/pages/critical-path.md"
   },
   {
@@ -613,7 +827,7 @@
    "max": 800,
    "ghost": 582,
    "ghost_label": "582 GW in 2024",
-   "note": "A record, 11% above 2024. About 113 GW of average power a year.",
+   "note": "Panels by their DC rating, 11% more than in 2024. Solar output rose by 73 GW on average. From January to September 2026 building ran 25% slower than a year before.",
    "grade": "scan",
    "url": "https://ember-energy.org/latest-insights/global-electricity-review-2026/2025-in-review",
    "page": "wiki/pages/approaches-other-throughput.md"
@@ -622,16 +836,16 @@
    "id": "launch",
    "name": "Mass to orbit",
    "status": "climbing",
-   "display": "3,194",
+   "display": "2,834",
    "unit": "tonnes in 2025",
-   "value": 3194,
+   "value": 2834,
    "max": 6500,
    "target": 5900,
    "target_label": "5,900 t: one NASA 2 GW space-solar design",
-   "ghost": 2625.4,
-   "ghost_label": "2,625 t in 2024",
-   "note": "329 orbital attempts in 2025, the record year. Cadence is real; space-solar watts are not yet.",
-   "grade": "scan",
+   "ghost": 2145,
+   "ghost_label": "2,145 t in 2024",
+   "note": "329 orbital attempts in 2025, the record year. Empty Starship test ships are left out of the tonnes. None of this mass sends power down yet.",
+   "grade": "derived",
    "url": "https://planet4589.org/space/stats/out/msatannual.txt",
    "page": "wiki/pages/approaches-space-industry.md"
   },
@@ -643,214 +857,31 @@
    "unit": "watts electrical",
    "value": 0,
    "max": 1,
-   "target_label": "Earliest independent case: around 2040",
-   "note": "ITER will not produce electricity. Company grid dates are company claims.",
+   "target_label": "First state plant planned: Britain, complete by 2040",
+   "note": "China aims to show fusion electricity around 2030. ITER will not make any. Company grid dates are company claims.",
    "grade": "checked",
    "url": "https://www.iter.org/faqs",
-   "page": "wiki/pages/approaches-fusion.md"
+   "page": "wiki/pages/approaches-fusion.md",
+   "sources": [
+    [
+     "Britain's STEP",
+     "https://www.gov.uk/government/news/britain-to-lead-fusion-energy-race-to-deliver-energy-security"
+    ],
+    [
+     "Hefei Institutes, China",
+     "https://english.hf.cas.cn/nr/hm/202601/t20260119_1145868.html"
+    ],
+    [
+     "ITER",
+     "https://www.iter.org/faqs"
+    ]
+   ]
   }
  ],
  "view_years": [
   2050,
   2100,
   2150
- ],
- "questions": [
-  {
-   "p": "P1",
-   "q": "What is the latest independently published world primary-energy consumption, in average watts, and what K-score does the charter formula give?",
-   "answered": true
-  },
-  {
-   "p": "P1",
-   "q": "Which energy-accounting boundary should the wiki treat as \"controllable, usable power\"?",
-   "answered": true
-  },
-  {
-   "p": "P1",
-   "q": "Is any fusion concept on a credible path to grid-scale continuous watts before 2040?",
-   "answered": true
-  },
-  {
-   "p": "P1",
-   "q": "What launch price makes space-based solar a net addition?",
-   "answered": true
-  },
-  {
-   "p": "P1",
-   "q": "Which bottleneck binds the nuclear build rate?",
-   "answered": true
-  },
-  {
-   "p": "P2",
-   "q": "Which apprenticeship or trade program actually places code welders and pipefitters on a nuclear construction site, in which country, and how many per year?",
-   "answered": true
-  },
-  {
-   "p": "P2",
-   "q": "Which Western firm, if any, is contracting a batch of identical large reactors that reloads one site crew, on a schedule closer to China's 6.3-year mean than to Vogtle? Not \"still none.\" UK DESNZ closed a RAB final investment decision on Sizewell C, a Hinkley copy, on 22 July 2025. No first-concrete date was on that page. Czech government and KHNP signed an EPC for two APR1000s at Dukovany on 4 June 2025, construction start targeted 2029, not poured. Poland's AP1000 programme: PEJ, 23 September 2026, agreed commercial terms of the EPC. Negotiations are not finalized. Three units, 3,750 MWe, grid expected from 2036. Site handed to Bechtel in August. Not a pour. DOE on 28 April 2025 expected construction in 2026. The later page governs. EDF's board approved a final investment decision on six EPR2s on 11 December 2026. World Nuclear News: subject to Commission approval of the state support, loan effective after the 2027 Finance Act, construction expected in 2029. Not a pour. The missing evidence is a European pour of the second identical unit, not the absence of a European financing decision. addendum",
-   "answered": false
-  },
-  {
-   "p": "P2",
-   "q": "HTS conductor: annual production capacity, and whether it binds tokamak timelines. Scan has 2022–23 slides only.",
-   "answered": true
-  },
-  {
-   "p": "P2",
-   "q": "How much mass has been extracted in place on the Moon or an asteroid? Returned samples are grams. In-situ processed kilograms were not found.",
-   "answered": false
-  },
-  {
-   "p": "P2",
-   "q": "How long does a grid connection take, from request to operation? New grids take 5 to 15 years against 1 to 5 years for solar and wind. US projects built in 2025 waited a median of over 5 years from request to operation, in regions with data. H.R. 2347 became law on 3 December 2026 and prints no completed-project duration. A measured EU approval year was not fetched. grid and transmission",
-   "answered": false
-  },
-  {
-   "p": "P2",
-   "q": "Nuclear licensing cycle times that moved in the last three years.",
-   "answered": true
-  },
-  {
-   "p": "P2",
-   "q": "How long does a launch licence take? Still open.",
-   "answered": false
-  },
-  {
-   "p": "P3",
-   "q": "Private fusion company schedule slips versus their own prior announcements. CFS 2021 \"net energy by 2025\" versus a 2027 target in the 2026 survey is still a scan note; that 2021 page was not re-read. Proxima's own pages moved Alpha from 2031 (June 2025) to \"early 2030s\" (July 2026). Both are company claims. The 28 April 2026 CFS PJM request is a queue filing for a claimed 400 MW plant, not a meter. fusion programmes",
-   "answered": false
-  },
-  {
-   "p": "P3",
-   "q": "SMR projects that move from announced to under construction, or the reverse. World Nuclear Association, updated 25 November 2026, still lists Changjiang SMR-1 (ACP100, construction start 13 July 2021) and Xiapu 1 (CFR-600, construction start 29 December 2017) under construction, and prints no grid date for either. WNA China",
-   "answered": false
-  },
-  {
-   "p": "P3",
-   "q": "Launch cadence and payload mass, annual. Parent-checked 2026-12-16. McDowell tab1a still stamped 2026 Nov 26: 329 attempts in 2025, 3,194.0 t. ESA prints 324 launches and 2,730 tons. Not averaged. Launch cadence",
-   "answered": false
-  },
-  {
-   "p": "P3",
-   "q": "Heavy-forging deliveries, not nameplate: what did CFHI, Shanghai Electric, Erzhong, and JSW ship in reactor-pressure-vessel sets in 2024–2026? IEA's 30 large reactors/year is capacity. factory and crew",
-   "answered": false
-  },
-  {
-   "p": "P3",
-   "q": "A metered week of installed megawatts from a named solar-construction robot. Terabase's more than 20 MW per week is a 24-hour cycle-time claim, not a metered week. AES prints multi-MW completed and 100 MW scheduled, not a series. construction robotics",
-   "answered": false
-  },
-  {
-   "p": "P3",
-   "q": "Audited present civilian tritium stock, in kilograms. The CNL abstract of 11 June 2025 prints about 30 to 40 kg from CANDU reactors over the next three decades, and an ITER need in the 10 kg range in the late 2030s. That is not a present census. fuel cycle",
-   "answered": false
-  },
-  {
-   "p": "P3",
-   "q": "A 2026 country consumption split for India, Japan, Korea and the United Kingdom. The April 2025 report has older estimates. Russia was not a consumption row in either fetched table. AI and compute",
-   "answered": false
-  },
-  {
-   "p": "P3",
-   "q": "Whether onsite gas nameplate under construction connects, and whether any of it is outside the United States. Completed onsite capacity was unchanged to February 2026.",
-   "answered": false
-  },
-  {
-   "p": "P3",
-   "q": "Delivered watts, or a measured launch price, from an orbital computer. Not on the pages fetched.",
-   "answered": false
-  },
-  {
-   "p": "P3",
-   "q": "Measured DC watts at a ground receiver from an orbital power satellite. Japan's 720 W figure is a planned transmit. China's pages state no watts. beamed power",
-   "answered": false
-  },
-  {
-   "p": "P3",
-   "q": "Why IRENA highlights print 96% of the 2025 renewable-hydro increase from China when the statistics table prints China +4,820 MW of a world +18,384 MW. Not used as the China addition. remaining large hydro",
-   "answered": false
-  },
-  {
-   "p": "P3",
-   "q": "Yarlung Zangbo installed megawatts and a first-electricity date. Xinhua, 19 July 2025, prints a construction start and neither number.",
-   "answered": false
-  },
-  {
-   "p": "P3",
-   "q": "IHA India 4.2 GW and a 5 GW GERD completion, against the yearbook's India +1,615 MW and Ethiopia +3,993 MW. Not reconciled.",
-   "answered": false
-  },
-  {
-   "p": "P3",
-   "q": "The size of the 2025 hydropower generation decline. IHA says output fell and does not print the previous terawatt-hours.",
-   "answered": false
-  },
-  {
-   "p": "P3",
-   "q": "Where are the grid careers pages for ENEC, EWEC, CFE, ANEEL transmission-auction winners, Rosseti? Standing programmes that did return are on the people page. where to point people",
-   "answered": false
-  },
-  {
-   "p": "P3",
-   "q": "KenGen Olkaria I additional unit: the 18 June 2025 page still prints 63 MW and a first turbine by June 2026. That month has passed. The same page does not print completion. KenGen",
-   "answered": false
-  },
-  {
-   "p": "P3",
-   "q": "A storage crew that commissions average watts. Not fetched. Storage stays not a power plant.",
-   "answered": false
-  },
-  {
-   "p": "P3",
-   "q": "PGE and KenGen vacancy text. Career URLs returned no job list. GDC's portal listed no open positions.",
-   "answered": false
-  },
-  {
-   "p": "P3",
-   "q": "Korea domestic won per kilowatt, an audited Vogtle completion cost, and Japan or Latin America series financing. Not fetched. fission series financing",
-   "answered": false
-  },
-  {
-   "p": "P3",
-   "q": "India solar generation: the 2026 Review prints 168.6 TWh; Ember prints 196 TWh. Either leaves the ranking unchanged. solar plus storage",
-   "answered": false
-  },
-  {
-   "p": "P3",
-   "q": "World generation unlocked by batteries, beyond Chile's 2 TWh in 2025. Not fetched. Storage is not a power plant until that number exists.",
-   "answered": false
-  },
-  {
-   "p": "P3",
-   "q": "Physical-content world TES before 2015. The Energy Institute workbook back to 1965 is email-gated. The 2026 foreword's six-fold increase in energy demand over 75 years is the long statement until that workbook is read. It does not change the ranking: even that rate is centuries to 10^16 W. growth scenarios",
-   "answered": false
-  },
-  {
-   "p": "P3",
-   "q": "China UHV total kilometres and transfer gigawatts. The fetched GEM page prints 45 operating lines and not those totals. SASAC, 17 December 2025, prints 41 State Grid UHV projects and a summer peak above 225 million kilowatts, and not a kilometre total. decade solar and grid",
-   "answered": false
-  },
-  {
-   "p": "P3",
-   "q": "A world total of power-uprate megawatts. The 2026 IAEA books print plant examples, not a census. LTO and uprates",
-   "answered": false
-  },
-  {
-   "p": "P3",
-   "q": "Qinshan-1 extension grant, Daya Bay licence to 2053, the Koeberg decision, and the Angra 1 decision after the 2024 date the chapter printed. Not on the fetched pages.",
-   "answered": false
-  },
-  {
-   "p": "P3",
-   "q": "Japan's licensed-unit count after September 2023. The chapter's 33 units are that date.",
-   "answered": false
-  },
-  {
-   "p": "P3",
-   "q": "India annual transmission circuit-kilometres.",
-   "answered": true
-  }
  ],
  "kscore": [
   {
@@ -953,5 +984,5 @@
    "url": "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf"
   }
  ],
- "built": "2026-12-23"
+ "built": "2026-12-24"
 }

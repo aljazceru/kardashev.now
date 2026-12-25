@@ -1,0 +1,22 @@
+{
+ "slug": "offshore-wind",
+ "kind": "kb",
+ "hub": "wind",
+ "type": "Deep dive",
+ "maturity": "production",
+ "title": "Offshore wind",
+ "dek": "Turbines at sea, fixed and floating, by country.",
+ "from": "offshore-wind",
+ "aliases": [
+  "floating wind",
+  "wind at sea"
+ ],
+ "origin": "research",
+ "source": "wiki/pages/offshore-wind.md",
+ "updated": "2026-12-22",
+ "sources": [
+  "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_DAT_RE_Statistics_2026.pdf",
+  "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Mar/IRENA_DAT_RE_Capacity_Highlights_2026.pdf"
+ ],
+ "html": "<p>The figures below are nameplate capacity at the end of each year and include floating turbines. Onshore wind.</p>\n<p>IRENA, Renewable Energy Statistics 2026, offshore wind energy, megawatts, end of calendar year. The March highlights say offshore was about 1.8% of total renewable power capacity and 7.1% of total wind capacity. The July book is the stock used here. (<a class=\"ext\" href=\"https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_DAT_RE_Statistics_2026.pdf\" target=\"_blank\" rel=\"noreferrer\">July PDF</a>)</p>\n<h2>The series</h2>\n<p>World offshore stock, megawatts: 14,377 (2016), 18,805, 23,560, 28,263, 34,340, 54,268, 62,542, 74,490, 82,760, 91,141 (2025).</p>\n<p>Derived 2025 addition: 8,381 MW. The onshore addition on the same book is 150,048 MW. The two derived additions sum to 158,429 MW. The wind-energy table's derived 2025 addition is 158,428 MW. The difference of one megawatt is rounding.</p>\n\n<h2>Countries</h2>\n<div class=\"table-wrap\"><table><thead><tr><th>Country or region</th><th>2025 stock, MW</th><th>2016 stock, MW</th><th>2025 addition, MW</th></tr></thead><tbody><tr><td>World</td><td>91,141</td><td>14,377</td><td>8,381</td></tr><tr><td>Asia</td><td>52,626</td><td>1,685</td><td>6,720</td></tr><tr><td>China</td><td>47,390</td><td>1,480</td><td>6,120</td></tr><tr><td>Europe</td><td>38,343</td><td>12,664</td><td>1,660</td></tr><tr><td>European Union</td><td>21,599</td><td>7,368</td><td>926</td></tr><tr><td>United Kingdom</td><td>16,650</td><td>5,293</td><td>734</td></tr><tr><td>Germany</td><td>9,733</td><td>4,152</td><td>518</td></tr><tr><td>Viet Nam</td><td>1,104</td><td>99</td><td>0</td></tr><tr><td>Japan</td><td>300</td><td>65</td><td>0</td></tr><tr><td>Korea, Republic of</td><td>246</td><td>41</td><td>0</td></tr><tr><td>United States</td><td>171</td><td>29</td><td>0</td></tr></tbody></table></div>\n<p>China is 6,120 MW of the 8,381 MW world addition, 73%. The United Kingdom remains the largest European stock and added 734 MW. The United States stock is 171 MW in both 2024 and 2025. Japan's 2025 cell is marked estimated. Viet Nam's offshore stock has printed 1,104 MW since 2023.</p>\n<p>China's onshore addition the same year was 113,240 MW.</p>\n<h2>Floating</h2>\n<p>The offshore table does not split fixed-bottom from floating. No operating floating megawatts were in the sources. A lease, a plan, and a supply-chain fund are not a stock. Floating remains not found as a megawatt series.</p>\n<h2>What this means for the growth rate</h2>\n<p>8,381 MW of nameplate is not 8,381 MW average. No capacity factor for that addition was in the statistics book. It is small next to onshore's 150,048 MW of nameplate and next to solar's 513,531 MW. It does not move the 1.4% total-energy rate.</p>\n<h2>What you and a company can do</h2>\n<p>Individual action: a marine or electrical trade on a crew that commissions an offshore turbine in China or the United Kingdom, where the 2025 additions were printed. Not a substitute for the nuclear series trades.</p>\n<p>Company-scale: the owner of China's 6,120 MW offshore addition, and the owner of the United Kingdom's 734 MW. Neither firm is named on the statistics table. Both are not found.</p>"
+}

@@ -12,7 +12,7 @@ items:
     source: "World Nuclear News"
     url: "https://www.world-nuclear-news.org/articles/edf-takes-epr2-programme-final-investment-decision"
   - date: 2026-12-11
-    text: "Energy Singularity in Shanghai says its HH70 tokamak held a plasma for 19,835 seconds, about five and a half hours. That passes a Japanese record from 2003. It is a company claim."
+    text: "Energy Singularity in Shanghai says its HH70 tokamak held a plasma for 19,835 seconds, about five and a half hours. That passes a Japanese record from 2003. It is a company claim, and no temperature was published."
     entry: fusion-survey
     source: "Xinhua"
     url: "https://english.news.cn/20261212/7450d8f990ea44b78e45c79c8464b478/c.html"
@@ -61,11 +61,6 @@ items:
     entry: series-financing
     source: "World Nuclear News"
     url: "https://www.world-nuclear-news.org/articles/first-criticality-for-indian-plant"
-  - date: 2026-11-26
-    text: "2026 year to date: 278 orbital launch attempts and 2,767 t of payload."
-    entry: launch-cadence
-    source: "Jonathan McDowell"
-    url: "https://planet4589.org/space/stats/out/tab1a.txt"
   - date: 2026-11-25
     text: "CGN poured first concrete for Taishan 3, an HPR1000, its fourth start of 2026 by the company's count."
     entry: series-financing
@@ -86,3 +81,403 @@ items:
     entry: space-industry-survey
     source: "SpaceX"
     url: "https://www.spacex.com/launches/starship-flight-15"
+  - date: 2026-11-17
+    text: "Bangladesh connected its first reactor, Rooppur 1, nine years after first concrete. That brings the number of countries with nuclear power on the grid to 32."
+    entry: nuclear-by-country
+    source: "World Nuclear Association"
+    url: "https://world-nuclear.org/information-library/country-profiles/countries-a-f/bangladesh"
+  - date: 2026-10-15
+    text: "Mochovce 4 in Slovakia joined the grid, almost 40 years after work on it began."
+    entry: fission-survey
+    source: "World Nuclear Association"
+    url: "https://world-nuclear.org/information-library/country-profiles/countries-o-s/slovakia"
+  - date: 2026-10-08
+    text: "Tianwan 7, a Russian-designed unit in China, joined the grid 5.4 years after first concrete."
+    entry: fission-survey
+    source: "World Nuclear Association"
+    url: "https://world-nuclear.org/information-library/country-profiles/countries-a-f/china-nuclear-power"
+  - date: 2026-05-29
+    text: "South Korea poured first concrete for Shin Hanul 4, a year after unit 3 at the same site."
+    entry: series-owners
+    source: "World Nuclear Association"
+    url: "https://world-nuclear.org/information-library/country-profiles/countries-o-s/south-korea"
+  - date: 2026-02-05
+    text: "Hungary poured first concrete for Paks II-1, a Russian-built and Russian-financed reactor. A new government has been reviewing the contracts since May."
+    entry: series-owners
+    source: "World Nuclear Association"
+    url: "https://world-nuclear.org/information-library/country-profiles/countries-g-n/hungary"
+  - date: 2026-08-01
+    text: "Changjiang 3 on the Chinese island of Hainan joined the grid 5.3 years after first concrete."
+    entry: fission-survey
+    source: "World Nuclear Association"
+    url: "https://world-nuclear.org/information-library/country-profiles/countries-a-f/china-nuclear-power"
+  - date: 2026-12-18
+    text: "The British government stopped the second phase of its grid queue reform, for connections after 2030, and will start it again. Offers already made in the first phase stand."
+    entry: interconnection-cycle-times
+    source: "UK government"
+    url: "https://www.gov.uk/government/publications/open-letter-on-connections-reform-gate-2-phase-2-reset/open-letter-on-connections-reform-gate-2-phase-2-reset"
+  - date: 2026-12-15
+    text: "The American regulator finished its environmental review for restarting the Duane Arnold reactor in Iowa, 615 MW, which Google will buy from. The restart could come in 2029."
+    entry: ai-and-compute
+    source: "American Nuclear Society"
+    url: "https://www.ans.org/news/2026-12-15/article-8666/nrc-revisits-north-anna-esp-issues-final-eafonsi-for-duane-arnold/"
+  - date: 2026-12-01
+    text: "Germany's first ready-first round for large grid customers ended with 54 offers for 23.4 GW, out of 346 applications for 156 GW."
+    entry: interconnection-cycle-times
+    source: "TransnetBW"
+    url: "https://www.transnetbw.de/_Resources/Persistent/0/8/1/4/0814ee1c1e3970443c2c1e5e2e1815dd08316f5d/20261130%20PM%20Abschluss%20Reifegradverfahren.pdf"
+  - date: 2026-11-30
+    text: "Palisades in Michigan, 805 MW, entered cold shutdown with its fuel loaded, a step before testing. It would be the first closed American reactor to restart."
+    entry: ai-and-compute
+    source: "World Nuclear News"
+    url: "https://world-nuclear-news.org/articles/palisades-enters-cold-shutdown-on-road-to-restart"
+  - date: 2026-12-17
+    text: "A citizens' committee in South Korea advised that nuclear make 30 to 50% of electricity in 2040 if demand reaches 750 TWh. The government's next plan is still being written."
+    entry: japan-and-korea
+    source: "Kyunghyang Shinmun"
+    url: "https://www.khan.co.kr/en/article/202612171114037"
+  - date: 2026-12-15
+    text: "China's power demand reached 1,453 GW, a winter record."
+    entry: china
+    source: "National Energy Administration"
+    url: "https://www.nea.gov.cn/20261218/b0c0efbfcb9245a3820666a96811d3c3/c.html"
+  - date: 2026-12-11
+    text: "China reported 51.27 GW of offshore wind at the end of October, more than half of the world total."
+    entry: china
+    source: "National Energy Administration"
+    url: "https://www.nea.gov.cn/20261211/c49732dc3120428c889580bd0ada2f92/c.html"
+  - date: 2026-12-10
+    text: "Kazakhstan's first nuclear plant: site work is planned for 2027, first concrete for 2029 and the first unit for 2034."
+    entry: russia-and-central-asia
+    source: "World Nuclear News"
+    url: "https://www.world-nuclear-news.org/articles/site-survey-work-99-completed-for-kazakhstans-nuclear-plant"
+  - date: 2026-12-09
+    text: "The Philippines published a plan for 68.9 GW of power plants and storage by 2032, from 35.3 GW in October 2026. It is a plan."
+    entry: southeast-asia
+    source: "Enerdata"
+    url: "https://www.enerdata.net/publications/daily-energy-news/philippines-plans-add-338-gw-capacity-over-2027-2032.html"
+  - date: 2026-11-30
+    text: "India reached 180.5 GW of solar and 569 GW of power plants in all."
+    entry: india
+    source: "Central Electricity Authority"
+    url: "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf"
+  - date: 2026-11-28
+    text: "Taiwan voted 62% to 38% to end its nuclear-free policy. The vote does not itself change the law or restart a reactor."
+    entry: japan-and-korea
+    source: "World Nuclear Association"
+    url: "https://world-nuclear.org/information-library/country-profiles/others/nuclear-power-in-taiwan"
+  - date: 2026-12-17
+    text: "The International Energy Agency expects the world to burn a record 8.9 billion tonnes of coal in 2026, 65 million more than in 2025, because the closure of the Strait of Hormuz made gas scarce."
+    entry: coal
+    source: "Down To Earth, on the IEA's Coal 2026"
+    url: "https://www.downtoearth.org.in/energy/west-asia-conflict-pushes-global-coal-demand-to-record-89-billion-tonnes-in-2026-iea"
+  - date: 2026-12-11
+    text: "The International Energy Agency says oil use fell by 2.7 million barrels a day in 2026. OPEC says it rose by 0.1 million."
+    entry: oil
+    source: "Oil & Gas Journal"
+    url: "https://www.ogj.com/general-interest/economics-markets/news/55424614/iea-cuts-2027-oil-supply-forecast-as-disruptions-intensify"
+  - date: 2026-12-08
+    text: "Airlines expect 3.2 million tonnes of sustainable jet fuel in 2027, about 1% of what they burn, up from 2.4 million in 2026."
+    entry: bioenergy
+    source: "IATA"
+    url: "https://www.iata.org/en/pressroom/2026-releases/12-08-saf-production-grow-below-potential-in-2027/"
+  - date: 2026-12-05
+    text: "Qatar says the first new gas-liquefying train of its North Field will start in the first half of 2027. Two older trains hit by missiles in March are to return in the second half of 2029."
+    entry: natural-gas
+    source: "Qatar News Agency"
+    url: "https://qna.org.qa/en/News-Area/News/2026-12/5/minister-of-state-for-energy-affairs-first-north-field-east-lng-train-will-begin-production-in-first-half-of-2027"
+  - date: 2026-09-30
+    text: "Stegra, which is building a hydrogen steelworks in northern Sweden, dismissed its chief executive and said it needs more money to finish."
+    entry: industry-and-materials
+    source: "GMK Center"
+    url: "https://gmk.center/en/news/stegra-requires-additional-funding-for-the-construction-of-a-green-plant/"
+  - date: 2026-12-08
+    text: "A battery site at Khavda in India reached 10.14 GWh. Its owner, Adani Green, claims to be the first company to run that much storage in one place."
+    entry: batteries
+    source: "TaiyangNews"
+    url: "https://taiyangnews.info/storage/adani-green-scales-khavda-battery-storage-over-10-gwh"
+  - date: 2026-12-01
+    text: "Battery packs rose in price for the second time since 2010, by 5% to $117 per kWh. Packs for grid storage rose 23% to $89."
+    entry: batteries
+    source: "BloombergNEF"
+    url: "https://about.bnef.com/insights/clean-transport/battery-pack-prices-rise-5-to-117-per-kilowatt-hour-as-storage-demand-and-policy-changes-push-up-costs-bloombergnef/"
+  - date: 2026-11-06
+    text: "The IEA expects 4,770 GW of new renewable power from 2026 to 2031, three quarters of it solar. China built about 55% less solar in the first nine months of 2026 than a year before."
+    entry: decade-of-solar-and-grid
+    source: "TaiyangNews"
+    url: "https://taiyangnews.info/markets/iea-renewables-2026-report"
+  - date: 2026-10-23
+    text: "On the eastern Australian grid, batteries supplied more of the evening peak than gas from July to September, 8.0% against 5.1%. It was the first quarter in which they did."
+    entry: batteries
+    source: "AEMO"
+    url: "https://www.aemo.com.au/-/media/files/major-publications/qed/2026/qed-q3-2026.pdf"
+  - date: 2026-07-14
+    text: "LONGi announced a solar cell of perovskite on silicon that converts 35.5% of sunlight, confirmed by the European Solar Test Installation."
+    entry: solar-cells
+    source: "LONGi"
+    url: "https://www.longi.com/en/news/crystalline-silicon-perovskite-tandem-solar-cell-new-world-efficiency-2026/"
+  - date: 2026-12-16
+    text: "Radiant's Kaleidos microreactor reached its first chain reaction at Idaho National Laboratory, the sixth reactor to do so under a US pilot programme. It has still to run at full power."
+    entry: small-reactors
+    source: "US Department of Energy"
+    url: "https://www.energy.gov/ne/articles/department-energys-office-nuclear-energy-celebrates-radiant-microreactor-achieving"
+  - date: 2026-12-09
+    text: "Romania's Nuclearelectrica dropped NuScale from its small reactor project at Doicești and is looking for another American design."
+    entry: small-reactors
+    source: "American Nuclear Society"
+    url: "https://www.ans.org/news/article-8658/nuclearelectrica-cuts-ties-with-nuscale-for-romanian-reactor-project/"
+  - date: 2026-10-22
+    text: "Finland granted Onkalo an operating licence. It is the first deep repository for spent fuel from power reactors to get one."
+    entry: safety-and-waste
+    source: "Nuclear Engineering International"
+    url: "https://www.neimagazine.com/news/finland-grants-posiva-repository-licence/"
+  - date: 2026-09-30
+    text: "The United States issued its first construction permit for a BWRX-300 small reactor, at Clinch River in Tennessee. No start date has been announced."
+    entry: small-reactors
+    source: "World Nuclear News"
+    url: "https://world-nuclear-news.org/articles/first-construction-permit-issued-for-bwrx300-smr-in-us"
+  - date: 2026-06-26
+    text: "First concrete was poured for Darlington 1 in Ontario, the first small power reactor under construction in North America or Europe. In November its owner said it will miss its October 2030 date and its C$7.7 billion budget."
+    entry: small-reactors
+    source: "World Nuclear News"
+    url: "https://world-nuclear-news.org/articles/opg-to-revise-timeline-and-cost-of-first-smr-unit"
+  - date: 2026-04-06
+    text: "India's 500 MW prototype fast breeder reactor at Kalpakkam reached its first chain reaction, 22 years after construction began."
+    entry: advanced-reactors
+    source: "Department of Atomic Energy, India"
+    url: "https://dae.gov.in/prototype-fast-breeder-reactor-at-kalpakkam-tamil-nadu-attains-first-criticality"
+  - date: 2026-12-16
+    text: "A radio source was reported beside Dyson sphere candidate D, consistent with a galaxy behind the star. Its author counts one of the seven candidates of 2024 as still viable."
+    entry: kardashev-types
+    source: "Rodríguez, arXiv"
+    url: "https://arxiv.org/abs/2612.25796"
+  - date: 2026-09-14
+    text: "The IAEA raised its nuclear projections for the sixth year running. The high case now reaches 1,045 GW in 2050 and 1,284 GW in 2060, from 377 GW at the end of 2025. It is a scenario."
+    entry: critical-path
+    source: "World Nuclear News"
+    url: "https://world-nuclear-news.org/articles/iaeas-projections-suggest-there-could-be-1000-smrs-by-2060"
+  - date: 2026-07-10
+    text: "The James Webb telescope looked at two Dyson sphere candidates. In both, the extra heat comes from a galaxy in the background."
+    entry: kardashev-types
+    source: "Zackrisson and others, arXiv"
+    url: "https://arxiv.org/abs/2607.09460"
+  - date: 2026-06-01
+    text: "Traces of fire in Wonderwerk Cave, South Africa, were dated to between 1.07 and 1.79 million years ago."
+    entry: history-of-energy
+    source: "PLOS One"
+    url: "https://doi.org/10.1371/journal.pone.0347480"
+  - date: 2026-11-26
+    text: "Jordan secured more than $6 billion for the Aqaba-Amman project, a desalination plant and a 438 km pipeline meant to supply about 40% of the country's municipal water. Financed, not yet built."
+    entry: desalination
+    source: "IFC"
+    url: "https://www.ifc.org/en/pressroom/2026/global-financing-coalition-finances-a-water-project-worth-over-6-billion-to-transf1"
+  - date: 2026-11-11
+    text: "Occidental said its Stratos plant in Texas has captured just over 2,000 tonnes of CO₂ from the air during commissioning, with full start-up planned around the end of the year. Company claim."
+    entry: air-capture
+    source: "Occidental, third-quarter call"
+    url: "https://www.tradingkey.com/news/transcripts/262300236-"
+  - date: 2026-09-10
+    text: "Climeworks said its Mammoth plant in Iceland removed 675 tonnes of CO₂ in the first half of 2026, almost six times as much as a year before. The design is 36,000 tonnes a year. Company claim."
+    entry: air-capture
+    source: "Bloomberg, via Energy Connects"
+    url: "https://www.energyconnects.com/news/renewables/2026/september/carbon-removal-pioneer-climeworks-increases-co2-capture-sixfold/"
+  - date: 2026-06-24
+    text: "The yearly UN count found 655 million people without electricity in 2024, only 11.5 million fewer than the year before."
+    entry: energy-access
+    source: "IRENA and partners"
+    url: "https://www.irena.org/News/pressreleases/2026/Jun/655-million-people-living-without-electricity-underscore-need-to-deliver-universal-energy-access"
+  - date: 2026-12-22
+    text: "PJM, the grid operator for 67 million Americans, ended its auction for 2029-30 with 16.3 GW less capacity than it needs. It says demand is growing twice as fast as plants and lines can be built."
+    entry: north-america
+    source: "PJM Interconnection"
+    url: "https://www.pjm.com/-/media/DotCom/about-pjm/newsroom/2026-releases/20261222-pjm-capacity-auction-underscores-urgent-need-for-new-electricity-supply.pdf"
+  - date: 2026-12-17
+    text: "Unit 2 of South Africa's Koeberg plant came back after work to extend its life. It is the only nuclear power station running in Africa."
+    entry: africa
+    source: "SAnews"
+    url: "https://www.sanews.gov.za/node/86409"
+  - date: 2026-12-04
+    text: "Brazil finished its first auctions for grid batteries. They awarded almost 3 GW in 93 projects, on average 53.5% below the ceiling price."
+    entry: latin-america
+    source: "Energía Estratégica"
+    url: "https://www.energiaestrategica.com/energiaestrategica/pt/notes/fiebre-por-las-baterias-en-brasil-adjudico-otros-824-mw-y-rozo-los-3-gw-en-el-estreno-de-sus-subastas-bess"
+  - date: 2026-11-30
+    text: "South Africa passed 560 days without load shedding, the planned blackouts that had marked the country for years."
+    entry: africa
+    source: "SAnews"
+    url: "https://www.sanews.gov.za/node/85997"
+  - date: 2026-12-16
+    text: "TAE Technologies and Trump Media closed their merger. TAE says its first fusion plant, 50 MW, will run in 2031. That is a company claim."
+    entry: fusion-companies
+    source: "Trump Media and TAE, company release"
+    url: "https://finviz.com/news/434416/trump-media-technology-group-and-tae-technologies-close-merger"
+  - date: 2026-12-02
+    text: "The European Commission adopted its first fusion strategy. It wants a magnetic pilot plant and an ignition-grade laser running in the early 2030s, with sites chosen by the end of 2027."
+    entry: fusion-programmes
+    source: "European Commission"
+    url: "https://data.consilium.europa.eu/doc/document/ST-16825-2026-INIT/en/pdf"
+  - date: 2026-12-01
+    text: "ITER in France has installed the seventh of nine sections of its reactor ring, about six months ahead of its 2024 schedule."
+    entry: fusion-programmes
+    source: "Nuclear Engineering International"
+    url: "https://www.neimagazine.com/news/iter-installs-seventh-tokamak-module/"
+  - date: 2026-11-23
+    text: "The vessel of JT-60SA in Japan is closed after two years of upgrades. New plasma is expected in early 2027."
+    entry: fusion-programmes
+    source: "Fusion for Energy"
+    url: "https://fusionforenergy.europa.eu/news/jt60sa-vacuum-pumping-commissioning-upgrades"
+  - date: 2026-10-18
+    text: "The National Ignition Facility reached ignition for the 12th time. The shot gave 2.2 MJ. The record is 8.6 MJ, from April 2025."
+    entry: inertial-fusion
+    source: "Lawrence Livermore National Laboratory"
+    url: "https://lmf.llnl.gov/science/achieving-fusion-ignition"
+  - date: 2026-10-08
+    text: "General Fusion and Britain's atomic energy authority reported plasma electrons at about 12.6 million degrees in the LM26 machine in Canada."
+    entry: fusion-companies
+    source: "UK Atomic Energy Authority"
+    url: "https://www.gov.uk/government/news/ukaea-general-fusion-announce-magnetised-target-fusion-milestone"
+  - date: 2026-09-15
+    text: "ENN broke ground on Helong-2 in Langfang, China, a machine meant to make electricity from hydrogen and boron in 2030. The date is a company claim."
+    entry: fusion-companies
+    source: "World Nuclear News"
+    url: "https://world-nuclear-news.org/articles/china-begins-building-hydrogen-boron-fusion-device"
+  - date: 2026-12-23
+    text: "By 23 December the world had made 304 orbital launch attempts in 2026, and 297 reached orbit. The 2025 record is 329."
+    entry: launch-cadence
+    source: "Jonathan McDowell"
+    url: "https://planet4589.org/space/stats/out/tab1a.txt"
+  - date: 2026-12-22
+    text: "Starship Flight 16 brought both of its stages back to the launch tower, the first time any orbital rocket was recovered complete, by the company's account. It released 24 Starlink satellites."
+    entry: space-industry-survey
+    source: "SpaceX"
+    url: "https://www.spacex.com/launches/starship-flight-16"
+  - date: 2026-11-24
+    text: "NASA asked industry for a 20-kilowatt lunar reactor, ready for launch in December 2030. The 2025 directive had asked for 100 kilowatts."
+    entry: power-in-space
+    source: "American Nuclear Society"
+    url: "https://www.ans.org/news/2026-11-24/article-8617/nasa-solicits-lunar-reactor-proposals/"
+  - date: 2026-11-18
+    text: "Voyager 1 became the first craft to be one light-day from Earth, 25.9 billion kilometres, after 49 years of flight."
+    entry: starflight
+    source: "NASA"
+    url: "https://science.nasa.gov/mission/voyager/voyager-1/"
+  - date: 2026-11-05
+    text: "Astronauts installed the last of eight new solar arrays on the International Space Station. It can now make about 215 kilowatts in sunlight."
+    entry: power-in-space
+    source: "NASA"
+    url: "https://www.nasa.gov/blogs/spacestation/2026/11/05/spacewalkers-install-final-roll-out-solar-array/"
+  - date: 2026-10-01
+    text: "Reason-1, built to send laser power from orbit to the ground, was launched together with Protostar, which is to beam power to another satellite. No result had been published by 24 December."
+    entry: beamed-power
+    source: "Cowboy Space"
+    url: "https://offshoresource.com/business-wire/cowboy-space-launches-reason-1-to-demonstrate-first-laser-power-beaming-from-orbit-to-earth/"
+  - date: 2026-10-01
+    text: "Google launched its first test satellite for computing in orbit, with four of its own AI chips on board."
+    entry: power-in-space
+    source: "Google"
+    url: "https://blog.google/innovation-and-ai/models-and-research/google-research/project-suncatcher-prototype/"
+  - date: 2026-08-23
+    text: "China called off the launch of Chang'e 7, which is to look for ice at the Moon's south pole, a day before it was due. The next chance is in 2027."
+    entry: space-resources
+    source: "The Next Web"
+    url: "https://thenextweb.com/news/change-7-moon-launch-called-off-typhoon-2027"
+  - date: 2026-08-19
+    text: "LandSpace's Zhuque-3 reached orbit and landed its booster in the Gansu desert, the first private Chinese company to do so."
+    entry: launch-cadence
+    source: "Space.com"
+    url: "https://www.space.com/space-exploration/launches-spacecraft/touchdown-private-chinese-rocket-aces-landing-on-2nd-ever-flight"
+  - date: 2026-07-10
+    text: "China recovered an orbital booster for the first time: the state-built Long March 10B came down into a net on a ship."
+    entry: launch-cadence
+    source: "China Daily"
+    url: "https://global.chinadaily.com.cn/a/202607/10/WS6a507465a310986e2b464988_2.html"
+  - date: 2026-12-14
+    text: "Satellites saw heat at 11 of the 12 gas-liquefying trains that Qatar can still run, nine months after the war stopped them. About two cargoes a day leave, against three before."
+    entry: trajectory-risks
+    source: "Egypt Oil & Gas"
+    url: "https://egyptoil-gas.com/news/qatar-restarts-most-operational-lng-trains-at-ras-laffan-amid-rising-shipments/"
+  - date: 2026-11-30
+    text: "DR Congo, which mines about three quarters of the world's cobalt, stopped exports for four months and capped 2027 at 65,250 tonnes."
+    entry: critical-materials
+    source: "Benchmark Mineral Intelligence"
+    url: "https://source.benchmarkminerals.com/article/drc-announces-new-four-month-cobalt-export-ban"
+  - date: 2026-11-09
+    text: "China extended the pause on its wider rare-earth export controls to 10 January 2027. The licences on seven rare earths since April 2025 stay in force."
+    entry: critical-materials
+    source: "Shanghai Metals Market"
+    url: "https://news.metal.com/newscontent/CNTOCBN4QTSC2L3BEOVBYILPAZVOOIHVV6INVPY-china-extends-suspension-of-additional-rare-earth-export-controls-until-january-2027"
+  - date: 2026-10-18
+    text: "Shanghai Superconductor showed a single 3 km piece of superconducting tape, about three times the usual length. It can make 4,000 km a year and plans 20,000 by 2029. Company figures."
+    entry: hts-conductors-and-magnets
+    source: "Eastmoney"
+    url: "https://finance.eastmoney.com/a/202610183899193715.html"
+  - date: 2026-10-16
+    text: "China proposed export licences for the machines that make solar cells. If adopted, up to 87% of the polysilicon capacity planned outside China would depend on them."
+    entry: critical-materials
+    source: "Rhodium Group"
+    url: "https://rhg.com/wp-content/uploads/2026/12/Proposed-Solar-Controls-Show-How-Beijing-Plans-to-Curb-De-risking.pdf"
+  - date: 2026-09-03
+    text: "An AI controller on the DIII-D fusion machine in San Diego saw a plasma instability coming 200 milliseconds ahead and avoided it."
+    entry: ai-for-design
+    source: "Princeton, via ScienceDaily"
+    url: "https://sciencedaily.com/releases/2026/09/260903064215.htm"
+  - date: 2026-08-17
+    text: "China refused an estimated 360 TWh of wind and solar power in the first half of 2026, 26% of the total, by an outside study. The official shares are 8.6% and 9.1%."
+    entry: storage-as-generation-unlock
+    source: "Reuters, in The Star"
+    url: "https://www.thestar.com.my/business/business-news/2026/08/17/china-leads-wave-of-clean-power-wastage-as-grids-globally-hit-limits"
+  - date: 2026-05-28
+    text: "The International Energy Agency put energy investment in 2026 at $3.4 trillion, up 5%. Grids get about $550 billion, more than oil supply."
+    entry: energy-investment
+    source: "Mercom, on the IEA report"
+    url: "https://mercomindia.com/global-energy-investment-hits-3-4-trillion-as-security-concerns-reshape-spending"
+  - date: 2026-03-20
+    text: "The final report on the blackout of Spain and Portugal in April 2025 found a chain of oscillations, weak voltage control and tripping generators, the first of its kind."
+    entry: trajectory-risks
+    source: "ENTSO-E"
+    url: "https://www.entsoe.eu/publications/blackout/28-april-2025-iberian-blackout/"
+  - date: 2026-12-15
+    text: "The International Energy Agency counts 78.2 million energy workers in 2025, up 1.3 million, nearly all of the rise in electricity."
+    entry: energy-jobs
+    source: "World Nuclear News"
+    url: "https://world-nuclear-news.org/articles/nuclear-employment-saw-strong-growth-in-2025-says-iea"
+  - date: 2026-10-29
+    text: "Solar robots from the US firm Maximo pass 300,000 paid construction tasks, by the company’s count."
+    entry: construction-robotics
+    source: "RoboticsTomorrow"
+    url: "https://www.roboticstomorrow.com/news/2026/10/29/maximo-robotics-surpasses-300000-construction-tasks-with-physical-ai-in-utility-scale-solar/27317/"
+  - date: 2026-09-07
+    text: "At China’s Lufeng nuclear site an automatic shop welds small pipe with four welders where twelve worked before, its contractor says."
+    entry: construction-robotics
+    source: "China Daily"
+    url: "https://www.chinadailyhk.com/hk/article/639147"
+  - date: 2026-12-21
+    text: "Kenya's oldest geothermal plant, Olkaria I, is back on the grid after three years of rebuilding, with 63 MW where it used to have 45 MW."
+    entry: geothermal
+    source: "ThinkGeoEnergy"
+    url: "https://www.thinkgeoenergy.com/kengen-puts-rehabilitated-olkaria-i-geothermal-power-plan-in-kenya-online/"
+  - date: 2026-12-17
+    text: "Hornsea 3 in the British North Sea sent its first power ashore. With 2.9 GW it will be the largest wind farm at sea."
+    entry: offshore-wind
+    source: "Enerdata, from Ørsted"
+    url: "https://www.enerdata.net/publications/daily-energy-news/orsted-achieves-first-power-29-gw-hornsea-3-offshore-wind-project-uk.html"
+  - date: 2026-11-12
+    text: "Tajikistan set September 2027 for the third unit of the Rogun dam and 2031 for the rest. The plant is designed for 3,780 MW, and two units already run."
+    entry: remaining-large-hydro
+    source: "Interfax"
+    url: "https://interfax.com/newsroom/top-stories/119898/"
+  - date: 2026-10-29
+    text: "China had 700 GW of wind power at the end of September, a fifth more than a year before."
+    entry: onshore-wind
+    source: "Xinhua"
+    url: "https://www.news.cn/energy/20261029/0c9752ededf24d36862b4e217a626c6e/c.html"
+  - date: 2026-10-07
+    text: "Floating wind turbines reached 382 MW worldwide, up from 277 MW a year before. Norway, France, Britain and China have 87% of it."
+    entry: offshore-wind
+    source: "RenewableUK, in Energy Global"
+    url: "https://www.energyglobal.com/wind/07102026/new-renewableuk-report-shows-38-increase-in-global-operational-floating-offshore-wind-capacity/"
+  - date: 2026-09-30
+    text: "The first 33 MW of Cape Station in Utah went into commercial operation, by the company's account. It is the first plant of that size to make power from rock cracked on purpose."
+    entry: next-generation-geothermal
+    source: "Fervo Energy"
+    url: "https://fervoenergy.com/fervo-energy-declares-commercial-operation-at-cape-station-ahead-of-schedule-leading-the-race-for-next-generation-geothermal-energy/"

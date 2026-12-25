@@ -7,9 +7,8 @@ Stdlib only. Point it at a checkout of the research repository:
   KARDASHEV_RESEARCH=../kardashev-research python3 build.py
 
 What is generated (do not hand-edit in data.json):
-  questions  open questions by priority, struck ones marked answered
   kscore     rows of the table in wiki/pages/k-score.md
-What is curated: everything in content.json.
+What is curated: everything in content.json. The open questions are in content/questions.yml.
 """
 import argparse
 import json
@@ -22,45 +21,6 @@ from pathlib import Path
 SITE = Path(__file__).resolve().parent
 WIKI = None  # set in main() from --research
 K_SOURCE = "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf"
-MD_LINK = re.compile(r"\[([^\]]+)\]\([^)]+\)")
-
-
-def plain(text):
-    """Strip markdown links, bold and code marks to plain text."""
-    text = MD_LINK.sub(r"\1", text)
-    return re.sub(r"[*`]", "", text).strip()
-
-
-QUESTION_REWORD = [
-    (r"^Grid careers pages that did not return: ([^.]+)\.(.*)$",
-     r"Where are the grid careers pages for \1?\2"),
-    (r"^Lunar and asteroid ISRU: mass actually extracted in situ\.",
-     "How much mass has been extracted in place on the Moon or an asteroid?"),
-    (r"^Institutional cycle times, interconnection half\.",
-     "How long does a grid connection take, from request to operation?"),
-    (r"^Launch licensing cycle time\.", "How long does a launch licence take?"),
-    (r"\s+unofficial\.", "."),
-]
-
-
-def read_questions():
-    out, prio = [], None
-    for line in (WIKI / "open-questions.md").read_text().splitlines():
-        if line.startswith("## "):
-            prio = line[3:].strip()
-        elif line.startswith("- ") and prio:
-            text = line[2:]
-            answered = text.startswith("~~")
-            q = re.sub(r"~~(.*?)~~.*", r"\1", text) if answered else text
-            q = plain(q)
-            # Internal scheduling notes are not public questions.
-            if re.search(r"research[- ]order|\boperator\b", q, re.I):
-                continue
-            # Public wording for questions phrased as research-process notes.
-            for pat, rep in QUESTION_REWORD:
-                q = re.sub(pat, rep, q)
-            out.append({"p": prio, "q": q, "answered": answered})
-    return out
 
 
 def read_kscore():
@@ -88,16 +48,16 @@ def main():
                     help="path to a checkout of the research repository")
     research = Path(ap.parse_args().research).expanduser().resolve()
     WIKI = research / "wiki"
-    if not (WIKI / "open-questions.md").exists():
+    if not (WIKI / "pages" / "k-score.md").exists():
         sys.exit(f"no research wiki at {WIKI}; pass --research PATH")
     data = json.loads((SITE / "content.json").read_text())
     data.pop("_note", None)
-    data.update(questions=read_questions(), kscore=read_kscore(), built=date.today().isoformat())
+    data.update(kscore=read_kscore(), built=date.today().isoformat())
     if data["kscore"]:
         latest = data["kscore"][-1]
         data["headline"].update(tw=round(latest["tw"], 2), k=latest["k"], year=int(latest["year"]))
     (SITE / "data.json").write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
-    print(f"data.json: {len(data['questions'])} questions, {len(data['kscore'])} K rows", file=sys.stderr)
+    print(f"data.json: {len(data['kscore'])} K rows", file=sys.stderr)
 
 
 if __name__ == "__main__":

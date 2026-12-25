@@ -170,7 +170,7 @@ fixes:
     replace: "3. Nuclear: the gap is who pours concrete"
   - slug: "*"
     find: "What is not a hole"
-    replace: "What is not a gap"
+    replace: "What makes little difference"
   - slug: "*"
     find: '/\bnot a change in the order of priorities\b/g'
     replace: "not a change in what matters most"
@@ -199,9 +199,6 @@ fixes:
     find: '/\bthe ~2e13 W operator baseline\b/g'
     replace: "the rough ~2e13 W baseline"
 
-  - slug: approaches
-    find: "a retail cheque is adds little"
-    replace: "a retail cheque adds little"
   - slug: "*"
     find: '/\s*method-caveat-on-baseline/g'
     replace: ""
@@ -393,9 +390,6 @@ fixes:
   - slug: "hts-conductors-and-magnets"
     find: "Same caveat as 2019:"
     replace: "The same caveat as in 2019 applies:"
-  - slug: "approaches"
-    find: "ship kilometres, do not pitch as 2026 watts"
-    replace: "ships kilometres; not 2026 watts"
   - slug: "*"
     find: "Charter-metric K remains unverified."
     replace: ""
@@ -484,3 +478,1613 @@ fixes:
   - slug: "space-solar-survey"
     find: "Company primary page could not be loaded."
     replace: "The company's own page could not be checked."
+
+  # ---- checked against the sources on 24 Dec 2026: fission-build ----
+  # Pakistan connected four Chinese-built units between 2016 and 2022 (WNISR 2026 table 2), so Barakah is not the only one. India poured Kaiga 5 and 6 in March 2026 (WNA India).
+  - slug: series-owners
+    find: "The only finished series outside China and Russia in the sources is Barakah, and it is finished. None of the open programmes has poured."
+    replace: "Two series have been finished outside China and Russia in recent years: the four Korean units at Barakah in the Emirates, and the Chinese-built units in Pakistan. Of the open programmes below, only India has poured first concrete so far."
+  # Stale: first concrete at Kaiga on 1 March 2026.
+  - slug: series-owners
+    find: "No first-concrete date is on that source. Not poured. A sanction is not a units-per-year cadence."
+    replace: "The next two units of that 700 MW design, Kaiga 5 and 6, had their first concrete poured in March 2026. (<a class=\"ext\" href=\"https://world-nuclear.org/information-library/country-profiles/countries-g-n/india\" target=\"_blank\" rel=\"noreferrer\">WNA India</a>)"
+  # Stale, as above.
+  - slug: series-owners
+    find: "India has a 2017 sanction for ten 700 MW units and no pour on that source."
+    replace: "India has a 2017 sanction for ten 700 MW units and poured two units of that design in March 2026."
+  # Wrong: many identical units are being built (WNA, 22 Dec 2026).
+  - slug: series-owners
+    find: "That pour is not open."
+    replace: "Large units are being built now at Hinkley Point C, Shin Hanul, Kaiga, Akkuyu and El Dabaa. (<a class=\"ext\" href=\"https://world-nuclear.org/information-library/current-and-future-generation/plans-for-new-reactors-worldwide\" target=\"_blank\" rel=\"noreferrer\">WNA list</a>)"
+  # Stale since 17 November 2026 (WNA Bangladesh).
+  - slug: series-financing
+    find: "Russia finances exports that are still at zero watts."
+    replace: "Russia finances exports, and the first plant built on its loan in Bangladesh, Rooppur 1, joined the grid on 17 November 2026."
+  # EIA counts from site work. The usual definition of a construction start is first concrete, 2 March and 19 November 2013.
+  - slug: series-financing
+    find: "Construction of the two new reactors began in 2009."
+    replace: "Work on the site began in 2009, and first concrete for the two reactors was poured in March and November 2013 (<a class=\"ext\" href=\"https://world-nuclear.org/information-library/country-profiles/countries-t-z/usa-nuclear-power\" target=\"_blank\" rel=\"noreferrer\">WNA USA</a>)."
+  # Unreadable sentence.
+  - slug: series-financing
+    find: "Japan and Latin America were not published. No series price is stated for either."
+    replace: "No series price has been published for Japan or Latin America."
+  # Contradicted by WNN, 11 December 2026: decision taken, construction expected in 2029.
+  - slug: series-financing
+    find: "France's €72.8 billion is a forecast whose first concrete is still expected in 2027, and whose board decision was not reported as taken on 8 December 2026. That sentence is not &quot;Europe has no series financing.&quot;"
+    replace: "France's €72.8 billion is the forecast behind the decision EDF's board took on 11 December 2026, with construction expected to start in 2029."
+  # Rooppur was left out and is connected.
+  - slug: series-financing
+    find: "Russian export finance is what has put concrete in the ground at Akkuyu and El Dabaa. Neither has a meter."
+    replace: "Russian export finance is what has put concrete in the ground at Rooppur, Akkuyu and El Dabaa. Rooppur 1 now delivers power. The other two plants are still being built."
+  # Hungary was missing.
+  - slug: series-financing
+    find: "What is still missing in Europe is a published first-concrete date for that second unit, not the absence of a European owner."
+    replace: "Hungary poured first concrete for a Russian-financed unit, Paks II-1, on 5 February 2026 (<a class=\"ext\" href=\"https://world-nuclear.org/information-library/country-profiles/countries-g-n/hungary\" target=\"_blank\" rel=\"noreferrer\">WNA Hungary</a>). Sizewell C has not published a first-concrete date."
+  # Cut-off sentence.
+  - slug: series-financing
+    find: "<p>5 billion announcement as a plant, or buying a letter of intent.</p>"
+    replace: ""
+  # Empty paragraph.
+  - slug: series-financing
+    find: "<p></p>"
+    replace: ""
+  # Stray line.
+  - slug: series-financing
+    find: "<p>Poland. See Poland below.</p>"
+    replace: ""
+  # Unclear wording.
+  - slug: series-financing
+    find: "show who finances a series. Neither has a meter."
+    replace: "show who finances a series. Neither plant produces power yet."
+  # Clearer.
+  - slug: licensing-cycle-times
+    find: "That interval is a stopped clock, not a review."
+    replace: "That interval was a political stop, with no review going on."
+  # Stale (WNA South Korea).
+  - slug: licensing-cycle-times
+    find: "A permit is not first concrete."
+    replace: "First concrete followed on 20 May 2025 for unit 3 and on 29 May 2026 for unit 4."
+  # Stale.
+  - slug: licensing-cycle-times
+    find: "A permission to pour is not a recorded pour."
+    replace: "First concrete for unit 1 was poured on 16 January 2026. (<a class=\"ext\" href=\"https://world-nuclear.org/information-library/country-profiles/countries-a-f/china-nuclear-power\" target=\"_blank\" rel=\"noreferrer\">WNA China</a>)"
+  # Stale.
+  - slug: licensing-cycle-times
+    find: "and that Rajasthan units 7 and 8 are under commissioning."
+    replace: "and that Rajasthan units 7 and 8 were being commissioned. Unit 7 had joined the grid in March 2025, and unit 8 reached its first chain reaction on 30 November 2026 (<a class=\"ext\" href=\"https://www.world-nuclear-news.org/articles/first-criticality-for-indian-plant\" target=\"_blank\" rel=\"noreferrer\">WNN</a>)."
+  # Stale.
+  - slug: licensing-cycle-times
+    find: "Tennessee Valley Authority Clinch River: 17 months, in progress."
+    replace: "Tennessee Valley Authority Clinch River: 17 months, in progress. Both permits have since been issued, Clinch River in September 2026 and Long Mott in November 2026 (<a class=\"ext\" href=\"https://world-nuclear.org/information-library/country-profiles/countries-t-z/usa-nuclear-power\" target=\"_blank\" rel=\"noreferrer\">WNA USA</a>)."
+  # Wrong since May 2025.
+  - slug: licensing-cycle-times
+    find: "In these sources that pour is not recorded: KHNP holds the Shin Hanul 3 and 4 permit; Sizewell C Ltd holds a site licence and still needs permission to start nuclear-related construction; CNNC Sueneng holds the Xuwei licences; ASHVINI holds an excavation consent."
+    replace: "Two of the owners above have done so. KHNP poured Shin Hanul 3 in May 2025 and unit 4 in May 2026, and CNNC poured Xuwei 1 in January 2026. Sizewell C Ltd holds a site licence and still needs permission to start nuclear-related construction. ASHVINI holds an excavation consent."
+  # Decision existed.
+  - slug: life-extension-and-uprates
+    find: "It does not give a grant."
+    replace: "The extension was approved in September 2021, to the end of July 2041 (<a class=\"ext\" href=\"https://www.nucnet.org/news/country-s-oldest-commercial-reactor-gets-licence-extension-to-2041-9-2-2021\" target=\"_blank\" rel=\"noreferrer\">NucNet</a>)."
+  # Stale.
+  - slug: life-extension-and-uprates
+    find: "Unit-2 was in an advanced stage and expected to connect shortly."
+    replace: "Unit-2 was in an advanced stage, and the regulator cleared it to restart in May 2026 (<a class=\"ext\" href=\"https://world-nuclear.org/information-library/country-profiles/countries-g-n/india\" target=\"_blank\" rel=\"noreferrer\">WNA India</a>)."
+  # Fleet count out of date.
+  - slug: life-extension-and-uprates
+    find: "Fifty-six reactors on 18 sites, 61.4 GW(e), designed for 40 years."
+    replace: "Fifty-six reactors on 18 sites, 61.4 GW(e), when the chapter was written, designed for 40 years. With Flamanville 3, connected in December 2024, there are 57 and 63 GW."
+  # Law changed in June 2025.
+  - slug: life-extension-and-uprates
+    find: "Law: up to 40 years, with one extension, to a total of 60."
+    replace: "Law: up to 40 years, with one extension, to a total of 60. Since June 2025, years spent offline for reasons the operator could not foresee no longer count towards the 60 (<a class=\"ext\" href=\"https://world-nuclear.org/information-library/country-profiles/countries-g-n/japan-nuclear-power\" target=\"_blank\" rel=\"noreferrer\">WNA Japan</a>)."
+  # Decisions since taken.
+  - slug: life-extension-and-uprates
+    find: "That is the chapter's reading of policy, not a granted licence for each unit."
+    replace: "Licences are granted unit by unit: Kori 2 in November 2025, to 2033, and Kori 3 and 4 in October 2026, to 2034 and 2035 (<a class=\"ext\" href=\"https://world-nuclear.org/information-library/country-profiles/countries-o-s/south-korea\" target=\"_blank\" rel=\"noreferrer\">WNA South Korea</a>)."
+  # Reversed or completed since the IAEA chapter.
+  - slug: life-extension-and-uprates
+    find: "the chapter says Pickering A and the four Pickering B units are slated to be decommissioned. Darlington's four units were being refurbished in sequence, with one back in service at the time of writing."
+    replace: "the last two running Pickering A units closed in late 2024. The four Pickering B units were going to close too, until Ontario approved their rebuilding in November 2025 for C$26.8 billion. All four Darlington units are back in service, the last since March 2026 (<a class=\"ext\" href=\"https://world-nuclear.org/information-library/country-profiles/countries-a-f/canada-nuclear-power\" target=\"_blank\" rel=\"noreferrer\">WNA Canada</a>)."
+  # 507/420 = 1.207; the IAEA percentage does not match its own megawatts.
+  - slug: life-extension-and-uprates
+    find: "Fortum's two Loviisa units were uprated 18%, from 420 MW(e) net to 507 MW(e) net."
+    replace: "Fortum's two Loviisa units were uprated from 420 MW(e) net to 507 MW(e) net, which is 21% more (derived; the IAEA text says 18%)."
+  # NRC table, 22 December 2026.
+  - slug: life-extension-and-uprates
+    find: "That is 23 units."
+    replace: "That was 23 units. Hatch 1 and 2 followed on 11 June 2026, which makes 25."
+  # NRC table, 22 December 2026.
+  - slug: life-extension-and-uprates
+    find: "Hatch 1 and 2 and Nine Mile Point 1 were under review. Cooper had been received and was in acceptance review."
+    replace: "On 22 December 2026 Nine Mile Point 1, Cooper, Ginna, Brunswick 1 and 2 and Prairie Island 1 and 2 were under review."
+  # Decision existed.
+  - slug: life-extension-and-uprates
+    find: "the operator intended another 20 years. The chapter does not give the later decision."
+    replace: "the operator intended another 20 years, and the regulator granted them in November 2024, to 2044 (<a class=\"ext\" href=\"https://world-nuclear-news.org/articles/brazils-angra-1-authorised-for-20-year-extension\" target=\"_blank\" rel=\"noreferrer\">WNN</a>)."
+  # Decision existed.
+  - slug: life-extension-and-uprates
+    find: "The chapter does not give the regulator's decision."
+    replace: "The regulator granted it in July 2024 for unit 1, to July 2044, and in November 2025 for unit 2, to November 2045 (<a class=\"ext\" href=\"https://world-nuclear.org/information-library/country-profiles/countries-o-s/south-africa\" target=\"_blank\" rel=\"noreferrer\">WNA South Africa</a>)."
+  # Refers to the research shelf.
+  - slug: life-extension-and-uprates
+    find: "No audited world total of uprate megawatts is in the 2026 IAEA books published here."
+    replace: "No audited world total of uprate megawatts has been published."
+  # Vogtle 3 and 4 and V.C. Summer 2 and 3 were ordered and started in 2013 (WNA USA).
+  - slug: factory-and-crew
+    find: "Those units were not ordered."
+    replace: "Only four of them were started, and two of those were finished, at Vogtle in Georgia."
+  # The IAEA total excludes Ukraine, about 51 TWh.
+  - slug: fission-survey
+    find: "recorded 377.1 GW(e) operational in 413 reactors across 31 Member States, which produced 2635.3 TWh in 2025, only"
+    replace: "recorded 377.1 GW(e) operational in 413 reactors across 31 Member States, which produced 2635.3 TWh in 2025 (Ukraine did not report and is left out), only"
+  # TWh a year divided by 8.766, the site rule.
+  - slug: fission-survey
+    find: "2635.3 TWh is 300.8 GW average"
+    replace: "2635.3 TWh is 300.6 GW average"
+  # Table 16 of RDS-2/46 lists seven closures of 2,823 MWe in all.
+  - slug: fission-survey
+    find: "Net watts added in 2025 were about +56 MWe."
+    replace: "Net watts added in 2025 were about +133 MWe by the IAEA's own list of closures (2,823 MWe), or +56 MWe with its rounded 2.9 GW(e)."
+  # The cited page no longer carries the 2020 IEA/NEA range.
+  - slug: fission-survey
+    find: "China overnight $2500/kWe (IEA/NEA 2020)"
+    replace: "China overnight $1,670 to $2,580/kWe (2020 dollars)"
+  # WNA economics page of 22 December 2026 replaced the 2020 figures with the NEA-EPRI study of 2026.
+  - slug: fission-survey
+    find: "while the 2020 IEA/NEA overnight-cost range cited on the same source runs from $2157/kWe in South Korea to $6920/kWe in Slovakia, with China at $2500/kWe."
+    replace: "while a study in Nature of July 2025, reported in the <a class=\"ext\" href=\"https://www.worldnuclearreport.org/World-Nuclear-Industry-Status-Report-2026-HTML-version\" target=\"_blank\" rel=\"noreferrer\">World Nuclear Industry Status Report 2026</a>, puts the overnight cost of the Chinese reactors now being built at $1,670 to $2,580/kWe in 2020 dollars."
+  # As above.
+  - slug: fission-survey
+    find: "versus a cited Chinese overnight cost of $2500/kWe."
+    replace: "versus at most $2,580/kWe overnight in China."
+  # WNA HALEU page, 26 October 2026.
+  - slug: fission-survey
+    find: "&gt;920 kg produced Oct 2023 to mid-2025; no commercial Western t/yr stated"
+    replace: "&gt;1,900 kg produced Oct 2023 to June 2026; no commercial Western t/yr stated"
+  # As above.
+  - slug: fission-survey
+    find: "Centrus had produced over 920 kg at Piketon between October 2023 and mid-2025"
+    replace: "Centrus had produced more than 1,900 kg at Piketon between October 2023 and June 2026"
+  # As above.
+  - slug: fission-survey
+    find: "920 kg over about 20 months is not fuel for a GWe fleet."
+    replace: "1,900 kg in 32 months is not fuel for a GWe fleet."
+  # As above.
+  - slug: fission-survey
+    find: "HALEU on the companion page is &gt;920 kg of US demonstration output"
+    replace: "US HALEU output is a demonstration of more than 1,900 kg"
+  # Updated table: 6 planned, 1,021 MWe.
+  - slug: fission-survey
+    find: "The WNA world table updated 8 September 2026 shows the USA at 94 operable reactors, 96,952 MWe net, and 0 under construction and 0 planned"
+    replace: "The WNA world table of 22 December 2026 shows the USA at 94 operable reactors, 96,952 MWe net, with none under construction and 6 small ones planned"
+  # Date.
+  - slug: fission-survey
+    find: "against 0 US reactors under construction on the 8 September 2026 WNA table"
+    replace: "against 0 US reactors under construction on the 22 December 2026 WNA table"
+
+  # ---- checked against the sources on 24 Dec 2026: grid ----
+  # Broken sentence ("HVDC, UHV and reconductoring are on HVDC, UHV and reconductoring"), missing link, clipped negations.
+  - slug: grid-and-transmission
+    find: "<p>A line is not a power plant. Queues stall nameplate. They do not add an exajoule. HVDC, UHV and reconductoring are on HVDC, UHV and reconductoring. The 2025 TES increment is still the renewables column on <a class=\"in\" href=\"/kb/read/solar-storage/\">solar plus storage</a>. Transmission matters only if it lets generation that would otherwise not be delivered reach a meter. No source prints that unlocked-world-watt total.</p>"
+    replace: "<p>A power line makes no energy. It lets a plant that already exists, or one that is ready to be built, reach people who can use it. The long lines have their own entry, <a class=\"in\" href=\"/kb/read/hvdc-uhv-reconductoring/\">long-distance lines</a>. Most of what was added to the world's supply in 2025 is on <a class=\"in\" href=\"/kb/read/solar-storage/\">solar plus storage</a>.</p>"
+  # Broken sentence; and the 2,500 GW is a 2025 count of advanced-stage projects, superseded by Renewables 2026 (Nov 2026).
+  - slug: grid-and-transmission
+    find: "That USD 400 billion is the figure here, cited to the World Energy Outlook 2025. ("
+    replace: "The 2,500 GW counts projects at an advanced stage in 2025. A newer count, of renewable and storage projects at every stage, reached almost 4,400 GW in 2026. (<a class=\"ext\" href=\"https://iea.blob.core.windows.net/assets/2e65f28e-b5f9-4f1b-86eb-942fc2946ceb/Renewables2026.pdf\" target=\"_blank\" rel=\"noreferrer\">Renewables 2026, p. 97</a>, "
+  # Stale: IEA Renewables 2026 measures it.
+  - slug: grid-and-transmission
+    find: "FERC Order 2023 is too early to measure. ("
+    replace: "The federal queue reform known as Order 2023 has since cleared about 160 GW of projects, by the IEA's count. (<a class=\"ext\" href=\"https://iea.blob.core.windows.net/assets/2e65f28e-b5f9-4f1b-86eb-942fc2946ceb/Renewables2026.pdf\" target=\"_blank\" rel=\"noreferrer\">IEA</a>, "
+  # "Five days later" dates the text to 8 December; clipped wording. Judgement: law is three weeks old.
+  - slug: grid-and-transmission
+    find: "It prints no completed-project duration. A signing is not a cycle time. Five days later, none exists. ("
+    replace: "It gives no figure for how much time a project will save, and no project has yet finished under the law. ("
+  # Page-about-page wording; totals are in the added sections.
+  - slug: grid-and-transmission
+    find: "The source does not give total kilometres or total transfer gigawatts. ("
+    replace: "("
+  # Plain-text cross reference made a link, in plain words.
+  - slug: grid-and-transmission
+    find: "Measured connection clocks, and why a permit phase is not a generator median, are on interconnection cycle times. ("
+    replace: "Measured waits are on <a class=\"in\" href=\"/kb/read/interconnection-cycle-times/\">how long a grid connection takes</a>. ("
+  # Plain wording, same fact, still attributed.
+  - slug: grid-and-transmission
+    find: "The source says the approach bypasses multi-decade timelines for new corridors. That phrase is DOE's, not a measured census. ("
+    replace: "The department says this avoids the decades a new corridor can take. ("
+  # Clipped negations; says what the entry is for.
+  - slug: ai-and-compute
+    find: "<p>Data centres are a load. They do not add a joule to the generation ledger. A rack is not a power plant. Orbital compute delivers no watts and does not change a measured launch price.</p>"
+    replace: "<p>Data centres use power and make none. They matter to the climb because the companies that own them sign long contracts for plants, and some of those plants would not be built or restarted otherwise.</p>"
+  # Wrong: the IEA gives almost 10 GW for the total project pipeline. The order of magnitude refers to the gigawatt-scale projects.
+  - slug: ai-and-compute
+    find: "The prose says the gigafactory pipeline is almost 10 GW, an order of magnitude above installed capacity, citing Epoch AI (2026a). The Base Case does not turn that pipeline into the 3.0 TWh."
+    replace: "All projects planned in the region add up to almost 10 GW, and the gigawatt-size ones alone are about ten times what is installed. The IEA's main case expects few of them to be running by 2030."
+  # Stale: the 200 MW was awarded in August 2026.
+  - slug: ai-and-compute
+    find: "Singapore called for applications for 200 MW. Pipelines and a policy goal, not meters."
+    replace: "Singapore awarded 200 MW to four operators in August 2026 (<a class=\"ext\" href=\"https://www.eco-business.com/news/singapore-sets-southeast-asias-first-binding-data-centre-rules-building-demand-for-clean-energy/\" target=\"_blank\" rel=\"noreferrer\">Eco-Business</a>). These are plans and a policy goal, and none of it is measured use."
+  # Clipped fragment with no information.
+  - slug: ai-and-compute
+    find: "<p>Not a pour, and not a change in what matters most.</p>\n"
+    replace: ""
+  # Stale: date moved to 2027 and NRC environmental review is finished.
+  - slug: ai-and-compute
+    find: "Constellation expects the plant online in 2028. The same source says the restart requires Nuclear Regulatory Commission approval. A contract and a company date, not a granted license, and not a new unit. ("
+    replace: "At signing the company expected it online in 2028, and it now aims for the second half of 2027. The regulator finished its environmental review in September 2026, and its remaining decisions on the restart are still to come. (<a class=\"ext\" href=\"https://www.ans.org/news/2026-11-12/article-8576/constellation-q3-updates-new-peak-uprates-restart-midterm-elections/\" target=\"_blank\" rel=\"noreferrer\">American Nuclear Society</a>, <a class=\"ext\" href=\"https://www.world-nuclear-news.org/articles/nrc-completes-environmental-review-of-crane-restart\" target=\"_blank\" rel=\"noreferrer\">World Nuclear News</a>, "
+  # Stale: ground broken April 2026.
+  - slug: ai-and-compute
+    find: "The source does not give first concrete for Hermes 2. ("
+    replace: "Kairos broke ground on the plant on 17 April 2026. (<a class=\"ext\" href=\"https://www.ans.org/news/2026-04-21/article-7964/kairos-power-breaks-ground-on-first-powerproducing-reactor-in-oak-ridge/\" target=\"_blank\" rel=\"noreferrer\">American Nuclear Society</a>, "
+  # Broken reference to a "condition" the reader never sees.
+  - slug: ai-and-compute
+    find: "<p>The condition was not met. It counts only as a use of space solar that raises delivered watts, or as launch demand that changes $/kg. Neither page shows either.</p>"
+    replace: "<p>Some engineers propose putting data centres in orbit, where sunlight is constant. Nothing of the kind runs yet. It would matter here if it brought launch costs down, or led to satellites that send power to the ground.</p>"
+
+  # ---- wording of the newly published pages, 24 Dec 2026 ----
+  - slug: hvdc-and-uhv
+    find: "<p>A line moves power. It does not generate it. Ultra-high-voltage lines and HVDC bipoles are transfer capacity. Reconductoring is a hosting-capacity estimate, or a selection that is not yet in service. Neither is a power plant, and neither is the interconnection queue. The queue clocks are on interconnection cycle times. Investment dollars and the stalled-nameplate totals stay on <a class=\"in\" href=\"/kb/read/grid-transmission/\">grid and transmission</a>.</p>"
+    replace: "<p>A line moves power and does not generate it. The waiting times for a connection are on <a class=\"in\" href=\"/kb/read/interconnection-cycle-times/\">how long a grid connection takes</a>, and spending on grids is on <a class=\"in\" href=\"/kb/read/grid-transmission/\">grid and transmission</a>.</p>"
+  - slug: hvdc-and-uhv
+    find: "Other countries use lower thresholds for HVDC. Do not treat a Brazilian ±600 kV bipole as a Chinese UHV line, and do not add the two stocks."
+    replace: "Other countries use lower thresholds for HVDC. A Brazilian ±600 kV line is not a Chinese UHV line, so the two totals are kept apart."
+  - slug: hvdc-and-uhv
+    find: "<p>The clocks are not one measurement. A national operating count, a company count, a plan, a 2021 speech, and a contracted flow are five claims.</p>"
+    replace: "<p>The rows below measure different things: a national count, a company's count, a plan, a speech from 2021 and a contracted flow.</p>"
+  # The energy figure's unit is implausible and the article could not be reopened.
+  - slug: hvdc-and-uhv
+    find: "<tr><td>State Grid, via Reuters</td><td>3 Mar 2026</td><td>15 further lines planned for 2026–2030. Cross-provincial capacity up 35%. About 200 gigawatt-hours of renewable power connected each year</td><td>Plan. Unit as printed. Not commissioned kilometres</td></tr>"
+    replace: "<tr><td>State Grid, via Reuters</td><td>3 Mar 2026</td><td>15 further lines planned for 2026–2030. Cross-provincial capacity up 35%</td><td>A plan</td></tr>"
+  - slug: hvdc-and-uhv
+    find: " The new lines would allow around 200 gigawatt-hours of renewable power to be connected each year, and would raise cross-provincial transmission capacity by 35 percent. That is a company claim reported by Reuters. The energy unit is printed as gigawatt-hours. A plan is not a commissioned line, and it is not the June line already in service."
+    replace: " They would raise cross-provincial transmission capacity by 35 percent, by the company's own account."
+  # The 420 billion kWh is the clean part only (People's Daily, 30 October 2025).
+  - slug: hvdc-and-uhv
+    find: "In 2024, cross-regional UHV DC channels transmitted about 420 billion kWh, according to the same NEA official. Energy moved is not new generation."
+    replace: "In 2024, cross-regional UHV DC channels carried about 420 billion kWh of clean energy, about 60% of everything they moved, according to the same official."
+  - slug: hvdc-and-uhv
+    find: " the research page does not give a national kilometre total or a national gigawatt total."
+    replace: " It gives no national total in kilometres or gigawatts."
+  - slug: hvdc-and-uhv
+    find: " Do not add 43 to the China Southern remainder."
+    replace: ""
+  - slug: hvdc-and-uhv
+    find: " This page does not restate it. The Ministry of Power"
+    replace: " The Ministry of Power"
+  - slug: hvdc-and-uhv
+    find: " No African annual HVDC addition was on these pages."
+    replace: ""
+  - slug: interconnection-cycle-times
+    find: "<p>A queue, a quote, and a permit phase are not a power plant. The clocks below are not the same measurement. None of them is average watts delivered. Total energy supply still grows at 1.4% a year. <a class=\"in\" href=\"/kb/read/growth-scenarios/\">Growth scenarios</a>. <a class=\"in\" href=\"/kb/read/critical-path/\">Critical path</a>.</p>\n<p>Five different clocks appear in the sources. A statutory grant window that was not retrieved is not a sixth clock.</p>"
+    replace: "<p>Every country times a different stretch of the road, so the figures below show scale and cannot be ranked.</p>"
+  - slug: interconnection-cycle-times
+    find: "A phase. Do not add it to the 3.8-year construction average."
+    replace: "One phase. Construction takes 3.8 years on average, and the two can overlap."
+  - slug: interconnection-cycle-times
+    find: "Those are phase averages. The note does not say they run end to end. Do not add 4.3 to 3.8."
+    replace: "Those are averages for each phase, and the phases can overlap."
+  # The IEA now credits Order 2023 with clearing about 160 GW (Renewables 2026).
+  - slug: interconnection-cycle-times
+    find: "FERC Order 2023 is too early to measure. This is the only request-to-operation median in the sources. It is not the UK offer gap and not the EU permit phase."
+    replace: "This is the only published median from request to operation."
+  - slug: interconnection-cycle-times
+    find: "<p>The pages read are distributed photovoltaic processing clocks. They are not a national median from application to commercial operation for a centralized plant.</p>"
+    replace: "<p>Two published examples cover small solar plants connected to local grids. No national median exists for large plants.</p>"
+  - slug: interconnection-cycle-times
+    find: "<p>India and Brazil have no row. No measured clock for either was in the sources.</p>"
+    replace: "<p>India and Brazil publish no measured time.</p>"
+
+  # ---- checked against the sources on 24 Dec 2026: solar ----
+  # Clumsy fragments in the opening.
+  - slug: solar-plus-storage
+    find: "Storage shifts energy. It is not a power plant. A nameplate gigawatt is not an average watt."
+    replace: "Storage moves energy from one hour to another and makes none of its own. A gigawatt on the nameplate delivers far less than a gigawatt on average."
+  # Stray note from the research log.
+  - slug: solar-plus-storage
+    find: " The lead checks. Renewables were"
+    replace: " Renewables were"
+  # Refers to a map the reader cannot see.
+  - slug: solar-plus-storage
+    find: "highlights, updated in the July note on the map, print"
+    replace: "highlights, updated in July 2026, print"
+  # The second-largest producer was missing from the list (Review p. 74).
+  - slug: solar-plus-storage
+    find: "China 839.0 then 1,173.2, 40.2%. India 137.1"
+    replace: "China 839.0 then 1,173.2, 40.2%. United States 306.8 then 392.7, 28.4%. India 137.1"
+  # 13.4% divides a year of output by a stock that was partly built in December; both are shown.
+  - slug: solar-plus-storage
+    find: "Implied capacity factor 13.4%."
+    replace: "Implied capacity factor 13.4% on the year-end stock, or 15.0% on the average of the two year-ends."
+  # Wrong reasoning: 644 TWh is 2.32 EJ, the same as the 71% share given above.
+  - slug: solar-plus-storage
+    find: "That is the electricity addition. It is not the TES increment, because the Review counts solar at electrical output and nuclear on an input-heat basis."
+    replace: "That is 2.3 EJ, and it is also the solar part of the rise in total energy supply, because the Review counts solar at its electrical output."
+  # Ember has revised the series upward since April.
+  - slug: solar-plus-storage
+    find: "Ten-year average growth 27% per year, never below 21%."
+    replace: "Ten-year average growth 27% per year, never below 21%. Those are the April figures. The December 2026 update has 2,205 TWh in 2024 and 2,875 TWh in 2025, +670 TWh (<a class=\"ext\" href=\"https://ember-energy.org/data/yearly-electricity-data/\" target=\"_blank\" rel=\"noreferrer\">Ember data</a>)."
+  # Stale: the Japan gap closed when Ember revised its data.
+  - slug: solar-plus-storage
+    find: "The India gap is real: Ember 196 TWh and +53 TWh, the Review 168.6 TWh and +23.3%. Japan's growth also disagrees: Ember +4.4 TWh (+4.5%), the Review +14.8%."
+    replace: "India is the large disagreement: Ember had 196 TWh and +53 TWh in April and has 206 TWh since December, the Review 168.6 TWh and +23.3%. On Japan the two now agree at 110.8 TWh: Ember first had growth of 4.4 TWh and has revised it to 14.0 TWh."
+  # Broken wording.
+  - slug: solar-plus-storage
+    find: "Algeria 0.35 GW scale to 2.1 GW."
+    replace: "Algeria from about 0.35 GW to 2.1 GW."
+  # It read as if one year of additions were eleven times the 2021 stock. The IEA says it of installed capacity.
+  - slug: solar-plus-storage
+    find: "108 GW of battery storage deployed in 2025, 40% more than in 2024, eleven times the 2021 stock, about 80% utility-scale."
+    replace: "108 GW of battery storage deployed in 2025, 40% more than in 2024, about 80% utility-scale. The installed fleet is eleven times what it was in 2021."
+  # The price is BloombergNEF's and rose 23% in 2026; Chile is no longer the only measured case (AEMO publishes Australia's).
+  - slug: solar-plus-storage
+    find: "Pack price USD 70/kWh is Ember's figure. The only published unlocked-generation number is Chile: without batteries"
+    replace: "It quotes a price of USD 70/kWh for grid battery packs in 2025, from the yearly survey of BloombergNEF. The 2026 survey has USD 89/kWh (<a class=\"ext\" href=\"https://about.bnef.com/insights/clean-transport/battery-pack-prices-rise-5-to-117-per-kilowatt-hour-as-storage-demand-and-policy-changes-push-up-costs-bloombergnef/\" target=\"_blank\" rel=\"noreferrer\">BloombergNEF</a>). The clearest published figure for generation saved by batteries is for Chile: without batteries"
+  # Chile is no longer the only published case.
+  - slug: solar-plus-storage
+    find: "The published case is 2 TWh in Chile. That does not move K."
+    replace: "The clearest published case is 2 TWh in Chile, too little to move K."
+  # Chile is no longer the only published case.
+  - slug: solar-plus-storage
+    find: "which is measured here only for Chile."
+    replace: "and so far the best measurement of that is from Chile."
+  # The reader could not tell what was different from what.
+  - slug: decade-of-solar-and-grid
+    find: "The March stock on that source is a different vintage from the book below."
+    replace: "That entry uses the figures IRENA published in March 2026. The ones below are from its July 2026 book, so a few countries differ slightly."
+  # Broken sentence.
+  - slug: decade-of-solar-and-grid
+    find: "A petition adds little, a rooftop brand, or a grant application."
+    replace: "A petition, a rooftop brand or a grant application adds little."
+  # Broken sentence and a dangling link.
+  - slug: decade-of-solar-and-grid
+    find: "The additions are still being printed, and they have slowed. Not a substitute for the nuclear series trades. <a class=\"in\" href=\"/kb/read/where-to-point-people/\">the actions page</a>."
+    replace: "New lines are still going up there, more slowly than ten years ago. The other trades that add power, above all those behind a series of nuclear plants, are on <a class=\"in\" href=\"/kb/read/where-to-point-people/\">the actions page</a>."
+  # The SPIC careers link returns an empty page.
+  - slug: decade-of-solar-and-grid
+    find: "(<a class=\"ext\" href=\"https://eng.spic.com.cn/2021/careers/jobopportunities/\" target=\"_blank\" rel=\"noreferrer\">SPIC</a>, <a class=\"ext\" href=\"https://zhaopin.chnenergy.com.cn/\""
+    replace: "(<a class=\"ext\" href=\"https://zhaopin.chnenergy.com.cn/\""
+  # Stale: the company has reported 20.8 GW since.
+  - slug: decade-of-solar-and-grid
+    find: "over the prior year. That is a company claim, not the IRENA solar series."
+    replace: "over the prior year. By December 2026 it gave 20.8 GW (<a class=\"ext\" href=\"https://mercomindia.com/adani-greens-battery-storage-capacity-khavda-reaches-10-14-gwh\" target=\"_blank\" rel=\"noreferrer\">Mercom</a>). These are company claims, not the IRENA solar series."
+  # Broken opening sentence.
+  - slug: where-2025-energy-came-from
+    find: "<p>baseline is the Energy Institute 2026 physical-energy-content total energy supply,.</p>"
+    replace: "<p>The baseline throughout is total energy supply in the Energy Institute's Statistical Review 2026, counted by the physical energy content method.</p>"
+  # Stray label and research wording.
+  - slug: where-2025-energy-came-from
+    find: "Method (physical energy content versus substitution) is a separate finding.</li><li>baseline</li>"
+    replace: "The method, physical energy content, is explained below.</li>"
+  # Stray label.
+  - slug: where-2025-energy-came-from
+    find: "arithmetic, not a forecast.</li><li>baseline-growth</li>"
+    replace: "arithmetic, not a forecast.</li>"
+  # Empty bullet; the linked page now refuses visitors, and the methodology chapter of the Review says the same.
+  - slug: where-2025-energy-came-from
+    find: "was not published and is not used.</li><li></li><li><span class=\"src-label\">Source:</span> <a class=\"ext\" href=\"https://www.energyinst.org/statistical-review/about\" target=\"_blank\" rel=\"noreferrer\">energyinst.org</a></li>"
+    replace: "was not published and is not used.</li><li><span class=\"src-label\">Source:</span> <a class=\"ext\" href=\"https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf\" target=\"_blank\" rel=\"noreferrer\">assets.kpmg.com, methodology</a></li>"
+  # Research wording; and Ember has revised the total.
+  - slug: where-2025-energy-came-from
+    find: "against annual capacity additions of hundreds of GW (separate findings)."
+    replace: "against annual capacity additions of hundreds of GW. The December 2026 update has 2,875 TWh for 2025 (<a class=\"ext\" href=\"https://ember-energy.org/data/yearly-electricity-data/\" target=\"_blank\" rel=\"noreferrer\">Ember data</a>)."
+  # The figure is all solar, rooftops included.
+  - slug: where-2025-energy-came-from
+    find: "Ground-mounted solar additions (Ember)</h3>"
+    replace: "Total solar capacity added (Ember)</h3>"
+  # Wrong: 647 GW is all solar, and the DC basis was not stated.
+  - slug: where-2025-energy-came-from
+    find: "That is the published ground-PV deployment rate here. Nameplate throughput, not average watts."
+    replace: "It counts rooftops as well as solar farms, by the DC rating of the panels. It is nameplate, not average power."
+  # The figure is all electricity, not solar.
+  - slug: where-2025-energy-came-from
+    find: "Implied solar generation (Ember)</h3>"
+    replace: "Total electricity generation, from Ember's shares</h3>"
+  # Research wording; the gap has halved since.
+  - slug: where-2025-energy-came-from
+    find: "About 1.4% below the EI generation total of 32,201.9 TWh. Not reconciled here."
+    replace: "About 1.4% below the EI generation total of 32,201.9 TWh. The December 2026 update raises it to 31,985 TWh, 0.7% below (<a class=\"ext\" href=\"https://ember-energy.org/data/yearly-electricity-data/\" target=\"_blank\" rel=\"noreferrer\">Ember data</a>)."
+  # Research wording.
+  - slug: where-2025-energy-came-from
+    find: "but the two boundaries are not equated here."
+    replace: "though the two count slightly different things."
+  # Sentence without a beginning.
+  - slug: where-2025-energy-came-from
+    find: "published operating advanced-geothermal power in this release is 33 MW."
+    replace: "The operating power in this release is 33 MW."
+  # Stray label.
+  - slug: where-2025-energy-came-from
+    find: "No other K is published here.</li><li>formula</li>"
+    replace: "No other K is published here.</li>"
+  # Empty bullet.
+  - slug: where-2025-energy-came-from
+    find: "is not interchangeable with a substitution-method primary-energy total.</li><li></li>"
+    replace: "is not interchangeable with a substitution-method primary-energy total.</li>"
+
+  # ---- wording of the solar-factory, pumped-storage and nuclear-fuel pages, 24 Dec 2026 ----
+  - slug: uranium-mining
+    find: "<p>A mine is not a watt. The watt is the reactor that runs on the fuel. This page is production shares. It is not a process.</p>"
+    replace: ""
+  - slug: uranium-mining
+    find: " It does not reprint that book's tonne table."
+    replace: ""
+  - slug: conversion-capacity
+    find: "<p>A conversion plant is not a watt. It is the step that turns concentrate into the fluoride feed an enrichment plant takes. The operating light-water fleet cannot reload without that feed. This page is licensed capacity and one production year. It is not a process.</p>"
+    replace: ""
+  - slug: conversion-capacity
+    find: " The source does not give that remainder as gigawatts."
+    replace: ""
+  - slug: uranium-enrichment
+    find: "<p>Enrichment capacity is not a watt. The operating light-water fleet uses fuel enriched below 5%. High-assay low-enriched uranium, above 5% and below 20%, is not that fuel. This page is capacity in separative work and delivered kilograms. It is not a process.</p>"
+    replace: "<p>Today's reactors use fuel enriched below 5%. High-assay fuel, between 5% and 20%, is a separate product.</p>"
+  - slug: uranium-enrichment
+    find: " Shares are not a separate census."
+    replace: ""
+  - slug: uranium-enrichment
+    find: "Two sentences on that source are not the chart. Rosatom's"
+    replace: "The same page describes two of the operators in slightly different figures. Rosatom's"
+  - slug: uranium-enrichment
+    find: "The chart is the table."
+    replace: "The table uses the chart."
+  - slug: uranium-enrichment
+    find: " The later figure is the completed total, not a second pile."
+    replace: " The later figure is the completed total."
+  - slug: uranium-enrichment
+    find: " A plant sentence and a two-country line are not the same scope."
+    replace: ""
+  - slug: uranium-enrichment
+    find: " It is not a kilogram. Downblending"
+    replace: " Downblending"
+  - slug: uranium-enrichment
+    find: " That is a company date, not a kilogram delivered."
+    replace: " That is the company's date."
+  - slug: uranium-enrichment
+    find: " That is not a delivered tonne."
+    replace: ""
+  - slug: fuel-fabrication
+    find: "<p>A fuel assembly is not a watt. It is the last front-end step before a core that already exists, or a first core for a plant that has not yet poured. World light-water fabrication capacity exceeds the stated demand. This page is tonnes of heavy metal a year. It is not a process.</p>"
+    replace: ""
+  - slug: fuel-fabrication
+    find: "The world totals are the table's own totals, not a second sum forced past a rounding difference."
+    replace: "The world totals are the ones printed in the table."
+  - slug: fuel-fabrication
+    find: " The source does not give that spare as gigawatts. At the source's own 16 to 20 tonnes per year per gigawatt, the arithmetic is not needed to see that fabrication is not the cap on today's starts."
+    replace: " Fabrication does not limit today's starts."
+  - slug: fuel-fabrication
+    find: " The later page is the 2,800 sentence. The table is the plant split."
+    replace: ""
+  - slug: fuel-fabrication
+    find: " It is a design capacity reached, not a grid megawatt."
+    replace: ""
+  # 68,076 is the plan for 2027 (WNA enrichment page).
+  - slug: fission-survey
+    find: "lists 68,076 thousand SWU/yr of world capacity in 2025"
+    replace: "lists 62,641 thousand SWU/yr of world capacity in 2024 and 68,076 planned for 2027"
+  - slug: pv-manufacturing
+    find: "<p>The factories are not the 2025 watt limit. Module manufacturing capacity is about twice what was installed, and it ran at 47 percent. A new furnace does not raise the compound growth rate while lines already stand idle. Installations here are the IEA PVPS survey. They are not the solar-energy series on <a class=\"in\" href=\"/kb/read/solar-decade-grid/\">decade solar and grid</a>.</p>"
+    replace: "<p>Module factories could make about twice what was installed in 2025, and they ran at 47 percent. The installation figures here are from the IEA PVPS survey, which counts panels in DC, so they are higher than the yearly series on <a class=\"in\" href=\"/kb/read/solar-decade-grid/\">a decade of solar and grid</a>.</p>"
+  - slug: pv-manufacturing
+    find: "The 415 GW is the survey's estimate. The 317 GW is the agency's AC figure."
+    replace: "The first counts panels in DC, the second the grid side in AC."
+  - slug: pv-manufacturing
+    find: "<p>Capacity is the factory. Production is what the factory ran. An installation is a module on a site. A plan is none of those.</p>"
+    replace: "<p>Capacity is what the factories could make in a year. Production is what they did make.</p>"
+  - slug: pv-manufacturing
+    find: "<p>The prose rounds module production from 726 GW in 2024 to 722 GW in 2025. The table prints 725,900 MW and 722,467 MW. The table is the series. The prose is the rounded vintage of the same book.</p>"
+    replace: ""
+  - slug: pv-manufacturing
+    find: " That sentence is conditional. It is not 2026 capacity in service."
+    replace: ""
+  - slug: pv-manufacturing
+    find: " An announcement is not a pour. India's vertically integrated plans are announcements here, not tonnes in service. Russia is named among leading producers of metallurgical-grade silicon, not of a polysilicon tonne."
+    replace: " India's plans for complete chains are announcements so far. Russia is a leading producer of the metallurgical silicon that polysilicon is made from."
+  - slug: pv-manufacturing
+    find: " A federation expectation of 100 GW/year by 2030 is not that stock."
+    replace: " An Indian industry federation expects 100 GW/year by 2030."
+  - slug: pv-manufacturing
+    find: "The source does not give Corning's gigawatts."
+    replace: "Its capacity has not been published."
+  - slug: pv-manufacturing
+    find: " &quot;Establishing&quot; is not a 2025 production line."
+    replace: ""
+  - slug: pv-manufacturing
+    find: " Expected is not built. The source says cell manufacturing"
+    replace: " Cell manufacturing"
+  - slug: pv-manufacturing
+    find: "No gigawatt is printed for those three."
+    replace: "No capacity is published for those three."
+  - slug: pv-manufacturing
+    find: " Production and shipment are not the same claim."
+    replace: ""
+  - slug: pv-manufacturing
+    find: " That share is the report's sentence. It is not a gigawatt split, and it is not a factory census by country."
+    replace: ""
+  # The 2026 edition has replaced it.
+  - slug: pv-manufacturing
+    find: "/<p>IEA Renewables 2025 says supply-chain.*?</p>\\n?/s"
+    replace: ""
+  - slug: pumped-storage
+    find: "<p>A pumped-storage plant is a water battery. It stores electricity that some other plant already made. It does not add primary generation. The 2025 addition is storage nameplate, not a new exajoule. Conventional hydro, and the rainfall that moves one year's output, stay on <a class=\"in\" href=\"/kb/read/hydro-remaining/\">remaining large hydro</a>.</p>"
+    replace: "<p>Ordinary hydropower, and the rainfall that moves its output from year to year, are on <a class=\"in\" href=\"/kb/read/hydro-remaining/\">remaining large hydro</a>.</p>"
+  - slug: pumped-storage
+    find: "<p>The two IHA pages are the same launch window. They do not give the same addition. A pipeline is not a plant. A forecast is not a meter.</p>"
+    replace: "<p>The association gives the 2025 addition as 11.7 GW in one place and 11.6 GW in another. The rows marked as pipeline, target or forecast are not built yet.</p>"
+  - slug: pumped-storage
+    find: "Conventional addition on the same source is 4.7 GW. Not added here"
+    replace: "Ordinary hydropower added another 4.7 GW"
+  - slug: pumped-storage
+    find: "Construction, not a 2025 meter. More than"
+    replace: "Under construction. More than"
+  - slug: pumped-storage
+    find: "A range and a target. Not a meter"
+    replace: "A range and a target"
+  - slug: pumped-storage
+    find: "A forecast. Not the 2025 meter"
+    replace: "A forecast"
+  - slug: pumped-storage
+    find: "<h2>What the sources give</h2>"
+    replace: "<h2>The figures in detail</h2>"
+  - slug: pumped-storage
+    find: " prints 11.7 GW in the headline and in the numbers list, and 11.6 GW in the body. Both stay. The list also prints"
+    replace: " gives 11.7 GW in the headline and 11.6 GW in the body. It also gives"
+  - slug: pumped-storage
+    find: "with a plan of as much as 100 GW by 2035. That range is not a census."
+    replace: "with a plan of as much as 100 GW by 2035. IRENA has 7.2 GW at the end of 2025."
+  - slug: pumped-storage
+    find: " Japan, Korea and Russia have no pumped-storage gigawatt on these pages. Latin America's sentence is a conventional pipeline."
+    replace: ""
+  - slug: pumped-storage
+    find: " An approval is not a plant. Europe's sentence on the launch note is hours of negative prices, not a gigawatt of new storage."
+    replace: ""
+  - slug: pumped-storage
+    find: " That is not the 11.6 GW or the 11.7 GW."
+    replace: ""
+  - slug: pumped-storage
+    find: " A one-year output drop is not a build rate. The previous year's terawatt-hours are not on the source."
+    replace: ""
+
+  # ---- checked against the sources on 24 Dec 2026: scale ----
+  # 'It' referred to a sentence the import dropped
+  - slug: energy-baseline
+    find: "It is 5% high versus this series, not a different civilization."
+    replace: "The round figure of 2×10^13 W often given for humanity is 5% higher than this series."
+  # sentence fragment; Gray 2020
+  - slug: energy-baseline
+    find: "Wikipedia's attribution of the interpolation to Sagan (1973). Use the formula as the displayed definition."
+    replace: "Wikipedia credits the formula to Sagan (1973). Gray (2020) found no equation in Sagan's book, so it is best read as a later definition built on Sagan's anchors. (<a class=\"ext\" href=\"https://iopscience.iop.org/article/10.3847/1538-3881/ab792b\" target=\"_blank\" rel=\"noreferrer\">Gray 2020</a>)"
+  # the gap is coverage, not the substitution method
+  - slug: energy-baseline
+    find: "654 EJ versus this review's 592 EJ for 2024 is an accounting gap, not a rounding gap."
+    replace: "The IEA uses the same method and still counts 654 EJ for 2024 against this review's 592 EJ, because it includes household wood and other fuels that are not traded commercially."
+  # other yearly world series exist (Enerdata, IEA, the EI series back to 1965)
+  - slug: k-score
+    find: "It is the only published annual world series from 2015 to 2025. It is commercially traded fuels."
+    replace: "It is free to read, covers every large country each year, and counts commercially traded fuels."
+  # describes the research copy, not the paper
+  - slug: kardashev-formula
+    find: " Their equation symbols were lost in the text copy; the prose definition of P was not."
+    replace: ""
+  # repeats the sentence before it
+  - slug: kardashev-formula
+    find: " The source's displayed formula is the fraction (log10(W)-6)/10."
+    replace: ""
+  # wrong: two large economies did
+  - slug: growth-scenarios
+    find: "No published world series, and no large country's total-energy series, has printed that rate."
+    replace: "The world has never grown that fast in any published series. South Korea averaged it for 14 years from 1965 and Vietnam for 12 years from 1992, each from a very low start."
+  # the 1965 figure is published
+  - slug: growth-scenarios
+    find: "The Excel workbook back to 1965 is email-gated. (<a class=\"ext\" href=\"https://www.energyinst.org/statistical-review\" target=\"_blank\" rel=\"noreferrer\">energyinst.org</a>) Not published. No 1965 EJ figure is estimated here."
+    replace: "The same series back to 1965 is free at Our World in Data: 149.7 EJ in 1965, which makes 2.3%/year over the 60 years to 2025. (<a class=\"ext\" href=\"https://ourworldindata.org/grapher/primary-energy-cons\" target=\"_blank\" rel=\"noreferrer\">Our World in Data</a>)"
+  # adds the decade China did pass that rate
+  - slug: growth-scenarios
+    find: "China did not print 6.2% for TES. No published series prints 13%/year for world TES, or for a country that is more than a few percent of world TES."
+    replace: "China's TES did not grow at 6.2% in this decade, though it grew at 9.3% from 2000 to 2010. No published series shows 13%/year for world TES, or for a country that was already more than a few percent of it."
+  # stray import text
+  - slug: what-moves-watts
+    find: "<p>numbers only in the lead.</p>\n"
+    replace: ""
+  # stray date
+  - slug: critical-path
+    find: "<p>2026-12-03.</p>\n"
+    replace: ""
+  # research log
+  - slug: critical-path
+    find: " The 2026-12-05 worldwide read did not move this."
+    replace: ""
+  # refers to a page the reader does not see
+  - slug: critical-path
+    find: "The people page. A placement is not an exajoule."
+    replace: "People. Hiring adds no energy by itself."
+  # refers to a page the reader does not see
+  - slug: critical-path
+    find: "The compute page. Data centres"
+    replace: "Computing. Data centres"
+  # research log
+  - slug: critical-path
+    find: "No page read prints the world average watts a shorter queue would unlock."
+    replace: "No source gives the average watts that shorter queues would unlock worldwide."
+  # research log
+  - slug: critical-path
+    find: "No programme page prints an annual placement of nuclear-code welders or pipefitters."
+    replace: "No training programme publishes how many nuclear-code welders or pipefitters it places in a year."
+  # contradicted the ranking
+  - slug: critical-path
+    find: "Transmission is not on this list. Queues stall nameplate. A line is not an exajoule."
+    replace: "Transmission. A line makes no energy of its own, yet waiting for one is what holds back the most new solar power."
+  # the year was missing
+  - slug: critical-path
+    find: "At IRENA's 53% capacity factor for newly commissioned hydropower,"
+    replace: "At IRENA's 2023 capacity factor of 53% for newly commissioned hydropower,"
+  # 2025 edition replaced by 2026
+  - slug: four-questions
+    find: "<p>WNISR 2025, 69 reactors completed 2015–2024, construction from first concrete to grid connection. World mean 9.4 years. China 37 units, mean 6.3 years (min 4.1, max 10). South Korea 5 units, mean 8.7. United States 3 units, mean 21.5 (max 42.8, so the mean is not a forward AP1000 time). France 1 unit, 17.1 years. All 40 construction starts from January 2020 through the end of 2024 were implemented by the Chinese or Russian industries. From the start of 2020 to mid-2025, 44 of 45 starts were. (<a class=\"ext\" href=\"https://www.worldnuclearreport.org/World-Nuclear-Industry-Status-Report-2025-HTML-version\" target=\"_blank\" rel=\"noreferrer\">WNISR 2025</a>)</p>"
+    replace: "<p>WNISR 2026, 63 reactors completed 2016–2025, construction from first concrete to grid connection. World mean 9.5 years. China 31 units, mean 6.4 years (min 4.1, max 9.8). South Korea 4 units, mean 9.3. United States 3 units, mean 21.1 (max 42.8, so the mean says little about a new AP1000). France 1 unit, 17.1 years. (<a class=\"ext\" href=\"http://www.worldnuclearreport.org/IMG/pdf/wnisr2026-table02.pdf\" target=\"_blank\" rel=\"noreferrer\">WNISR 2026, table 2</a>) All but one of the 52 construction starts from 2020 through 2025 were carried out by Chinese or Russian state companies. The exception is in South Korea. Twelve reactors were started in 2025, the most since 2010, and 73 were under construction in the middle of 2026. (<a class=\"ext\" href=\"https://www.worldnuclearreport.org/World-Nuclear-Industry-Status-Report-2026-HTML-version\" target=\"_blank\" rel=\"noreferrer\">WNISR 2026</a>)</p>"
+  # fragment; new WNISR figure
+  - slug: four-questions
+    find: "Not yet known: no published median from licence application to first concrete for China, Korea, the US and France on one table. The US mean of 21.5 years is three plants, one of them decades old."
+    replace: "No published table gives the median time from licence application to first concrete for China, Korea, the US and France together. The US mean of 21.1 years rests on three plants, one of them decades old."
+  # fragment
+  - slug: four-questions
+    find: "Not yet known: no single metered series"
+    replace: "No single metered series"
+  # the sentence refers to text the import dropped
+  - slug: four-questions
+    find: " That is closer to electricity and to useful energy than to TES. It is not the same number."
+    replace: ""
+  # import fragment
+  - slug: four-questions
+    find: "<p>electricity fact, already on the baseline page: non-hydro renewables added"
+    replace: "<p>Non-hydro renewables added"
+  # empty paragraph
+  - slug: four-questions
+    find: "<h2>5. Space solar: two studies, not one price</h2>\n<p></p>"
+    replace: "<h2>5. Space solar: two studies, not one price</h2>"
+  # Helion's September 2026 update
+  - slug: four-questions
+    find: "Company dates (Helion 2028, CFS early 2030s) remain company claims."
+    replace: "Company dates remain company claims: Helion says start-up in 2028 and full power in 2029 or 2030, and Commonwealth Fusion Systems says the early 2030s."
+  # new IAEA edition, 14 September 2026
+  - slug: what-moves-watts
+    find: "World Nuclear News, reporting IAEA, says the high case needs 26 GW of new capacity per year against a recent average of 5.9 GW/year."
+    replace: "The IAEA's 2025 projections set a high case of 26 GW of new capacity per year against a recent average of 5.9 GW/year. Its September 2026 edition has 1,017 GW of new capacity by 2060, about 29 GW per year (derived)."
+  # link for the new edition
+  - slug: what-moves-watts
+    find: "href=\"https://www.world-nuclear-news.org/articles/iaea-increases-nuclear-growth-projections\" target=\"_blank\" rel=\"noreferrer\">WNN</a>"
+    replace: "href=\"https://www.world-nuclear-news.org/articles/iaea-increases-nuclear-growth-projections\" target=\"_blank\" rel=\"noreferrer\">WNN 2025</a>, <a class=\"ext\" href=\"https://world-nuclear-news.org/articles/iaeas-projections-suggest-there-could-be-1000-smrs-by-2060\" target=\"_blank\" rel=\"noreferrer\">WNN 2026</a>"
+  # new IAEA edition, 14 September 2026
+  - slug: critical-path
+    find: "World Nuclear News, reporting IAEA: the high case needs 26 GW of new capacity per year against a recent average of 5.9 GW/year."
+    replace: "The IAEA's 2025 projections set a high case of 26 GW of new capacity per year against a recent average of 5.9 GW/year. Its September 2026 edition has 1,017 GW of new capacity by 2060, about 29 GW per year (derived)."
+  # link for the new edition
+  - slug: critical-path
+    find: "href=\"https://www.world-nuclear-news.org/articles/iaea-increases-nuclear-growth-projections\" target=\"_blank\" rel=\"noreferrer\">WNN</a>"
+    replace: "href=\"https://www.world-nuclear-news.org/articles/iaea-increases-nuclear-growth-projections\" target=\"_blank\" rel=\"noreferrer\">WNN 2025</a>, <a class=\"ext\" href=\"https://world-nuclear-news.org/articles/iaeas-projections-suggest-there-could-be-1000-smrs-by-2060\" target=\"_blank\" rel=\"noreferrer\">WNN 2026</a>"
+
+  # ---- checked against the sources on 24 Dec 2026: fusion ----
+  # Talks about the research process.
+  - slug: fusion-survey
+    find: "<p>Worldwide programmes, the Proxima raise, the CFS PJM request, and the HTS refresh are in <a class=\"in\" href=\"/kb/read/fusion-worldwide/\">fusion programmes</a>, published 2026-12-05.</p>"
+    replace: "<p>The plans of each country are in <a class=\"in\" href=\"/kb/read/fusion-worldwide/\">fusion programmes</a>.</p>"
+  # The finding line was only n/a.
+  - slug: fusion-survey
+    find: "<li><strong>n/a</strong></li>"
+    replace: "<li><strong>2024 schedule supported as the working plan; no electrical output</strong></li>"
+  # EAST holds the record for high-confinement operation only. WEST passed its duration on 12 February 2025 and again on 10 December 2026.
+  - slug: fusion-survey
+    find: "for 1,066 seconds, a tokamak duration record, not a power-producing pulse and not deuterium-tritium electricity."
+    replace: "for 1,066 seconds. That is the longest run in the high-confinement state. France's WEST has since held a plasma of about 40 million degrees for <a class=\"ext\" href=\"https://www.cea.fr/english/Pages/News/nuclear-fusion-CEA-WEST-tokamak-sets-new-world-record.aspx\" target=\"_blank\" rel=\"noreferrer\">2,322 seconds</a>. Neither pulse made power."
+  # The euro-fusion.org server sends an incomplete certificate chain. The institute that runs the machine publishes the same facts.
+  - slug: fusion-survey
+    find: "href=\"https://euro-fusion.org/eurofusion-news/wendelstein-7-x-sets-world-record-for-long-plasma-triple-product\" target=\"_blank\" rel=\"noreferrer\">euro-fusion.org</a>"
+    replace: "href=\"https://www.ipp.mpg.de/5532945/w7x\" target=\"_blank\" rel=\"noreferrer\">ipp.mpg.de</a>"
+  # CFS announced $1 billion more on 30 July 2026, after the survey closed.
+  - slug: fusion-survey
+    find: "~400 MWe claimed early 2030s; declared funding $3 billion; assembly ~80%"
+    replace: "~400 MWe claimed early 2030s; $4 billion raised by July 2026; assembly ~80%"
+  # Adds the later funding round with its source.
+  - slug: fusion-survey
+    find: "and the 2021 CFS page had said SPARC net energy by 2025.</li>"
+    replace: "and the 2021 CFS page had said SPARC net energy by 2025. On 30 July 2026 CFS announced another $1 billion, which makes <a class=\"ext\" href=\"https://cfs.energy/news-and-media/commonwealth-fusion-systems-raises-another-1-billion-bringing-total-capital-raised-to-4-billion/\" target=\"_blank\" rel=\"noreferrer\">$4 billion in total</a>.</li>"
+  # The total includes the $1.9 billion raised up to the first survey in 2021.
+  - slug: fusion-survey
+    find: "$14.24 billion cumulative since 2021; 56 companies"
+    replace: "$14.24 billion in total; 56 companies"
+  # The 71 percent includes the three companies that said 2026 to 2030. The total includes money raised before the first survey.
+  - slug: fusion-survey
+    find: "and $14.24 billion cumulative since the 2021 survey, self-reported rather than audited, while 71 percent of respondents still expected a first commercial fusion plant in the 2030s and"
+    replace: "and $14.24 billion in total, including $1.9 billion raised up to the 2021 survey. The figures are self-reported, not audited. Of the respondents, 71 percent still expected a first commercial fusion plant by the end of the 2030s and"
+  # Adds the later full-power date (WNA) and removes process wording.
+  - slug: fusion-survey
+    find: "not an independent finding that the plant will deliver watts.</li><li>The most aggressive private grid date in the record is not treated as achieved power. No usable watts until a meter reading exists.</li>"
+    replace: "not an independent finding that the plant will deliver watts. In September 2026 Helion said it would start the plant in 2028 and reach full power in 2029 or 2030.</li><li>This is the earliest grid date any fusion company has set. The plant is under construction and has made no electricity.</li>"
+  # Adds the stock listing.
+  - slug: fusion-survey
+    find: "papers submitted for peer review, and a company goal of a first-of-a-kind plant around 2035;"
+    replace: "papers submitted for peer review, and a company goal of a first-of-a-kind plant around 2035. The company listed on the Nasdaq exchange in <a class=\"ext\" href=\"https://world-nuclear.org/information-library/current-and-future-generation/nuclear-fusion-power\" target=\"_blank\" rel=\"noreferrer\">July 2026</a>;"
+  # Adds the completed merger.
+  - slug: fusion-survey
+    find: "neither fuel stock nor grid power is demonstrated.</li>"
+    replace: "neither fuel stock nor grid power is demonstrated. TAE's merger with Trump Media <a class=\"ext\" href=\"https://finviz.com/news/434416/trump-media-technology-group-and-tae-technologies-close-merger\" target=\"_blank\" rel=\"noreferrer\">closed on 16 December 2026</a>.</li>"
+  # A peer-reviewed study gives the start-up inventory, so "not stated" is out of date.
+  - slug: fusion-survey
+    find: "startup tritium inventory in kilograms not stated in the sources; breeding self-sufficiency not yet shown"
+    replace: "breeding self-sufficiency not yet shown; about 11 kg of tritium to start a plant with 3 GW of fusion heat"
+  # Adds the source for the start-up figure.
+  - slug: fusion-survey
+    find: "breeding is therefore undemonstrated as a fuel-cycle close.</li>"
+    replace: "breeding is therefore undemonstrated. A 2021 study puts the tritium needed to start a plant with 3 GW of fusion heat at <a class=\"ext\" href=\"https://iopscience.iop.org/article/10.1088/1741-4326/abbf35/pdf\" target=\"_blank\" rel=\"noreferrer\">about 11 kg</a>, or under 5 kg with better fuelling.</li>"
+  # Raw URL as link text, and the stock figure is in fact published.
+  - slug: fusion-survey
+    find: "rel=\"noreferrer\">https://www.iter.org/mach/TritiumBreeding</a>). A published kilogram figure for the civilian tritium stock was not on that source."
+    replace: "rel=\"noreferrer\">ITER</a>). The tritium that has built up from heavy-water reactors is no more than <a class=\"ext\" href=\"https://www.iter.org/faqs\" target=\"_blank\" rel=\"noreferrer\">about 20 kg</a> in any year."
+  # Raw URL as link text.
+  - slug: fusion-survey
+    find: "rel=\"noreferrer\">https://world-nuclear.org/information-library/current-and-future-generation/nuclear-fusion-power</a>"
+    replace: "rel=\"noreferrer\">World Nuclear Association</a>"
+  # The leading short-term answer, funding, was missing.
+  - slug: fusion-survey
+    find: "short-term, power efficiency and neutron-resilient materials were each named by 64% ("
+    replace: "short-term, funding led with 67%, and power efficiency and neutron-resilient materials were each named by 64% ("
+  # Raw URL as link text.
+  - slug: fusion-survey
+    find: "rel=\"noreferrer\">https://www.fusionindustryassociation.org/fusion-industry-attracts-record-annual-funding-of-4-48bn-raising-total-to-14-24bn/</a>"
+    replace: "rel=\"noreferrer\">Fusion Industry Association</a>"
+  # Raw URL as link text.
+  - slug: fusion-survey
+    find: "rel=\"noreferrer\">https://www.helionenergy.com/articles/explaining-helions-fusion-fuel-choice-d-he-3</a>"
+    replace: "rel=\"noreferrer\">Helion</a>"
+  # Raw URL as link text.
+  - slug: fusion-survey
+    find: "rel=\"noreferrer\">https://tae.com/tae-technologies-and-black-moon-energy-corporation-enter-into-strategic-helium-3-supply-and-commercialization-agreement-for-fusion-power/</a>"
+    replace: "rel=\"noreferrer\">TAE</a>"
+  # The site measures power, so the climate goal is left out. The date and the reason are CEA's.
+  - slug: fusion-survey
+    find: "CEA on WEST: fusion is unlikely to make a significant contribution to net-zero by 2050 given infrastructure still required"
+    replace: "CEA on WEST: fusion is unlikely to make a significant contribution by 2050, given the infrastructure still to be built"
+  # Raw URL as link text.
+  - slug: fusion-survey
+    find: "rel=\"noreferrer\">https://www.cea.fr/english/Pages/News/nuclear-fusion-WEST-beats-the-world-record-for-plasma-duration.aspx</a>"
+    replace: "rel=\"noreferrer\">CEA</a>"
+  # The bottleneck cited only the first ignition.
+  - slug: fusion-survey
+    find: "was 3.15 MJ fusion output from 2.05 MJ of laser energy on one shot, and DOE said"
+    replace: "was 3.15 MJ fusion output from 2.05 MJ of laser energy on one shot. Its best shot since, on 7 April 2025, gave <a class=\"ext\" href=\"https://lmf.llnl.gov/science/achieving-fusion-ignition\" target=\"_blank\" rel=\"noreferrer\">8.6 MJ from 2.08 MJ</a>. DOE said in 2022 that"
+  # Raw URL as link text.
+  - slug: fusion-survey
+    find: "rel=\"noreferrer\">https://www.energy.gov/articles/doe-national-laboratory-makes-history-achieving-fusion-ignition</a>"
+    replace: "rel=\"noreferrer\">US Department of Energy</a>"
+  # WEST's own 1,337 s was beaten on 10 December 2026.
+  - slug: fusion-survey
+    find: "EAST 1,066 s and WEST 1,337 s are plasma-duration records, not fusion power or grid watts."
+    replace: "WEST's 2,322 s and EAST's 1,066 s are records for holding a plasma. Neither machine made fusion power for a grid."
+  # Process wording.
+  - slug: fusion-programmes
+    find: "<p>Still 0 W electrical. A worldwide read does not put fusion on the watt ledger. UKAEA"
+    replace: "<p>Still 0 W electrical. No country has a fusion machine that makes electricity. UKAEA"
+  # Process wording.
+  - slug: fusion-programmes
+    find: "<p>Numbers below were published 2026-12-05. Company dates are company claims.</p>"
+    replace: "<p>Company dates are company claims.</p>"
+  # Adds the seventh module and repairs a fragment.
+  - slug: fusion-programmes
+    find: "The source does not adopt a new baseline or a new schedule. Six of nine vacuum-vessel sector modules were in the pit. 212 Level-1 milestones against a target of 202."
+    replace: "The Council adopted no new baseline and no new schedule. Six of nine vacuum-vessel sector modules were in the pit, and a seventh had followed <a class=\"ext\" href=\"https://www.neimagazine.com/news/iter-installs-seventh-tokamak-module/\" target=\"_blank\" rel=\"noreferrer\">by the start of December</a>. The project had met 212 top-level milestones against a target of 202."
+  # The old wording claimed more than a search can show.
+  - slug: fusion-programmes
+    find: "No national fusion-electricity programme in those three regions was published."
+    replace: "We found no national fusion-electricity programme in those three regions."
+  # The programme does state an electricity date.
+  - slug: fusion-programmes
+    find: "That is a heat prediction, not metered electricity. CFEDR's stated mission"
+    replace: "That is a heat prediction, not metered electricity. The Hefei institute aims to demonstrate power generation <a class=\"ext\" href=\"https://english.hf.cas.cn/nr/hm/202601/t20260119_1145868.html\" target=\"_blank\" rel=\"noreferrer\">by about 2030</a>. CFEDR's stated mission"
+  # Process wording.
+  - slug: fusion-programmes
+    find: "No CFEDR construction date was in the executive summary."
+    replace: "The plan's summary gives no construction date for CFEDR."
+  # Process wording, and the company's news is now published.
+  - slug: fusion-programmes
+    find: "A private China page (Energy Singularity) was blocked and is not used.</p>"
+    replace: "Energy Singularity, a private company in Shanghai, says its HH70 tokamak held a plasma for 19,835 seconds on 11 December 2026. (<a class=\"ext\" href=\"https://english.news.cn/20261212/7450d8f990ea44b78e45c79c8464b478/c.html\" target=\"_blank\" rel=\"noreferrer\">Xinhua, 12 Dec 2026</a>)</p>"
+  # The paragraph had lost its beginning, and the French strategy is now public.
+  - slug: fusion-programmes
+    find: "<p>Turnover is heating power times duration, not fusion electricity. A 30 June 2025 note says unpublished JET pulses may share the long-pulse lead. (<a class=\"ext\" href=\"https://euro-fusion.org/eurofusion-news/wendelstein-7-x-sets-world-record-for-long-plasma-triple-product\" target=\"_blank\" rel=\"noreferrer\">EUROfusion</a>) France announced a national fusion strategy on 16 November 2026 at ITER. The news index states the announcement and no plant watt. (<a class=\"ext\" href=\"https://www.iter.org/news\" target=\"_blank\" rel=\"noreferrer\">ITER Newsline</a>)</p>"
+    replace: "<p><strong>Germany: Wendelstein 7-X, 0 W.</strong> In spring 2025 the stellarator held a record long-pulse triple product for 43 seconds and took in 1.8 GJ of heating over 360 seconds. That is energy put in, not fusion electricity. A note of 30 June 2025 says unpublished JET pulses may share the lead. (<a class=\"ext\" href=\"https://www.ipp.mpg.de/5532945/w7x\" target=\"_blank\" rel=\"noreferrer\">Max Planck Institute for Plasma Physics</a>)</p><p><strong>France: a national strategy.</strong> Published in November 2026, it sets aims for WEST, ITER and laser fusion. It gives no date for a French fusion plant feeding the grid. (<a class=\"ext\" href=\"https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-11/Strate%CC%81gie%20nationale%20franc%CC%A7aise%20pour%20l%E2%80%99e%CC%81nergie%20de%20fusion%20VF.pdf\" target=\"_blank\" rel=\"noreferrer\">French government, in French</a>)</p>"
+  # JT-60SA slipped from end 2026 to early 2027, and the Cabinet Office roadmap is public.
+  - slug: fusion-programmes
+    find: "Integrated commissioning is underway. New experiments are expected at the end of 2026 for about six months. First low-power plasmas were late 2023, then about two years of upgrades. (<a class=\"ext\" href=\"https://fusionforenergy.europa.eu/news/europe-and-japan-restart-jt-60sa\" target=\"_blank\" rel=\"noreferrer\">Fusion for Energy, 13 Mar 2026</a>) A Cabinet Office page for a 2030s demonstration target was not published. The NIFS homepage was published and states no electrical watts."
+    replace: "First low-power plasmas came in late 2023, followed by about two years of upgrades. The vessel was closed in November 2026, and new plasmas are expected in early 2027. In March the date had still been the end of 2026. (<a class=\"ext\" href=\"https://fusionforenergy.europa.eu/news/jt60sa-vacuum-pumping-commissioning-upgrades\" target=\"_blank\" rel=\"noreferrer\">Fusion for Energy, 23 Nov 2026</a>) The government's roadmap of 21 July 2026 aims to demonstrate power generation in the 2030s. (<a class=\"ext\" href=\"https://www8.cao.go.jp/cstp/fusion/260721_roadmap.pdf\" target=\"_blank\" rel=\"noreferrer\">Cabinet Office</a>)"
+  # The 2050s goal has been overtaken.
+  - slug: fusion-programmes
+    find: "and a rolling plan for electricity demonstration in the 2050s. (<a class=\"ext\" href=\"https://www.kfe.re.kr/menu.es?mid=a20201020100\" target=\"_blank\" rel=\"noreferrer\">KFE</a>)</p>"
+    replace: "and a rolling plan for electricity demonstration in the 2050s. (<a class=\"ext\" href=\"https://www.kfe.re.kr/menu.es?mid=a20201020100\" target=\"_blank\" rel=\"noreferrer\">KFE</a>) A faster plan has since been laid over it. The institute began designing a compact demonstration reactor in 2026, with ground-breaking targeted for 2030 and a power demonstration by 2035. (<a class=\"ext\" href=\"https://mbiz.heraldcorp.com/article/10779241\" target=\"_blank\" rel=\"noreferrer\">Herald Business, 10 Jun 2026</a>)</p>"
+  # Adds the proposed roadmap.
+  - slug: fusion-programmes
+    find: "IPR operates ADITYA and SST and hosts ITER-India. No electrical output is stated. (<a class=\"ext\" href=\"https://www.ipr.res.in/\" target=\"_blank\" rel=\"noreferrer\">IPR</a>)"
+    replace: "IPR operates ADITYA and SST and hosts ITER-India. No electrical output is stated. (<a class=\"ext\" href=\"https://www.ipr.res.in/\" target=\"_blank\" rel=\"noreferrer\">IPR</a>) Its scientists propose a next machine of about 170 MW, SST-Bharat, and a demonstration reactor by the 2060s. Both are proposals. (<a class=\"ext\" href=\"https://shaastramag.iitm.ac.in/interview/india-needs-national-fusion-energy-mission-ipr-director-dinesh-aswal\" target=\"_blank\" rel=\"noreferrer\">Shaastra interview with the director</a>)"
+  # The machine's status is published.
+  - slug: fusion-programmes
+    find: "A Kurchatov or Rosatom page with a device watt or a plant date was not found. Membership is not electricity."
+    replace: "Its T-15MD tokamak made a first plasma in March 2023 and has reached a current of 0.6 million amperes, against a design of 2 million. (<a class=\"ext\" href=\"https://conferences.iaea.org/event/392/contributions/35634/attachments/19708/35784/Manuscript_Kirneva.pdf\" target=\"_blank\" rel=\"noreferrer\">Kurchatov Institute paper, IAEA conference</a>) We found no Russian date for a fusion plant."
+  # Process wording.
+  - slug: fusion-programmes
+    find: "The source states no grid megawatts and no plant date."
+    replace: "It names no grid megawatts and no plant date."
+  # Process wording.
+  - slug: fusion-programmes
+    find: "Primary pages published. 11 June 2025:"
+    replace: "11 June 2025:"
+  # Process wording.
+  - slug: fusion-programmes
+    find: "The same source calls Alpha"
+    replace: "The company now calls Alpha"
+  # The $3 billion is superseded.
+  - slug: fusion-programmes
+    find: "are on the same source. SPARC is the net-energy machine; CFS says electricity starts only when ARC operates. Capital on that source: almost $3 billion since 2018. A queue request is not a meter. 0 W."
+    replace: "are part of the plan. SPARC is the net-energy machine; CFS says electricity starts only when ARC operates. A place in the queue is not a plant. 0 W."
+  # The company's own release replaces a supplier's boilerplate.
+  - slug: fusion-programmes
+    find: "Fujikura's 30 September 2026 release states, in its CFS boilerplate, that CFS has raised $4 billion. That is a later company-side figure, not an audit. (<a class=\"ext\" href=\"https://www.fujikura.co.jp/en/news/pressrelease/20260930cfsarc1km.html\" target=\"_blank\" rel=\"noreferrer\">Fujikura</a>)"
+    replace: "On 30 July 2026 CFS announced a further $1 billion, for $4 billion raised in total. (<a class=\"ext\" href=\"https://cfs.energy/news-and-media/commonwealth-fusion-systems-raises-another-1-billion-bringing-total-capital-raised-to-4-billion/\" target=\"_blank\" rel=\"noreferrer\">CFS, 30 Jul 2026</a>)"
+  # Process wording.
+  - slug: fusion-programmes
+    find: "<p>No audited global km/year census replaced the 2022–23 workshop slides. What was published:</p>"
+    replace: "<p>No audited count of the world's yearly tape output exists. What the makers say:</p>"
+  # Process wording.
+  - slug: fusion-programmes
+    find: "Company claim. The source has no date."
+    replace: "Company claim, undated."
+  # Gives the reader the link.
+  - slug: fusion-programmes
+    find: "An order, not an annual rate. Supplier claim. Same Fujikura URL."
+    replace: "An order, not an annual rate. Supplier claim. (<a class=\"ext\" href=\"https://www.fujikura.co.jp/en/news/pressrelease/20260930cfsarc1km.html\" target=\"_blank\" rel=\"noreferrer\">Fujikura, 30 Sep 2026</a>)"
+  # Process wording.
+  - slug: fusion-programmes
+    find: "Faraday Factory Japan, SuperPower and THEVA homepages were published. None states a current km/year."
+    replace: "Faraday Factory Japan, SuperPower and THEVA state no current km/year."
+  # Grammar.
+  - slug: fusion-programmes
+    find: "A better route for that person is a nuclear series crew or at utility-scale generation plus wires. See <a class=\"in\" href=\"/kb/read/where-to-point-people/\">the actions page</a>."
+    replace: "A better route for that person is a nuclear series crew, or utility-scale generation and the wires that serve it. See <a class=\"in\" href=\"/kb/read/where-to-point-people/\">where people can act</a>."
+  # The programme states a date.
+  - slug: fusion-programmes
+    find: "<td>none stated. First plasma is scheduled late 2027. The plan predicts fusion heat, not metered electricity.</td><td><a class=\"ext\" href=\"https://euro-fusion.org/wp-content/uploads/2025/11/BEST-Research-Plan-v1.1.pdf\" target=\"_blank\" rel=\"noreferrer\">BEST Research Plan v1.1</a></td>"
+    replace: "<td>about 2030, programme claim, as a demonstration. Construction is due to finish at the end of 2027.</td><td><a class=\"ext\" href=\"https://english.hf.cas.cn/nr/hm/202601/t20260119_1145868.html\" target=\"_blank\" rel=\"noreferrer\">Hefei Institutes of Physical Science, Jan 2026</a></td>"
+  # Slipped from the end of 2026.
+  - slug: fusion-programmes
+    find: "<td>none stated. Experiments resume end of 2026. The machine supports ITER.</td>"
+    replace: "<td>none stated. Plasmas resume in early 2027. The machine supports ITER.</td>"
+  # Current source for the date.
+  - slug: fusion-programmes
+    find: "<a class=\"ext\" href=\"https://fusionforenergy.europa.eu/news/europe-and-japan-restart-jt-60sa\" target=\"_blank\" rel=\"noreferrer\">F4E, 13 Mar 2026</a>"
+    replace: "<a class=\"ext\" href=\"https://fusionforenergy.europa.eu/news/jt60sa-vacuum-pumping-commissioning-upgrades\" target=\"_blank\" rel=\"noreferrer\">F4E, 23 Nov 2026</a>"
+  # The 2050s goal has been overtaken.
+  - slug: fusion-programmes
+    find: "<td>none stated. KFE's rolling plan is electricity demonstration in the 2050s, not a KSTAR grid date.</td><td><a class=\"ext\" href=\"https://www.kfe.re.kr/menu.es?mid=a20201020100\" target=\"_blank\" rel=\"noreferrer\">KFE 4th master plan</a></td>"
+    replace: "<td>none stated for KSTAR. Korea aims to demonstrate power by 2035 with a separate compact reactor.</td><td><a class=\"ext\" href=\"https://mbiz.heraldcorp.com/article/10779241\" target=\"_blank\" rel=\"noreferrer\">Herald Business, 10 Jun 2026</a></td>"
+  # Source found.
+  - slug: fusion-programmes
+    find: "<tr><td>Russia T-15MD</td><td>none stated</td><td>open</td></tr>"
+    replace: "<tr><td>Russia T-15MD</td><td>none stated. A hydrogen research machine, running since March 2023.</td><td><a class=\"ext\" href=\"https://conferences.iaea.org/event/392/contributions/35634/attachments/19708/35784/Manuscript_Kirneva.pdf\" target=\"_blank\" rel=\"noreferrer\">Kurchatov Institute paper</a></td></tr>"
+  # The early 2030s date is for net energy, not electricity.
+  - slug: fusion-programmes
+    find: "<tr><td>Proxima Alpha</td><td>early 2030s, company claim</td>"
+    replace: "<tr><td>Proxima Alpha</td><td>none stated. Alpha is to show net energy in the early 2030s, and a power plant would follow. Company claim.</td>"
+  # Four of the five companies do state a date.
+  - slug: fusion-programmes
+    find: "<tr><td>Helion, TAE, Zap, General Fusion, Tokamak Energy</td><td>none stated</td><td>open</td></tr>"
+    replace: "<tr><td>Helion Orion</td><td>2028, company claim, with full power in 2029 or 2030. At least 50 MW.</td><td><a class=\"ext\" href=\"https://world-nuclear.org/information-library/current-and-future-generation/nuclear-fusion-power\" target=\"_blank\" rel=\"noreferrer\">World Nuclear Association</a></td></tr><tr><td>TAE Da Vinci</td><td>2031, company claim. 50 MW.</td><td><a class=\"ext\" href=\"https://www.fusionindustryassociation.org/wp-content/uploads/2026/07/FIA-Industry-report-2026_d9.pdf\" target=\"_blank\" rel=\"noreferrer\">FIA survey, Jul 2026</a></td></tr><tr><td>General Fusion</td><td>about 2035, company claim. About 300 MW.</td><td><a class=\"ext\" href=\"https://www.fusionindustryassociation.org/wp-content/uploads/2026/07/FIA-Industry-report-2026_d9.pdf\" target=\"_blank\" rel=\"noreferrer\">FIA survey, Jul 2026</a></td></tr><tr><td>Zap Energy</td><td>late 2030s, company claim. 50 MW per module.</td><td><a class=\"ext\" href=\"https://www.fusionindustryassociation.org/wp-content/uploads/2026/07/FIA-Industry-report-2026_d9.pdf\" target=\"_blank\" rel=\"noreferrer\">FIA survey, Jul 2026</a></td></tr><tr><td>Tokamak Energy</td><td>none stated</td><td><a class=\"ext\" href=\"https://www.fusionindustryassociation.org/wp-content/uploads/2026/07/FIA-Industry-report-2026_d9.pdf\" target=\"_blank\" rel=\"noreferrer\">FIA survey, Jul 2026</a></td></tr>"
+  # Process wording.
+  - slug: fusion-fuel-cycle
+    find: "<p>What each lead said on that source:</p>"
+    replace: "<p>What each lead says:</p>"
+  # Process wording.
+  - slug: fusion-fuel-cycle
+    find: "The source states no construction date for a Chinese electricity plant."
+    replace: "No construction date for a Chinese electricity plant is given."
+  # Process wording.
+  - slug: fusion-fuel-cycle
+    find: "The source states no watt and no date for that device."
+    replace: "No power and no date are given for that device."
+  # Repairs a fragment and adds what is published.
+  - slug: fusion-fuel-cycle
+    find: "<p>India. Institute for Plasma Research homepage and the ITER-India homepage state no breeding-blanket programme. No programme is stated.</p>"
+    replace: "<p>India. We found no published breeding-blanket programme. The Institute for Plasma Research says its proposed next machine, SST-Bharat, would test <a class=\"ext\" href=\"https://shaastramag.iitm.ac.in/interview/india-needs-national-fusion-energy-mission-ipr-director-dinesh-aswal\" target=\"_blank\" rel=\"noreferrer\">tritium breeding blankets</a>. That machine is a proposal.</p>"
+  # Process wording.
+  - slug: fusion-fuel-cycle
+    find: "<p>Russia. No Rosatom or Kurchatov breeding-blanket page was found.</p>"
+    replace: "<p>Russia. We found no published breeding-blanket programme from Rosatom or the Kurchatov Institute.</p>"
+  # Process wording.
+  - slug: fusion-fuel-cycle
+    find: "<p>Ontario Power Generation, as archived 27 July 2026: OPG is North America's only non-military supplier of tritium. It is formed"
+    replace: "<p>Ontario Power Generation (OPG) says it is North America's only non-military supplier of tritium. The tritium is formed"
+  # Process wording.
+  - slug: fusion-fuel-cycle
+    find: "which the source calls the world's largest tritium processing facility. The source states no kilograms per year. The same source says the Laurentis team"
+    replace: "which OPG calls the world's largest tritium processing facility. It gives no kilograms per year. OPG also says its Laurentis team"
+  # The sentence said the temperature was not abundant.
+  - slug: fusion-fuel-cycle
+    find: "The company says it needs about 200 million degrees Celsius and is not naturally abundant on Earth. Tritium's half-life on that source is 12.3 years."
+    replace: "The company says the reaction needs about 200 million degrees Celsius and that helium-3 is not naturally abundant on Earth. Tritium's half-life is 12.3 years."
+  # Process wording.
+  - slug: fusion-fuel-cycle
+    find: "The source states no electrical output. Direct conversion"
+    replace: "Helion gives no electrical output. Direct conversion"
+  # Grammar.
+  - slug: fusion-fuel-cycle
+    find: "A better route for that person is a nuclear series crew or at utility-scale generation plus wires. See <a class=\"in\" href=\"/kb/read/where-to-point-people/\">the actions page</a>."
+    replace: "A better route for that person is a nuclear series crew, or utility-scale generation and the wires that serve it. See <a class=\"in\" href=\"/kb/read/where-to-point-people/\">where people can act</a>."
+  # Process wording.
+  - slug: fusion-fuel-cycle
+    find: "The operating extraction plant named by the source is Ontario Power Generation at Darlington."
+    replace: "The operating extraction plant is Ontario Power Generation's at Darlington."
+  # Fragments, and efficiency does change the power delivered.
+  - slug: high-temperature-materials
+    find: "Efficiency is not the metric. The ceiling is why a future thermal cycle is narrow. The plant is not built. The same functional-materials slide says beryllium supply is scarce. That can bind a ceramic-breeder blanket later. It is not a 2026 watt."
+    replace: "A lower ceiling means less of the heat can become electricity. No such plant has been built. The same slides say beryllium supply is scarce, which could hold back blankets made of ceramic pebbles."
+  # Process wording.
+  - slug: high-temperature-materials
+    find: "The December 2025 slides still print the about-550°C ceiling and lab-scale oxide-dispersion steel. The later page is the status."
+    replace: "The IAEA slides of December 2025 still give a ceiling of about 550°C and still place oxide-dispersion steel at laboratory scale."
+  # Fragments.
+  - slug: high-temperature-materials
+    find: "No megawatts on the source. Not a fusion first wall. Not a grid connection."
+    replace: "These are steels for fission reactors, not for a fusion first wall."
+  # Process wording. The facility is under construction.
+  - slug: high-temperature-materials
+    find: "Civil engineering works are underway. The source gives no watts and no completed irradiation."
+    replace: "Civil engineering works are underway. No sample has been irradiated there yet."
+  # Broken sentence.
+  - slug: high-temperature-materials
+    find: "That source does not give that excavation had begun. A neutron source"
+    replace: "No start of excavation had been reported by then. A neutron source"
+  # Fragments and a sentence starting in lower case.
+  - slug: high-temperature-materials
+    find: "Not a coupon irradiation. <a class=\"in\" href=\"/kb/read/where-to-point-people/\">the actions page</a>."
+    replace: "Testing metal samples adds no power this decade. See <a class=\"in\" href=\"/kb/read/where-to-point-people/\">where people can act</a>."
+  # Process wording.
+  - slug: high-temperature-materials
+    find: "The same source states that heat-resistant steel EP 823-Sh"
+    replace: "VNIINM also says that heat-resistant steel EP 823-Sh"
+
+  # ---- checked against the sources on 24 Dec 2026: space ----
+  # Broken sentence about the research, not the subject.
+  - slug: launch-cadence
+    find: "None of these pages prints that watt."
+    replace: "No payload is one yet."
+  # The file is updated daily; the time stamp was stale.
+  - slug: launch-cadence
+    find: "Jonathan McDowell's attempt file, dated 2026 Nov 26 2327:28, counts"
+    replace: "Jonathan McDowell's attempt file counts"
+  # Same stale time stamp.
+  - slug: launch-cadence
+    find: "The reaching-orbit file, dated 2026 Nov 26 2327:58, counts"
+    replace: "The reaching-orbit file counts"
+  # The series counts empty test ships as payload (launch.tsv, OrbPay 120.000).
+  - slug: launch-cadence
+    find: "It prints no update date. Derived from those two tonnage rows: 24.8% per year over ten years."
+    replace: "Derived from those two tonnage rows: 24.8% per year over ten years. The 2025 figure counts three empty Starship test ships as 120 t of payload each; without them it is 2,834.0 t and the growth is 23.4% per year."
+  # The columns are by owner country, not launcher (Space Activities in 2025, Table 7). Also unreadable wording.
+  - slug: launch-cadence
+    find: "One country's column holds the mass pipe. A stoppage of that pipe would stall most new mass. It would not stall the watt series, because the tonnes are not plants."
+    replace: "These columns sort payloads by the country that owns them, which can differ from the country that launched them, and the United States figure includes the 360 t of empty test ships. Most of the mass belongs to one country's satellites, so a stop to its launches would stall most new mass. It would not change the power humanity uses, because the tonnes are not power plants."
+  # Stale by four weeks.
+  - slug: launch-cadence
+    find: "The 2026 row is not a year. Through the attempt-file date it prints 278 attempts and 2,767.1 t. That does not exceed 2025's 3,194.0 t."
+    replace: "By 23 December 2026 the same files count 304 attempts and 3,061.1 t for the year, against 329 and 3,194.0 t in all of 2025."
+  # Dead link (404); the report has a new address.
+  - slug: launch-cadence
+    find: "https://space-economy.esa.int/documents/ESA%20Report%20on%20the%20Space%20Economy%202026%20-%20public_6a54dcb2dc6f2.pdf"
+    replace: "https://space-economy.esa.int/library/report-on-the-space-economy-2026"
+  # Tonnage is by owner; second sentence said nothing.
+  - slug: launch-cadence
+    find: "61.1 t. That is the catalog column.</p>"
+    replace: "61.1 t of Russian-owned payload.</p>"
+  # Growth without the empty test ships.
+  - slug: launch-cadence
+    find: "A derived 24.8% per year in payload tonnes does not raise"
+    replace: "Growth of about 23% per year in payload tonnes does not raise"
+  # By owner; broken sentence removed.
+  - slug: launch-cadence
+    find: "mostly one country's column on the catalog. Neither series prints a watt."
+    replace: "mostly owned in one country in the catalog."
+  # Sentence about the research, not the subject.
+  - slug: launch-cadence
+    find: "That delivery is not on these pages."
+    replace: "No such delivery has been reported."
+  # A current price exists (KeepTrack, citing Spaceflight Now and SpaceX's sheet).
+  - slug: space-industry-survey
+    find: "Current $/kg was not confirmed from a live price sheet."
+    replace: "SpaceX lists a whole Falcon 9 at $74 million in 2026, by press reports of its price sheet; <a class=\"in\" href=\"/kb/read/launch-prices/\">launch prices</a> gives the series."
+  # Dead link (404).
+  - slug: space-industry-survey
+    find: "It points customers to <a class=\"ext\" href=\"https://www.spacex.com/media/Capabilities&amp;Services.pdf\" target=\"_blank\" rel=\"noreferrer\">https://www.spacex.com/media/Capabilities&amp;Services.pdf</a> for the standard"
+    replace: "It points customers to a price sheet on SpaceX's site, at an address that no longer answers, for the standard"
+  # Stale.
+  - slug: space-industry-survey
+    find: "2026 YTD 278. Reaching orbit (tab1b, also published): 257; 321; 271"
+    replace: "2026 to 23 December 304. Reaching orbit: 257; 321; 297"
+  # Stale.
+  - slug: space-industry-survey
+    find: "last updated 2026 Nov 26, counts 262 orbital attempts in 2024, 329 in 2025, and 278 in 2026 through that date."
+    replace: "updated 23 December 2026, counts 262 orbital attempts in 2024, 329 in 2025, and 304 in 2026 so far."
+  # Stale.
+  - slug: space-industry-survey
+    find: "counts 257, 321, and 271 launches"
+    replace: "counts 257, 321, and 297 launches"
+  # Stale.
+  - slug: space-industry-survey
+    find: "2026 YTD: 2767.1 t"
+    replace: "2026 to 23 December: 3061.1 t"
+  # Stale; and the series counts empty ships and sorts by owner.
+  - slug: space-industry-survey
+    find: "and 2,767.1 t in 2026 through the same 26 Nov 2026 update. The 2025 split is"
+    replace: "and 3,061.1 t in 2026 to 23 December. These totals count each empty Starship test ship as 120 t: four in 2024, three in 2025 and five in 2026. Without them the figures are 2,145.4, 2,834.0 and 2,461.1 t. The 2025 split, by the country that owns the payload, is"
+  # Research process, no longer true of 2026.
+  - slug: space-industry-survey
+    find: " The live pay.html summary matches the 2025 and 2026 totals."
+    replace: ""
+  # Same conclusion (about two years) on the right base.
+  - slug: space-industry-survey
+    find: "At ~3,200 t/year, one NASA"
+    replace: "At about 2,830 t a year, leaving out test ships, one NASA"
+  # The tonnage series does count them.
+  - slug: space-industry-survey
+    find: "Starship test flights are included as attempts but did not add lasting payload mass."
+    replace: "Starship test flights are included as attempts, and the tonnage table counts each empty ship as 120 t of payload, although none stayed in orbit."
+  # $100 million per metric ton is $100,000 per kilogram, a factor of 100 more.
+  - slug: space-industry-survey
+    find: "it would be $1,000/kg to the lunar surface at 100 t, still"
+    replace: "it would be $100,000/kg to the lunar surface, still"
+  # The NASA release is dated 2 March 2025.
+  - slug: space-industry-survey
+    find: "at 3:34 a.m. EST on a Sunday near Mons Latreille"
+    replace: "at 3:34 a.m. EST on Sunday 2 March 2025 near Mons Latreille"
+  # The date is known.
+  - slug: space-industry-survey
+    find: " The source does not state the calendar date."
+    replace: ""
+  # The annual report states it.
+  - slug: space-industry-survey
+    find: "100 launches; 300 kg to LEO; price not stated"
+    replace: "100 launches; 300 kg to LEO; $8.5 million average revenue per launch in 2025"
+  # Superseded by the figure below.
+  - slug: space-industry-survey
+    find: "No dollar price or $/kg is on the source. The FY2025 Form 10-K"
+    replace: "The FY2025 Form 10-K"
+  # The filing does state it: revenue per launch $8.5m, $7.8m, $7.1m.
+  - slug: space-industry-survey
+    find: "higher average selling price for launch services, but it does not state an Electron price."
+    replace: "higher average selling price for launch services. It puts average revenue per launch at $8.5 million in 2025, $7.8 million in 2024 and $7.1 million in 2023. With 300 kg on board that is about $28,300/kg (derived)."
+  # Stale and incomplete.
+  - slug: space-industry-survey
+    find: "flights on 2024-07-09 and 2026-08-27; next NET 2026-11-23; price not stated"
+    replace: "ten flights from 9 July 2024 to 24 November 2026; next planned for early January 2027; no list price"
+  # The flight list was stale and left out seven flights; the page it came from is gone.
+  - slug: space-industry-survey
+    find: "ESA's Ariane page states the first Ariane 6 launch on 9 July 2024, the previous launch on 27 August 2026 (VA270, MTG-I2, two boosters), and the next launch no earlier than 23 November 2026 (VA271, four boosters, 36 Amazon Leo satellites). No launch price or payload mass is on the source. European annual tonnes are in the McDowell tonnage table already cited, not published there."
+    replace: "Ariane 6 first flew on 9 July 2024, four times in 2025 and five times in 2026, the last on 24 November with four boosters and a load of Amazon Leo satellites (<a class=\"ext\" href=\"https://planet4589.org/space/gcat/tsv/launch/launch.tsv\" target=\"_blank\" rel=\"noreferrer\">launch list</a>). ESA gives a payload to low orbit of 10.3 t with two boosters and 21.6 t with four. Arianespace publishes no price. ESA's contract for the Sentinel-1D launch in November 2025 was €82.07 million, which may include more than the launch (<a class=\"ext\" href=\"https://keeptrack.space/deep-dive/how-much-does-a-falcon-9-launch-cost\" target=\"_blank\" rel=\"noreferrer\">price review</a>)."
+  # Dead link (404).
+  - slug: space-industry-survey
+    find: "https://www.esa.int/Enabling_Support/Space_Transportation/Ariane"
+    replace: "https://www.esa.int/articles/about-us/directorates/space-transportation/launch-vehicles/ariane-6-overview"
+  # A current price exists.
+  - slug: space-industry-survey
+    find: "No current Falcon 9 list price was confirmed. The last clean NASA-stated advertised figure published is $62 million / $2,720/kg to LEO in a 2018 paper."
+    replace: "Falcon 9's list price has risen from $62 million in 2018 to $74 million in 2026, by press reports of SpaceX's sheet, while flying one is thought to cost the company about $15 million (<a class=\"ext\" href=\"https://keeptrack.space/deep-dive/how-much-does-a-falcon-9-launch-cost\" target=\"_blank\" rel=\"noreferrer\">price review</a>)."
+  # Owner column read as launcher; wording unreadable.
+  - slug: space-industry-survey
+    find: "2025 global payload mass in McDowell's table is 3,194.0 t, of which the USA is 2,712.0 t. One operator class dominates the mass pipe. A grounding of that pipe stalls most new mass to orbit."
+    replace: "2025 global payload mass in McDowell's table is 3,194.0 t, or 2,834.0 t without empty Starship test ships. Starlink satellites alone are 1,989 t of it (derived), so a grounding of Falcon 9 would stall most new mass to orbit."
+  # Overtaken by Flight 16.
+  - slug: space-industry-survey
+    find: "Starship Flight 15, on SpaceX's own page, caught the ship and lost the booster, and states no delivered tonnes. Full rapid reuse and orbital refueling are not shown as routine in the sources."
+    replace: "Starship Flight 16 brought both stages back on 21 and 22 December 2026 (<a class=\"ext\" href=\"https://www.spacex.com/launches/starship-flight-16\" target=\"_blank\" rel=\"noreferrer\">SpaceX</a>). No recovered ship has flown again, and transfer of propellant between ships in orbit has not been shown."
+  # The price is known.
+  - slug: space-industry-survey
+    find: "Electron at 300 kg to LEO and 100 flights, with no published price, does not move global $/kg."
+    replace: "Electron, at 300 kg to LEO, 100 flights and about $28,300/kg, does not move global $/kg."
+  # Unreadable wording.
+  - slug: space-industry-survey
+    find: "Ariane 6 flight results without a price, at European catalogued upmass of tens of tonnes per year, do not"
+    replace: "Ariane 6, with no list price and European launches of tens of tonnes a year, does not"
+  # Garbled sentence.
+  - slug: space-industry-survey
+    find: "and flags-and-footprints, including crew lunar flybys advertised on SpaceX pages, do not change $/kg or annual tonnes unless a published price or cadence number says they do. None published here does."
+    replace: "and crewed lunar flybys have not changed $/kg or annual tonnes."
+  # Broken sentence.
+  - slug: space-industry-survey
+    find: "Orbital manufacturing pages published show reentry"
+    replace: "Orbital manufacturers have shown reentry"
+  # Leftover from the research process.
+  - slug: space-solar-survey
+    find: " Outside the preferred 2018-2026 window, but it is the measured figure in the report."
+    replace: " It is a measured figure."
+  # Garbled sentence.
+  - slug: space-solar-survey
+    find: "that assumption has not been measured again."
+    replace: "that is an assumption of the model."
+  # Extraction error; the report's figures are 2,321 and 3,960.
+  - slug: space-solar-survey
+    find: "The PDF text reads 2,3216 launches for RD1, likely 2,321 with a footnote marker attached. Most launches"
+    replace: "RD1 needs 2,321 launches and RD2 needs 3,960. Most launches"
+  # Leftover from the research process.
+  - slug: space-solar-survey
+    find: "Neither study was treated as settling the other."
+    replace: "The two have not been reconciled."
+  # The outcome is public.
+  - slug: space-solar-survey
+    find: "No delivered-watt, mass, or $/kg figure is here. No source states the post-2025 decision."
+    replace: "The ministers met in November 2025, and ESA's published list of every optional programme they funded has no line for SOLARIS or space solar power (<a class=\"ext\" href=\"https://esamultimedia.esa.int/docs/corporate/CM25_document100.pdf\" target=\"_blank\" rel=\"noreferrer\">ESA council document</a>)."
+  # The outcome is public.
+  - slug: space-solar-survey
+    find: "decision gate end of 2025; subscale demonstrator not yet a committed flight"
+    replace: "not on the list of programmes funded in November 2025; no demonstrator ordered"
+  # Says the paper was not published; it was.
+  - slug: space-solar-survey
+    find: "Both are secondary; the Chinese journal paper was not published. Neither 2030 watt figure is confirmed."
+    replace: "Both are secondary reports of the same Chinese journal paper, so neither 2030 figure is confirmed."
+  # 2026-12-03 is when it was read, not when it was published.
+  - slug: space-solar-survey
+    find: "JAXA SSPS FAQ (undated page, published 2026-12-03):"
+    replace: "JAXA SSPS FAQ (undated page):"
+  # Leftover from the research process.
+  - slug: space-solar-survey
+    find: "This is the published JAXA beamed-power record with watts and meters. It is 2015, outside the preferred 2018-2026 window."
+    replace: "This is JAXA's published result with both watts and meters."
+  # 2e13 / 1.8e3 = 1.1e10.
+  - slug: space-solar-survey
+    find: "1.8 kW is negligible against 2e13 W by about eleven orders of magnitude."
+    replace: "1.8 kW is negligible against 2e13 W by about ten orders of magnitude."
+  # Leftover from the research process.
+  - slug: space-solar-survey
+    find: " (navy.mil and nrl.navy.mil pages could not be loaded)"
+    replace: ""
+  # Repeats the first sentence.
+  - slug: space-solar-survey
+    find: " Journalism reprint, not the NRL primary page."
+    replace: ""
+  # Garbled; power records are higher.
+  - slug: space-solar-survey
+    find: "Longest published high-power laser record. Still milliwatt-to-kilowatt prototype scale"
+    replace: "Longest laser transmission at this power. Still prototype scale"
+  # Leftover from the research process.
+  - slug: space-solar-survey
+    find: " The company's own page could not be checked."
+    replace: ""
+  # Leftover from the research process.
+  - slug: space-solar-survey
+    find: "Year is not stated on the source (the linked NRL release could not be loaded)."
+    replace: "The page gives no year."
+  # Broken sentence; a larger company claim exists (exterrajsc.com).
+  - slug: space-solar-survey
+    find: "published laser records stop at 800 W and 8.6 km, with &gt;20% conversion only at shorter range."
+    replace: "The longest laser record is 800 W over 8.6 km, with &gt;20% conversion only at shorter range. One company, Star Catcher, claims more than 1.1 kW."
+  # 0.3 is meters, not km; the record is 30 kW at Goldstone in 1975; the ratio was wrong.
+  - slug: space-solar-survey
+    find: "Demonstrated beams are 0.3-8.6 km and hundreds of watts to 1.6 kW. That is eleven orders of magnitude below 2e13 W and does not measure a growth rate of usable power."
+    replace: "Demonstrated beams have crossed between 0.3 m and 8.6 km. The most power received is still the 30 kW of a 1975 NASA test (<a class=\"ext\" href=\"https://ntrs.nasa.gov/citations/19770024669\" target=\"_blank\" rel=\"noreferrer\">Goldstone</a>), almost nine orders of magnitude below 2e13 W."
+  # Note to the researcher, not to the reader.
+  - slug: space-solar-survey
+    find: "at hundreds of watts to 1.6 kW are prototype data. Reporting them as progress toward grid SBSP without the watt ratio misstates the metric."
+    replace: "at hundreds of watts to 1.6 kW are prototype data."
+  # The 1.4% was not explained.
+  - slug: beamed-power
+    find: "They do not move the 1.4% rate. Company dates stay company claims."
+    replace: "They do not move the 1.4% a year at which total power grows. Company dates are company claims."
+  # Broken sentence.
+  - slug: beamed-power
+    find: "The later page governs: not launched, demonstration aimed in FY2027."
+    replace: "The later account is the current one: the satellite has not been launched, and the demonstration is aimed at FY2027."
+  # Note to the researcher.
+  - slug: beamed-power
+    find: " The United States is one country in that table, not the programme."
+    replace: ""
+  # Note to the researcher.
+  - slug: beamed-power
+    find: "A post on the Japanese demonstration does not add a grid watt. The individual"
+    replace: "The individual"
+  # Sentence about the research, not the subject.
+  - slug: beamed-power
+    find: "No source names that owner."
+    replace: "No company has done that yet."
+
+  # ---- checked against the sources on 24 Dec 2026: systems ----
+  # Sentence fragment.
+  - slug: trajectory-risks
+    find: "<p>Only shocks that cut energy growth for years.</p>"
+    replace: "<p>Each case below cut the supply of energy, or its growth, for years, or shows a step that depends on very few suppliers.</p>"
+  # The IAEA figures are worldwide.
+  - slug: trajectory-risks
+    find: "Western reactor connection rate</h3>"
+    replace: "World reactor fleet: growth in the 1970s and 80s against the 1990s</h3>"
+  # Says what is counted: net growth of the world fleet.
+  - slug: trajectory-risks
+    find: "301 GW(e) added over the 1970s-1980s (332 units); 31 GW(e) added in the 1990s (19 units). Derived: 15.05 vs 3.1 GW(e)/year."
+    replace: "The world fleet grew by 301 GW(e) over the 1970s and 1980s (332 units) and by 31 GW(e) in the 1990s (19 units). Derived: 15.05 vs 3.1 GW(e)/year, net of closures."
+  # The source gives net fleet growth, not connections.
+  - slug: trajectory-risks
+    find: "After TMI and Chernobyl, grid connections collapsed relative to the 1970s-1980s build. IAEA: units"
+    replace: "After the accidents at Three Mile Island and Chernobyl, the growth of the world fleet slowed to about a fifth. IAEA: units"
+  # Same.
+  - slug: trajectory-risks
+    find: "Derived average connect rate: 15.05 GW(e)/year"
+    replace: "Derived average net growth: 15.05 GW(e)/year"
+  # Same.
+  - slug: trajectory-risks
+    find: "of nuclear connections, sustained through the 1990s"
+    replace: "of net nuclear growth, sustained through the 1990s"
+  # No Western rate is given.
+  - slug: trajectory-risks
+    find: "extending the low Western connect rate rather than replacing it"
+    replace: "extending the slow build of the last thirty years"
+  # No Western rate is given.
+  - slug: trajectory-risks
+    find: "so the Western connect-rate collapse is not a physical ceiling"
+    replace: "so the slowdown of the 1990s is not a physical ceiling"
+  # No Western rate is given.
+  - slug: trajectory-risks
+    find: "restored a Western GW/year rate after the 1980s"
+    replace: "restored the build rate of the 1980s"
+  # 68,076 is the planned 2027 total.
+  - slug: trajectory-risks
+    find: "2025 nameplate: Rosatom 29,133 / 68,076 thousand SWU/year (derived 42.8%). Urenco 17,300; CNNC 13,789; Orano 7,500."
+    replace: "2024 capacity: Rosatom 27,100 of 62,641 thousand SWU/year (derived 43.3%). Urenco 17,300; CNNC 10,613 (estimated); Orano 7,500. Planned for 2027: 68,076 in all."
+  # Wrong year.
+  - slug: trajectory-risks
+    find: "thousand SWU/year for 2025: Rosatom 29,133; Urenco 17,300; CNNC 13,789 (estimated); Orano 7,500; other 355; total 68,076. Derived 2025 shares: Rosatom 42.8%, top three 88.5%, four named operators 99.5%."
+    replace: "thousand SWU/year for 2024: Rosatom 27,100; Urenco 17,300; CNNC 10,613 (estimated); Orano 7,500; other 128; total 62,641. Derived 2024 shares: Rosatom 43.3%, top three 87.8%, four named operators 99.8%. The same table plans 68,076 for 2027 and 77,784 for 2030."
+  # Wrong year.
+  - slug: trajectory-risks
+    find: "one of them about 43% of 2025 nameplate SWU"
+    replace: "one of them about 43% of 2024 nameplate SWU"
+  # Newer year from the same page.
+  - slug: trajectory-risks
+    find: "2023: nuclear 84.1 TWh (8%). EIA cross-check, also published: about 6% of generation in 2023."
+    replace: "2023: nuclear 84.1 TWh (8%). 2024: 93.5 TWh (9%)."
+  # Newer year, and a process remark removed.
+  - slug: trajectory-risks
+    find: "The 6% versus 8% figures are not reconciled here.</li>"
+    replace: "The two sources count differently. In 2024 nuclear made 93.5 TWh, 9% of 1,011 TWh.</li>"
+  # WNA: Muroran tripled from four to twelve by early 2011.
+  - slug: trajectory-risks
+    find: "Order book full through end-2010. Current share: not in the source."
+    replace: "Order book full through end-2010. By early 2011 the same works had room for twelve a year."
+  # Process remark replaced by the newer year, already on the site.
+  - slug: trajectory-risks
+    find: "This is a cadence and mass fact, not a vulnerability write-up."
+    replace: "In 2025 there were 329 attempts, by Jonathan McDowell's catalogue."
+  # WNA page updated 22 December 2026.
+  - slug: capital-queues-and-build-balance
+    find: "101 starts vs 111 retirements over 20 years; ~80 reactors / 87,813 MWe gross under construction"
+    replace: "102 starts against 111 retirements, 2006 to 2025; 81 reactors, 88,570 MWe gross, under construction"
+  # Updated.
+  - slug: capital-queues-and-build-balance
+    find: "plans page updated 2 November 2026: over the past 20 years, 111 reactors were retired as 101 started operation. About 80 reactors are under construction, world total 87,813 gross MWe."
+    replace: "plans page updated 22 December 2026: from 2006 to 2025, 111 reactors were retired as 102 started operation. The table lists 81 reactors under construction, 88,570 gross MWe."
+  # Updated.
+  - slug: capital-queues-and-build-balance
+    find: "(starts minus retirements = -10)"
+    replace: "(starts minus retirements = -9)"
+  # Updated.
+  - slug: capital-queues-and-build-balance
+    find: "The construction stock is about 88 GW gross"
+    replace: "The construction stock is about 89 GW gross"
+  # Ten times the power is nine times the base in new power, not 100 TW.
+  - slug: capital-queues-and-build-balance
+    find: "One TW of average power on the 20.7 TW TES baseline moves K by ~0.002. Capital to move K by 0.1 (10x power, to ~2e14 W) is roughly 100 times a 1 TW average-watt build, before learning and bottlenecks."
+    replace: "One TW of average power moves K by about 0.002. Raising K by 0.1 means ten times the power, which is 171 TW more than the 19.02 TW of 2025, so about 171 times the cost of one average terawatt, before learning and bottlenecks. Derived."
+  # IRENA states that its solar factors are AC output over DC rating.
+  - slug: capital-queues-and-build-balance
+    find: "That capacity-factor pairing is an assumption; IRENA states PV costs are DC and does not, in the quoted sentences, state that the 16% factor is on the DC kilowatt."
+    replace: "The pairing is sound: IRENA gives both the cost and the solar capacity factor per kilowatt of panel rating (DC)."
+  # IRENA states it.
+  - slug: cost-and-learning-curves
+    find: "Whether that 16% is on the DC kilowatt is not stated in the quoted sentences."
+    replace: "IRENA gives the solar capacity factor per DC kilowatt too, so the two figures belong together."
+  # 20,000 km divided into a few thousand.
+  - slug: hts-conductors-and-magnets
+    find: "present world capacity is a few devices per year at most, before yield and in-field Ic losses"
+    replace: "a world capacity of a few thousand kilometres supplies only a fraction of one device a year, before yield and in-field Ic losses"
+  # Editing leftover.
+  - slug: enabling-materials-and-robotics
+    find: "<p>Deep fill: <a class=\"in\" href=\"/kb/read/high-temp-materials/\">high-temperature materials</a>. Plate and coupons. 0 W.</p>"
+    replace: "<p>The entry on <a class=\"in\" href=\"/kb/read/high-temp-materials/\">high-temperature materials</a> compares the candidates.</p>"
+  # Editing leftover.
+  - slug: enabling-materials-and-robotics
+    find: "<p>Deep fill: <a class=\"in\" href=\"/kb/read/construction-robotics/\">construction robotics</a>. Shop hours and a claimed install rate. 0 W.</p>"
+    replace: "<p>The entry on <a class=\"in\" href=\"/kb/read/construction-robotics/\">construction robotics</a> lists the working examples.</p>"
+  # Nature Author Correction, s41586-025-09992-y.
+  - slug: ai-for-design
+    find: "at multigram scale. The published article does not"
+    replace: "at multigram scale. A correction in January 2026 confirmed 36 of 40 claimed successes and left four open. The published article does not"
+
+  # ---- checked against the sources on 24 Dec 2026: act ----
+  # Slogan; plainer words.
+  - slug: actions-for-people
+    find: "<p>One person does not add a terawatt. A person adds a skill, a company, or capital into a bottleneck that does. Aim for the bottleneck, not at a feeling of participation.</p>"
+    replace: "<p>One person does not add a terawatt. A person brings a skill, a company or money to a place where power is waiting for it.</p>"
+  # "Every construction start in 2020–2024 was Chinese or Russian" reads as location. WNISR says implemented by the Chinese or Russian nuclear industries, many abroad. The 6.3-year mean is from the 2025 edition; the 2026 edition gives 6.4 years on 31 units. Drops the stray "Storage is not a power plant."
+  - slug: actions-for-people
+    find: "<p>The binding facts: total energy grows at 1.4%/year. Nuclear net build in 2025 was about zero. China builds in a mean 6.3 years. Every construction start in 2020–2024 was Chinese or Russian. Fusion has no electrical watts, and UKAEA says it is unlikely to contribute significantly to global supply before 2050. In 2025 TES, renewables added 3.21 EJ and nuclear 0.33 EJ. Solar was 71% of the renewable increase. China was 56% of that increment. Storage is not a power plant.</p>"
+    replace: "<p>The facts that decide the rest: total energy grows at 1.4% a year. The world's reactor fleet barely grew in 2025. The 31 reactors China finished between 2016 and 2025 took 6.4 years each on average (<a class=\"ext\" href=\"http://www.worldnuclearreport.org/IMG/pdf/wnisr2026-table02.pdf\" target=\"_blank\" rel=\"noreferrer\">WNISR 2026</a>). From 2020 to 2024 every construction start in the world, 40 of them, was carried out by the Chinese or the Russian nuclear industry, some of them abroad (<a class=\"ext\" href=\"https://www.worldnuclearreport.org/World-Nuclear-Industry-Status-Report-2025-HTML-version\" target=\"_blank\" rel=\"noreferrer\">WNISR 2025</a>). Fusion has made no electricity for anyone yet, and UKAEA says it is unlikely to contribute significantly to global supply before 2050. In 2025 renewables added 3.21 EJ to world energy supply and nuclear 0.33 EJ. Solar was 71% of that renewable increase, and China, with all its renewables, was 56% of it.</p>"
+  # Slogan; plainer words.
+  - slug: actions-for-companies
+    find: "<p>One person does not add a terawatt. A person adds a skill, a company, or capital into a bottleneck that does. Aim for the bottleneck, not at a feeling of participation.</p>"
+    replace: "<p>One person does not add a terawatt. A person brings a skill, a company or money to a place where power is waiting for it.</p>"
+  # "Every construction start in 2020–2024 was Chinese or Russian" reads as location. WNISR says implemented by the Chinese or Russian nuclear industries, many abroad. The 6.3-year mean is from the 2025 edition; the 2026 edition gives 6.4 years on 31 units. Drops the stray "Storage is not a power plant."
+  - slug: actions-for-companies
+    find: "<p>The binding facts: total energy grows at 1.4%/year. Nuclear net build in 2025 was about zero. China builds in a mean 6.3 years. Every construction start in 2020–2024 was Chinese or Russian. Fusion has no electrical watts, and UKAEA says it is unlikely to contribute significantly to global supply before 2050. In 2025 TES, renewables added 3.21 EJ and nuclear 0.33 EJ. Solar was 71% of the renewable increase. China was 56% of that increment. Storage is not a power plant.</p>"
+    replace: "<p>The facts that decide the rest: total energy grows at 1.4% a year. The world's reactor fleet barely grew in 2025. The 31 reactors China finished between 2016 and 2025 took 6.4 years each on average (<a class=\"ext\" href=\"http://www.worldnuclearreport.org/IMG/pdf/wnisr2026-table02.pdf\" target=\"_blank\" rel=\"noreferrer\">WNISR 2026</a>). From 2020 to 2024 every construction start in the world, 40 of them, was carried out by the Chinese or the Russian nuclear industry, some of them abroad (<a class=\"ext\" href=\"https://www.worldnuclearreport.org/World-Nuclear-Industry-Status-Report-2025-HTML-version\" target=\"_blank\" rel=\"noreferrer\">WNISR 2025</a>). Fusion has made no electricity for anyone yet, and UKAEA says it is unlikely to contribute significantly to global supply before 2050. In 2025 renewables added 3.21 EJ to world energy supply and nuclear 0.33 EJ. Solar was 71% of that renewable increase, and China, with all its renewables, was 56% of it.</p>"
+  # Stray fragment in place of the source.
+  - slug: actions-for-people
+    find: "not a person who wants to start one. The same source.</p>"
+    replace: "not a person who wants to start one. (<a class=\"ext\" href=\"https://energyanalytics.org/research/nuclear-workforce\" target=\"_blank\" rel=\"noreferrer\">NCEA</a>)</p>"
+  # DOE, October 2026: the programme dates from FY2025, the awards were made "earlier this year".
+  - slug: actions-for-people
+    find: "In FY2025 DOE awarded more than $49.7 million to ten university projects for safety training and apprenticeships."
+    replace: "A training programme set up in fiscal year 2025 awarded more than $49.7 million in 2026 to ten university projects for safety training and apprenticeships."
+  # Slogan.
+  - slug: actions-for-people
+    find: "<p>They add watts only if a second identical unit rehires them. An apprenticeship beats a petition.</p>"
+    replace: "<p>A crew adds most when a second identical unit takes it on.</p>"
+  # Removes the list of dated programmes (now in the country table) and four "Not a ..." fragments.
+  - slug: actions-for-people
+    find: "<li>Hands, no capital: boilermaker, pipefitter, electrician, or ironworker on a nuclear series site, not a one-unit announcement. Or the same electrical trade on a utility solar crew where the plants are actually being built. Or a lineworker through a standing grid programme: State Grid, POWERGRID, National Grid, UK Power Networks, TenneT, 50Hertz, Amprion, RTE, KEPCO, TEPCO, or Saudi Electricity. Or a driller at KenGen or PGE. A dated vacancy is an example of the programme, not the programme. Not a rooftop brand. Not a permit comment. Not a front-of-meter battery.</li>"
+    replace: "<li>Hands, no capital: boilermaker, pipefitter, electrician or ironworker on a nuclear site where another unit follows. Or the same electrical trade on a utility solar crew, or a line worker with a grid company. Or a driller at a geothermal company such as KenGen in Kenya or PGE in Indonesia.</li>"
+  # Joke with no information.
+  - slug: actions-for-people
+    find: "<li>Wants a logo: none of the above. A logo does not pour concrete.</li>"
+    replace: ""
+  # Same two errors as above.
+  - slug: actions-for-companies
+    find: "The evidence it works is China's 6.3-year mean on 37 units, and the evidence it is missing is that all 40 construction starts in 2020–2024 were Chinese or Russian."
+    replace: "The evidence it works is China's 6.4-year mean on the 31 units it finished between 2016 and 2025 (<a class=\"ext\" href=\"http://www.worldnuclearreport.org/IMG/pdf/wnisr2026-table02.pdf\" target=\"_blank\" rel=\"noreferrer\">WNISR 2026</a>). The evidence it is missing elsewhere is that all 40 construction starts in 2020–2024 were carried out by the Chinese or the Russian nuclear industry."
+  # WNA page updated; 920 kg was the mid-2025 figure.
+  - slug: actions-for-companies
+    find: "Centrus had made over 920 kg at Piketon by mid-2025."
+    replace: "Centrus had made more than 1,900 kg at Piketon when that contract ended in June 2026."
+  # The page has been revised since that date.
+  - slug: actions-for-companies
+    find: "WNA, 11 Feb 2026"
+    replace: "WNA"
+  # Slogan; "the actions page" is not a name on the site.
+  - slug: where-effort-counts
+    find: "<p>One person does not add a terawatt. The full list, with the ways in, is <a class=\"in\" href=\"/kb/read/where-to-point-actions/\">the actions page</a>.</p>"
+    replace: "<p>The routes in are listed in <a class=\"in\" href=\"/kb/read/where-to-point-actions/\">actions for people</a>.</p>"
+  # A company claim was the lead figure of the entry. Replaced by a derived 49 kW per person-year.
+  - slug: where-effort-counts
+    find: " Adani Green, 28 July 2025, states 4.9 GW of greenfield renewable capacity over the prior year. That is a company claim, not the IRENA series."
+    replace: ""
+  # The course is open to local residents only (Newspim, 30 Nov 2026).
+  - slug: where-effort-counts
+    find: "the KHNP Hanul welder course, and"
+    replace: "the KHNP Hanul welder course (for residents of Uljin county, South Korea), and"
+  # The site could not be opened.
+  - slug: where-effort-counts
+    find: " The hiring route is <a class=\"ext\" href=\"https://npcilcareers.co.in/\" target=\"_blank\" rel=\"noreferrer\">NPCIL careers</a>."
+    replace: ""
+  # Research-log wording.
+  - slug: nuclear-trade-placements
+    find: "<p>None of the programmes below prints an annual placement of nuclear-code welders or pipefitters onto a construction site. A cohort, a stock on one site, and a sector recruitment total are not a build rate. They do not move the 1.4% total-energy rate. <a class=\"in\" href=\"/kb/read/growth-scenarios/\">Growth scenarios</a>. A placement is not an exajoule.</p>"
+    replace: "<p>None of the programmes below publishes how many welders or pipefitters it places on nuclear sites each year. They publish class sizes, numbers in training and hiring plans, which are different things.</p>"
+  # Says who may join.
+  - slug: nuclear-trade-placements
+    find: "The 2026 second-half welder course finished with 20 completers."
+    replace: "The 2026 second-half welder course, for residents of Uljin county, finished with 20 people."
+  # Research-log wording.
+  - slug: nuclear-trade-placements
+    find: " The note does not give how many of the 20 obtained the qualification."
+    replace: " How many of the 20 obtained it was not published."
+  # Research-log wording.
+  - slug: nuclear-trade-placements
+    find: "The note says this first completing cohort will go to Haiyang and other nuclear sites. &quot;Will go&quot; is not a counted placement of the 38."
+    replace: "The first graduates were to go to Haiyang and other nuclear sites."
+  # Opaque sentence.
+  - slug: nuclear-trade-placements
+    find: "<p>Zero. The crew ceiling on <a class=\"in\" href=\"/kb/read/fission-factory-crew/\">factory and crew</a> still binds only if the next identical unit reloads it. Training a cohort, then laying it off, does not raise net gigawatts per year.</p>"
+    replace: "<p>Training a class and then laying it off adds nothing. A trained crew adds power when the next identical unit takes it on, as <a class=\"in\" href=\"/kb/read/fission-factory-crew/\">factory and crew</a> explains.</p>"
+  # Clipped negations; the growth rate has nothing to do with the topic.
+  - slug: construction-robotics
+    find: "<p>A shop weld, a finishing robot, and a claimed install rate are not a power plant. These tools do not add a watt. The total-energy rate remains 1.4% per year. <a class=\"in\" href=\"/kb/read/growth-scenarios/\">Growth scenarios</a>.</p>"
+    replace: "<p>None of these machines makes power. They change how many hours, and how many scarce people, a plant takes to build.</p>"
+  # Clipped negation.
+  - slug: construction-robotics
+    find: " That is shop manufacture and inspection, not a grid connection."
+    replace: ""
+  # Clipped negation.
+  - slug: construction-robotics
+    find: " A planned rollout is not a pour."
+    replace: ""
+  # Clipped negation.
+  - slug: construction-robotics
+    find: " Finishing is not a connection."
+    replace: ""
+  # Clipped negation.
+  - slug: construction-robotics
+    find: " A wall sample is not a plant."
+    replace: ""
+
+  # ---- checked against the sources on 24 Dec 2026: wind-water ----
+  # Broken opening ('The stock and the 2025 addition are on pumped storage' is false: that is the reverse of what the entry says) and lab-log clippings.
+  - slug: remaining-large-hydro
+    find: "The operating stock is real. One year's generation tracks rainfall, not the build. The nameplate adder is small next to solar. A development pipeline is not a plant. Pumped storage is not new energy. The stock and the 2025 addition are on pumped storage."
+    replace: "The figures below come from two books that draw the line around hydropower in different places: the yearbook of the International Renewable Energy Agency (IRENA) and the outlook of the International Hydropower Association (IHA). Where a figure is called unofficial, IRENA has marked it so, because it comes from a source other than the country's statistics office."
+  # Settles the 96% puzzle: the sentence is word for word in the March 2025 highlights, about 2024.
+  - slug: remaining-large-hydro
+    find: "The highlights sentence says 96.0% of the 18.4 GW increase comes from China. The statistics table the highlights point to as the complete dataset prints China at"
+    replace: "The highlights say that 96.0% of the increase comes from China. That sentence is left over from the <a class=\"ext\" href=\"https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2025/Mar/IRENA_DAT_RE_Capacity_Highlights_2025.pdf\" target=\"_blank\" rel=\"noreferrer\">edition of March 2025</a>, where it described the 15.0 GW added in 2024. IRENA's own statistics table has China at"
+  # Replaces a process remark with the second IRENA source.
+  - slug: remaining-large-hydro
+    find: "The 96% sentence is not used as the China addition."
+    replace: "IRENA's <a class=\"ext\" href=\"https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf\" target=\"_blank\" rel=\"noreferrer\">cost report of July 2026</a> agrees with the table: China commissioned 4.8 GW in 2025, and China, Ethiopia and India together made up 56% of the world's additions."
+  # Stale: the 2023 factor was applied to 2025 plants. IRENA now publishes 43% for 2025.
+  - slug: remaining-large-hydro
+    find: "IRENA's 2023 cost report prints a 53% capacity factor for newly commissioned hydropower, and the chart prints 53.5%. At 53%, 18.4 GW is about 9.8 GW average, about 85 TWh a year if that addition ran a full year."
+    replace: "IRENA's <a class=\"ext\" href=\"https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf\" target=\"_blank\" rel=\"noreferrer\">cost report for 2025</a> gives newly commissioned hydropower a 43% capacity factor, down from 53% for the plants of 2023. Derived: at 43%, 18.4 GW is about 7.9 GW average, or 69 TWh in a full year."
+  # Fragments that refer to nothing the reader has seen.
+  - slug: remaining-large-hydro
+    find: " The conclusion does not change. The reason is the size of the nameplate, not the wet year. The 160 GW"
+    replace: " The 160 GW"
+  # Lab-log remark. The project is covered above with the capacity that Chinese reports give.
+  - slug: remaining-large-hydro
+    find: " The Yarlung Zangbo start is a ceremony without a megawatt on the Xinhua page."
+    replace: ""
+  # Lab-log wording.
+  - slug: remaining-large-hydro
+    find: "That source prints no megawatts and no first-electricity date. IHA says construction began in 2025 and projects roughly three times the electricity of the Three Gorges Dam. A projection is not a capacity, and not a pour date for electricity."
+    replace: "Neither a capacity nor a date for first power was announced. IHA says construction began in 2025 and expects roughly three times the electricity of the Three Gorges Dam."
+  # Both gaps are now answered: the contractor is Webuild, and Nurek is an uprate with a figure.
+  - slug: remaining-large-hydro
+    find: "Ethiopian Electric Power's homepage lists 9,213 MW of hydro and a donation line for the Renaissance Dam. It does not name the builder. The GERD contractor was not found. An uprate or repowering programme for an existing fleet, with a megawatt, was not found. An association pipeline is not this firm."
+    replace: "The Renaissance Dam was built by the Italian company Webuild for Ethiopian Electric Power and <a class=\"ext\" href=\"https://www.webuildgroup.com/en/media/press-releases/grand-ethopian-renaissance-dam-gerd-inaugurated/\" target=\"_blank\" rel=\"noreferrer\">inaugurated on 9 September 2025</a>. An example of gaining power from an old dam is Nurek in Tajikistan, where rebuilding three units <a class=\"ext\" href=\"https://interfax.com/newsroom/top-stories/119898/\" target=\"_blank\" rel=\"noreferrer\">added 120 MW</a>."
+  # Lab-log wording made readable; same advice.
+  - slug: remaining-large-hydro
+    find: "<p>The individual action that adds the metric is a series nuclear crew or a utility-solar crew. A hydro nameplate chart, a pumped-storage target, and a pipeline are not that action.</p>"
+    replace: "<p>For someone choosing where to work, a crew that builds nuclear plants in series or large solar parks adds more power in a career than most dam projects, because there is more of that work and it repeats.</p>"
+  # Contradicted by the same entry: 33 MW of next-generation geothermal went into commercial operation on 30 September 2026.
+  - slug: geothermal
+    find: "The operating stock is real and small. Next-generation geothermal is not on the 2026 ledger. A technical-potential slide is not a plant."
+    replace: "These are the figures of the two main sources, the International Renewable Energy Agency (IRENA) and the International Energy Agency (IEA). The first next-generation plant of commercial size has been running since 30 September 2026."
+  # An estimate where the measured output is published (IRENA Statistics 2026: 97,679 GWh in 2024).
+  - slug: geothermal
+    find: "At 16 GW and 75% utilisation, average electrical power is 12 GW, about 105 TWh a year. That is 0.012 TW."
+    replace: "In 2024 the plants made <a class=\"ext\" href=\"https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_DAT_RE_Statistics_2026.pdf\" target=\"_blank\" rel=\"noreferrer\">97.7 TWh</a>. Derived: that is 11 GW on average, or 0.011 TW, and a utilisation of 73%."
+  # Wrong: the country stocks are published in IRENA Statistics 2026. Removes 'KenGen's homepage did not yield a capacity figure' and similar.
+  - slug: geothermal
+    find: "<p>Country stock in megawatts was not in the IRENA highlights page. What that source and the IEA summary do print, for the countries covered:</p>\n<ul><li>Kenya. On the IEA concentration list. No megawatt stock in the highlights. KenGen's homepage did not yield a capacity figure.</li><li>Indonesia. On the IEA list. IRENA: +0.1 GW in 2025, tied with the Philippines for the largest addition.</li><li>Türkiye. On the IEA list. IRENA names it after the Philippines and Indonesia in the 2025 addition sentence, with Germany and Japan. No separate megawatt figure.</li><li>Iceland. On the IEA list. No megawatt stock in the highlights. A permit page is not a census.</li><li>Philippines. Not in the IEA concentration sentence. IRENA: +0.1 GW in 2025.</li><li>New Zealand. Not in the IEA concentration sentence and not in the IRENA addition sentence. Stock not published. No number is assigned to it.</li></ul>\n<p>Italy and the United States are on the IEA list, but their stock is not given there.</p>"
+    replace: "<p>By country, in IRENA's <a class=\"ext\" href=\"https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_DAT_RE_Statistics_2026.pdf\" target=\"_blank\" rel=\"noreferrer\">statistics of July 2026</a>, at the end of 2025:</p><ul><li>Indonesia. 2,744 MW, up 105 MW in the year, now the largest.</li><li>United States. 2,696 MW, unchanged.</li><li>Philippines. 2,057 MW, up 105 MW.</li><li>Türkiye. 1,758 MW, up 24 MW.</li><li>New Zealand. 1,283 MW, unchanged after a large addition in 2024.</li><li>Kenya. 925 MW, down 15 MW while the Olkaria I plant was being rebuilt.</li><li>Iceland. 788 MW, unchanged.</li><li>Italy. 772 MW, unchanged.</li></ul><p>These are capacities the plants can deliver. Counts of installed generators are higher, above all in the United States.</p>"
+  # Sentence cut by the import; replaced with the state in December 2026 (Fervo Q3 report, POWER magazine).
+  - slug: geothermal
+    find: "published operating advanced-geothermal power in that release is 33 MW. That is one US plant. It is not a world series."
+    replace: "The second block has been sending test power to the grid since the autumn."
+  # Stale and lab-log.
+  - slug: geothermal
+    find: "No operating megawatt was on the source. The multi-terawatt line is a company claim. It is not a meter."
+    replace: "This is a company claim, and nothing is operating yet. Google has signed for the output of a first plant of <a class=\"ext\" href=\"https://www.industrialinfo.com/news/article/google-signs-50-mw-power-contract-supporting-advanced-geothermal--365067\" target=\"_blank\" rel=\"noreferrer\">50 MW, due by late 2030</a>."
+  # Wrong: the plant is operating. Eavor's technical update gives 11.8 MW of heat on average at 4.3% conversion.
+  - slug: geothermal
+    find: "Closed-loop. Eavor's homepage was published. It states no operating megawatts. None is printed here."
+    replace: "Closed-loop. Eavor's plant at Geretsried in Germany has supplied the grid <a class=\"ext\" href=\"https://www.powermag.com/eavors-first-of-its-kind-closed-loop-geothermal-project-produces-grid-power-in-germany/\" target=\"_blank\" rel=\"noreferrer\">since 4 December 2025</a>. Its first loop gives about 0.5 MW of electricity, Derived from the company's figures for heat and efficiency. The full design is 8.2 MW."
+  # Misleading: 'below 8 km' reads as deeper than 8 km. The IEA counts resources down to 8 km.
+  - slug: geothermal
+    find: "resources below 8 km can deliver"
+    replace: "resources down to a depth of 8 km can deliver"
+  # Lab-log fragments.
+  - slug: geothermal
+    find: " Not a rendering of Project Obsidian. Not a petition for the 800 GW case."
+    replace: ""
+  # Lab-log wording.
+  - slug: geothermal
+    find: "The published world addition rate is 0.3 GW a year. At that rate the stock does not move K."
+    replace: "The world adds about 0.3 GW a year, too little to show on the K-score."
+
+  # ---- wind entries, wording ----
+  # Reads like a lab log.
+  - slug: onshore-wind
+    find: "The series is end-of-year nameplate. It is not average watts. A capacity factor from newly commissioned projects in 2024 is not the 2025 output. Total energy supply still grows at 1.4% a year."
+    replace: "The figures below are nameplate capacity at the end of each year."
+  # Reads like a lab log.
+  - slug: onshore-wind
+    find: " Same direction. Different vintage. Do not treat them as one cell."
+    replace: " The small difference comes from later corrections."
+  # Reads like a lab log.
+  - slug: onshore-wind
+    find: "Derived 2025 onshore addition: 150,048 MW. That is the wind addition. Offshore is the remainder, on offshore wind."
+    replace: "Derived 2025 addition on land: 150,048 MW. The other 8,381 MW stands at sea."
+  # Reads like a lab log.
+  - slug: onshore-wind
+    find: " Wind is the smaller nameplate addition. A 2025 capacity factor for the new turbines was not in the statistics book. Do not turn the nameplate into average watts without one."
+    replace: " Wind delivers more for each gigawatt."
+  # Reads like a lab log.
+  - slug: onshore-wind
+    find: " No separate offshore row for India was in the tables read."
+    replace: " India has no turbines at sea in the table."
+  # Reads like a lab log.
+  - slug: onshore-wind
+    find: " The Middle East addition of 2 MW is the printed stock change, not a rounded zero."
+    replace: " The Global Wind Energy Council counts 1.5 GW commissioned in Saudi Arabia in 2025, so the Middle East row is behind."
+  # Reads like a lab log.
+  - slug: offshore-wind
+    find: "Offshore is a slice of the wind stock, not a second world. Floating is not in the offshore table. Nameplate is not average watts."
+    replace: "The figures below are nameplate capacity at the end of each year and include floating turbines."
+  # Reads like a lab log.
+  - slug: offshore-wind
+    find: " One megawatt. Not forced to match."
+    replace: " The difference of one megawatt is rounding."
+  # Reads like a lab log.
+  - slug: offshore-wind
+    find: "<p>No 2025 capacity factor for the new offshore turbines was in the statistics book. Do not turn 8,381 MW into average watts without one.</p>"
+    replace: ""
+  # Reads like a lab log.
+  - slug: offshore-wind
+    find: " Offshore is not where China's 2025 wind nameplate moved."
+    replace: ""
+
+  # ---- after the last package, 24 Dec 2026 ----
+  # IRENA's sentence was carried over from its March 2025 edition, about 2024. China added 4.8 of 18.4 GW in 2025.
+  - slug: where-2025-energy-came-from
+    find: "(IRENA; 96% of that increase in China)"
+    replace: "(IRENA; China added 4.8 GW of it, about a quarter)"
+  # Dead link (404); the report has a new address. Also in the list of sources.
+  - slug: critical-path
+    find: "https://space-economy.esa.int/documents/ESA%20Report%20on%20the%20Space%20Economy%202026%20-%20public_6a54dcb2dc6f2.pdf"
+    replace: "https://space-economy.esa.int/library/report-on-the-space-economy-2026"
+
+  # ---- figures brought to their latest edition ----
+  # The old sum multiplied panel (DC) gigawatts by a grid (AC) capacity factor and gave 113 GW. The measured rise is 73 GW.
+  - slug: four-questions
+    find: "Ember 647 GW of solar additions in 2025, DC. IRENA expected capacity factor for new utility-scale PV, 17.4% in 2024. Derived, and cross-agency: 647 × 0.174 = 113 GW average per year. Forty-four years of that rate, with nothing retired and every watt additive, to add 4.9 TW average. Ember also says 2025 solar generation rose 636 TWh and fossil generation fell 38 TWh."
+    replace: "Solar is the fastest-growing source. Its output rose by 636 TWh in 2025, which is 73 GW of average power. Derived: at that pace, with nothing retired and every watt on top of the old total, adding 4.9 TW would take 67 years. Fossil generation fell by 38 TWh in the same year."
+  # Now the 2026 edition of the IAEA projections; the text used the 2025 one.
+  - slug: trajectory-risks
+    find: "5.9 GW/year average new capacity over the five years before the briefing, versus 26 GW/year required in the high case. End-2024: 377 GW operating; 64.4 GW under construction. IAEA page (also published): high case 992 GW(e) by 2050."
+    replace: "The world connected 5.5 GW of new reactors a year from 2020 to 2025. The IAEA's high case, in its September 2026 edition, needs 1,017 GW of new capacity by 2060, about 29 GW a year (derived)."
+  # Same.
+  - slug: trajectory-risks
+    find: "/World Nuclear News, reporting the IAEA briefing on the 45th RDS-1 edition: the high scenario.*?does not itself state the 5\\.9 or 26 GW\\/year figures\\./"
+    replace: "That case ends at 1,045 GW in 2050 and 1,284 GW in 2060, from about 377 GW in 2025. A year earlier the same case stood at 992 GW in 2050 and needed 26 GW a year, against 5.9 GW a year connected in the five years before."
+  # Same.
+  - slug: trajectory-risks
+    find: "Closing a high-case nuclear path through 2050 requires roughly four times the recent annual addition rate. If the 5.9 GW/year rate persists"
+    replace: "The high case needs about five times the recent rate. If the present rate persists"
+  # 68,076 is the plan for 2027.
+  - slug: trajectory-risks
+    find: "Rosatom is 29,133 of 68,076 thousand SWU/year in the WNA 2025 table (derived 42.8%)."
+    replace: "Rosatom has 27,100 of 62,641 thousand SWU/year in the WNA table for 2024 (derived 43.3%)."
+  # The 96% sentence was carried over from IRENA's 2025 edition and describes 2024.
+  - slug: solar-plus-storage
+    find: "The highlights say 96% of the 2025 hydro increase was in China, and Ethiopia is on the hydro list. Africa's renewable gigawatts are not all solar gigawatts."
+    replace: "Ethiopia's share was a dam."
+  # IAEA edition of September 2026.
+  - slug: licensing-cycle-times
+    find: "against a high case that needs about 26."
+    replace: "against a high case that needs about 29."
+
+  # ---- one spelling ----
+  # One spelling throughout the site.
+  - slug: "*"
+    find: "/(?<=[ >])catalog(?=[ ,.'’&])/g"
+    replace: "catalogue"
+  - slug: "*"
+    find: "/(?<=[ >])program(s?)(?=[ ,.;])/g"
+    replace: "programme\\1"
+  - slug: "*"
+    find: "/(?<=[ >])labor(?=[ ,.;])/g"
+    replace: "labour"
+  - slug: "*"
+    find: "data centers in Tennessee"
+    replace: "data centres in Tennessee"
+  - slug: "*"
+    find: "2,730 tons"
+    replace: "2,730 tonnes"
+  - slug: "*"
+    find: "824 tons"
+    replace: "824 tonnes"
+
+  # ---- last wording ----
+  # Reads like a note.
+  - slug: four-questions
+    find: "Thorium at megawatts-thermal. Floating plants at tens of megawatts. Demand reduction. Fusion shot energy. Returned asteroid grams. None of these move 19 TW."
+    replace: "Some things that are often named are too small to show at this size: thorium reactors of a few megawatts of heat, floating plants of tens of megawatts, the energy of a single fusion shot, and the grams brought back from asteroids. None of them moves 19 TW."
+  # Reads like a note.
+  - slug: remaining-large-hydro
+    find: "A projection is not a meter."
+    replace: ""

@@ -1,0 +1,157 @@
+# The questions page: what the site could not settle, and what it has settled.
+# open: q is the question, settle says what kind of source would answer it, entry is where the answer belongs.
+# group: "plan" could change which path comes first, "number" would sharpen a figure on the site.
+# answered: a is the answer in a sentence or two; the entry carries the source.
+open:
+  - group: plan
+    q: How much wind and solar power does China really switch off?
+    settle: Official figures say 8.6% of solar and 9.1% of wind in early 2026. An outside study says 26.1%. A plant-by-plant comparison would settle it.
+    entry: storage-as-generation-unlock
+  - group: plan
+    q: What does a Chinese reactor cost, by an independent audit?
+    settle: Final accounts of a finished unit, checked by someone other than the builder.
+    entry: cost-and-learning-curves
+  - group: plan
+    q: Can a blanket breed more tritium than a fusion plasma burns?
+    settle: A measured breeding ratio from a machine with a working blanket. None has tried.
+    entry: fusion-fuel-cycle
+  - group: plan
+    q: Has any machine recovered electricity from fusion?
+    settle: A published measurement of electricity out against electricity in.
+    entry: fusion-companies
+  - group: plan
+    q: Will anyone outside China and Russia order the same large reactor many times over?
+    settle: A signed contract for a series, with one crew moving from unit to unit.
+    entry: series-financing
+  - group: plan
+    q: How much average power is waiting in grid queues worldwide?
+    settle: Queues are published country by country, in peak power and under different rules. One count on one rule would do.
+    entry: interconnection-cycle-times
+  - group: plan
+    q: How much of the new solar output replaces fuel, and how much adds to the total?
+    settle: Yearly energy balances, country by country.
+    entry: decade-of-solar-and-grid
+  - group: plan
+    q: How many site hours does a megawatt take, by source and country?
+    settle: Labour records from finished plants. No public series was found.
+    entry: factory-and-crew
+  - group: plan
+    q: How many of the planned gas plants have a turbine with a delivery date?
+    settle: Order books of the three large makers, matched to projects.
+    entry: natural-gas
+  - group: plan
+    q: Has any power satellite delivered measured power to the ground?
+    settle: Watts read at a receiver, published by whoever flew the test.
+    entry: beamed-power
+  - group: plan
+    q: Did the Hormuz crisis move energy investment?
+    settle: The 2027 editions of the yearly counts by the International Energy Agency and BloombergNEF.
+    entry: energy-investment
+  - group: number
+    q: Did the world use more or less oil in 2026?
+    settle: The International Energy Agency says less, OPEC says slightly more. The next Statistical Review is due in mid-2027.
+    entry: oil
+  - group: number
+    q: When does China's first CFR-600 fast reactor get a published grid date and output?
+    settle: A notice from its owner, or an entry in the international reactor database.
+    entry: advanced-reactors
+  - group: number
+    q: When does India's fast breeder at Kalpakkam connect to the grid?
+    settle: A notice from its operator, Bhavini.
+    entry: advanced-reactors
+  - group: number
+    q: When will the first concrete be poured at Sizewell C?
+    settle: A notice from the project or the British regulator.
+    entry: licensing-cycle-times
+  - group: number
+    q: How many reactor vessels did the big forges ship each year?
+    settle: Deliveries, by maker. Published figures give only capacity.
+    entry: factory-and-crew
+  - group: number
+    q: How much civilian tritium is there today?
+    settle: An audited stock in kilograms.
+    entry: fusion-fuel-cycle
+  - group: number
+    q: How hot was the plasma in the long run of China's HH70 tokamak?
+    settle: A peer-reviewed paper from Energy Singularity.
+    entry: hts-conductors-and-magnets
+  - group: number
+    q: How many panels are missing from official statistics in Pakistan and other importing countries?
+    settle: Customs records matched to a survey of roofs.
+    entry: decade-of-solar-and-grid
+  - group: number
+    q: How long does a perovskite panel last outdoors?
+    settle: A public record covering ten years or more.
+    entry: solar-cells
+  - group: number
+    q: How many average watts does a named solar-building robot install in a week?
+    settle: A site log. Makers publish cycle times and totals.
+    entry: construction-robotics
+  - group: number
+    q: How much electricity does a working air-capture plant use for each tonne?
+    settle: A meter reading from an operator. None publishes it.
+    entry: air-capture
+  - group: number
+    q: How much of the world's desalination still runs on heat?
+    settle: A count of plants by type and output. Two totals for all plants, 135 and 91.5 million cubic metres a day, have not been explained.
+    entry: desalination
+  - group: number
+    q: How much power do the world's chip factories use together?
+    settle: Company reports added up. Only Taiwan's three largest makers could be found.
+    entry: industry-and-materials
+  - group: number
+    q: How much power do all the satellites in orbit make?
+    settle: A count of solar arrays. The ceiling worked out here is about 530 megawatts.
+    entry: power-in-space
+  - group: number
+    q: How long does a launch licence take?
+    settle: Application and approval dates from the licensing offices.
+    entry: launch-cadence
+  - group: number
+    q: How many megawatts have reactor uprates added worldwide?
+    settle: A list by unit. Only the American total is published.
+    entry: life-extension-and-uprates
+  - group: number
+    q: How large will the Yarlung Tsangpo dams be, and when do they start?
+    settle: A design figure from the builder or the Chinese energy authority.
+    entry: remaining-large-hydro
+answered:
+  - q: How much does the 19 terawatts leave out?
+    a: About 1.2 terawatts of heat from firewood, charcoal and other biomass. With it, K would be 0.731 where it now stands at 0.728.
+    entry: bioenergy
+  - q: How far can the climb go on the ground?
+    a: To about 500 terawatts. Beyond that the waste heat reaches one watt for every square metre of the planet.
+    entry: limits-of-earth
+  - q: Has any country grown its energy supply by 13% a year?
+    a: Yes, for a while. South Korea did it for 14 years and Vietnam for 12. No large economy has held even 12% for twenty.
+    entry: growth-scenarios
+  - q: What binds the nuclear build rate?
+    a: Orders for many of the same design. The forges could supply about 30 large reactors a year.
+    entry: critical-path
+  - q: Who has started building reactors lately, apart from China and Russia?
+    a: Of 52 starts from 2020 to 2025, one, Shin Hanul 3 in South Korea. In 2026 there were four, two of them in India and one each in South Korea and Canada.
+    entry: fission-survey
+  - q: Does spent fuel have anywhere to go?
+    a: Finland licensed the world's first deep store for it, Onkalo, on 22 October 2026. A last safety check comes before the first canister.
+    entry: safety-and-waste
+  - q: How well have fusion companies kept their dates?
+    a: Most have moved them. Commonwealth Fusion Systems went from net energy by 2025 to 2027, TAE from the late 2020s to 2031, General Fusion from the early 2030s to about 2035.
+    entry: fusion-companies
+  - q: How much tritium does a fusion plant need to start?
+    a: About 11 kilograms for 3 gigawatts of heat, or under 5 with better fuelling.
+    entry: fusion-fuel-cycle
+  - q: What costs more in poor countries, the panels or the money?
+    a: The money. Country risk explains 56% of the difference in financing costs, by IRENA's analysis.
+    entry: energy-investment
+  - q: Why are there three figures for the solar power added in 2025?
+    a: 647 gigawatts counts the panels. 511 and 514 count what the grid connection can carry, in two editions of the same report.
+    entry: solar-plus-storage
+  - q: What launch price makes solar power from orbit worth building?
+    a: Between a quarter and a third of what a full Falcon 9 costs today, for NASA's basic design, and about a seventh for its competitive one. A full rocket costs roughly $3,200 to $4,400 a kilogram.
+    entry: space-solar-survey
+  - q: How few watts would bring electricity to everyone who has none?
+    a: 0.075 terawatts, at 1,000 kilowatt-hours a year for each person.
+    entry: energy-access
+  - q: Has the record for the strongest steady magnet been passed?
+    a: No. It stands at 48.7 tesla. All-superconducting magnets have moved from 32 to 35.6.
+    entry: hts-conductors-and-magnets

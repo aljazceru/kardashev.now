@@ -68,7 +68,8 @@ def year_of(watts, rate):
 # ---------- research page -> public entry ----------
 PAGE_ENTRY = {}
 for _e in EMAP["entries"]:
-    PAGE_ENTRY.setdefault(_e["from"], _e["slug"])
+    if _e["from"] != "site":
+        PAGE_ENTRY.setdefault(_e["from"], _e["slug"])
 PAGE_ENTRY.update({"approaches": "approaches", "approaches-systems": "kardashev-formula",
                    "approaches-enabling": "hts-conductors-and-magnets", "where-to-point-actions": "actions-for-people"})
 KIND_DIR = {"kb": "kb", "guide": "guides", "data": "data"}
@@ -146,8 +147,8 @@ def num(v):
 
 
 def lanes(rows, unit):
-    top = max(v for _, v in rows)
-    return '<div class="lanes">' + "".join(
+    top, wide = max(v for _, v in rows), max(len(f"{num(v)} {unit}".strip()) for _, v in rows)
+    return f'<div class="lanes" style="--vw:{max(78, round(wide * 8.7))}px">' + "".join(
         f'<div class="lane"><span class="who">{esc(l)}</span><span class="beam"><i style="--w:{pct(v, top)}"></i></span><b>{num(v)} {esc(unit)}</b></div>'
         for l, v in rows) + "</div>"
 
@@ -159,13 +160,17 @@ def columns(rows):
         for l, v in rows) + "</div>"
 
 
-def race():
+def race(every=False):
+    """Mean construction time by country. The climb shows a few countries, the topic page every one."""
     b = D["buildtimes"]
-    top, low = max(r[1] for r in b["rows"]), min(r[1] for r in b["rows"])
+    shown = sorted(b["rows"] + b["rows_more"], key=lambda r: r[1]) if every else b["rows"]
+    top, low = max(r[1] for r in shown), min(r[1] for r in shown)
     rows = "".join(
         f'<div class="lane{" fast" if v == low else ""}" data-v="{v}"><span class="who">{esc(who)}<small>{n} unit{"" if n == 1 else "s"}</small></span>'
-        f'<span class="beam"><i style="--w:{pct(v, top)}"></i></span><b>{v} yr</b></div>' for who, v, n in b["rows"])
+        f'<span class="beam"><i style="--w:{pct(v, top)}"></i></span><b>{v} yr</b></div>' for who, v, n in shown)
     what, _, caveat = b["note"].partition(" Units completed in brackets. ")
+    if every:
+        caveat = b["note_all"]
     return f"""<div class="race" data-race data-top="{top}"><p class="sub">{esc(what)}</p>
 <p class="race-clock"><b>{top}</b> years since first concrete</p><div class="lanes">{rows}</div>
 <div class="race-foot"><p class="fine">{esc(caveat)}</p>{meta(b)}</div></div>"""
@@ -260,7 +265,7 @@ def roles():
             more = link(a["entry"]) if a["entry"] else f'<a class="in" href="{u("whats-new/#questions")}">See the open questions</a>'
             doors = "".join(f"<li><span>{esc(where)}</span>{ext(href, what)}</li>" for where, what, href in a["doors"])
             briefs += f"""<article class="brief"><h3>{esc(a["title"])}</h3><p>{esc(a["body"])}</p>
-{f'<ul class="doors">{doors}</ul>' if doors else ""}<p class="to">{more}</p></article>"""
+{f'<ul class="doors">{doors}</ul>' if doors else ""}<p class="to">{more}{"".join(ext(href, name) for name, href in a.get("sources", []))}</p></article>"""
         panels += f'<div class="role" role="tabpanel" id="role-{k}" aria-labelledby="tab-{k}"><p class="role-h">{esc(l)}</p>{briefs}</div>'
     return f'<div class="roles" data-roles><div class="role-tabs" role="tablist" aria-label="What you bring">{tabs}</div><div class="role-panels">{panels}</div></div>'
 

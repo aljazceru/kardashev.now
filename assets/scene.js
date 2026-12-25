@@ -234,7 +234,11 @@ void main(){
     hydro:    { alt: 1.17, hz: .66, yaw: .12, foc: 1, ex: 1, at: [-7, -46, 192] },
     space:    { alt: 1.18, hz: .66, yaw: .12, foc: 1, ex: 1, at: [28, 66, 0] },
     act:      { alt: 1.17, hz: .66, yaw: .12, foc: 1, ex: 1, at: [-10, 6, 0] },
-    paths:    { alt: 1.17, hz: .66, yaw: .12, foc: 1, ex: 1, at: [-19, 107, 0] }
+    paths:    { alt: 1.17, hz: .66, yaw: .12, foc: 1, ex: 1, at: [-19, 107, 0] },
+    wind:     { alt: 1.15, hz: .66, yaw: .1, foc: 1, ex: 1, at: [72, 8, 186] },
+    fuels:    { alt: 1.17, hz: .66, yaw: .1, foc: 1, ex: 1, at: [12, -92, -6] },
+    uses:     { alt: 1.13, hz: .66, yaw: .1, foc: 1, ex: 1.05, at: [21, 126, 2] },
+    regions:  { alt: 1.55, hz: .6, yaw: .1, foc: 1, ex: 1, at: [2, 62, 0] }
   };
   let goal = 'nile', cam = null, opening = false;
 

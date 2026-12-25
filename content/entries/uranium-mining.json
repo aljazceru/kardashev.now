@@ -1,0 +1,17 @@
+{
+ "slug": "uranium-mining",
+ "kind": "kb",
+ "hub": "fission",
+ "type": "Deep dive",
+ "maturity": "production",
+ "title": "Uranium mining",
+ "dek": "Where the uranium comes from, how much there is, and whether mines can keep up.",
+ "from": "uranium-mining",
+ "origin": "research",
+ "source": "wiki/pages/uranium-mining.md",
+ "updated": "2026-12-23",
+ "sources": [
+  "https://world-nuclear.org/information-library/nuclear-fuel-cycle/mining-of-uranium/world-uranium-mining-production"
+ ],
+ "html": "\n<p>World Nuclear Association, updated 8 December 2026. In 2025 Kazakhstan produced 39% of world mine supply, Canada 20%, and Namibia 13%. Those three were over 70% of world mine production. Over 55% of production is now by in situ leaching. In 2024 that method was over 50%. In 2025 the top 10 companies by production contributed about 90% of world uranium production. Over half of mine production is from state-owned mining companies. The source names OECD-NEA and IAEA, Uranium 2026, as a general source. (<a class=\"ext\" href=\"https://world-nuclear.org/information-library/nuclear-fuel-cycle/mining-of-uranium/world-uranium-mining-production\" target=\"_blank\" rel=\"noreferrer\">WNA, 8 Dec 2026</a>)</p>\n<h2>What was not on the source</h2>\n<p>The country chart is a script. It did not return a tonne series. No world total in tonnes, no Kazakhstan tonnes, no Canada tonnes, no Namibia tonnes, and no row for Australia, Niger, Russia, Uzbekistan, the United States, India, or China. A share without a denominator is not a supply in tonnes. Those tonnes are not found.</p>\n<p>No conversion plant, no enrichment plant, and no fabrication plant is here. Those stocks are conversion, enrichment and fabrication. This page does not describe a leach circuit.</p>\n<h2>What this means for the growth rate</h2>\n<p>Zero watts. A larger mine raises the fuel available to a reactor that is already built or about to be poured. It does not raise the 1.4% total-energy rate by itself. The nuclear net build in 2025 was about zero. Unused fuel is not a plant. <a class=\"in\" href=\"/kb/read/critical-path/\">Critical path</a>. <a class=\"in\" href=\"/kb/read/series-owners/\">Series owners</a>.</p>\n<h2>What you and a company can do</h2>\n<p>Individual action: the trades on the crew that pours the next identical reactor, not a mine shift, until a primary page ties a named mine's output to a named plant's fuel load. That tie was not published there.</p>\n<p>Company-scale: the producers behind the 39%, 20%, and 13% shares. The source says the top 10 companies were about 90% and does not name them. Kazatomprom, Cameco, and the Namibian operators are not found here. A share is not a careers door.</p>"
+}
