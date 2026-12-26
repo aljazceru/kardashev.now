@@ -69,6 +69,7 @@ Research session logs are not read, and the guard blocks internal pages.
 | `scripts/more.py` | Reads `content/more`: text, tables, charts, links. Run alone, it lists numbers and tables without a source |
 | `scripts/story.py` | The chapters of the climb |
 | `scripts/parts.py` | The shell and the instruments both levels share |
+| `.github/workflows/pages.yml` | Builds and publishes on every push to `main` |
 | `scripts/import_research.py`, `tools/` | The importer that renders and scrubs the research pages |
 | `assets/site.css`, `site.js`, `search.js` | One stylesheet, one script, the search dialog. No libraries |
 | `assets/scene.js`, `assets/earth/` | The Earth: WebGL 1 shader, camera poses, NASA maps, one still per topic |
@@ -78,7 +79,8 @@ Research session logs are not read, and the guard blocks internal pages.
 
 - **A figure in the climb:** `content.json`. Every item carries `sources` (or `url`)
   and `grade`: `checked`, `derived`, `extract`, `scan` or `claim`. The site shows
-  the grade as signal strength.
+  the grade as signal strength. Raise a `scan` to `checked` only after
+  reading the source again.
 - **What the power is for:** `steps`. `adds` is terawatts on top of the step before;
   `how` and `sources` are printed on `/data/measure/`. The years are computed.
 - **A stop on the lap of the world:** `places`. `at` is where the beam stands
@@ -116,6 +118,10 @@ plays the opening: one fire at Wonderwerk Cave, then the lights spread from it.
 everything above 0 are illustrations, and the page says so. The canvas lowers its resolution on
 slow devices, stops off screen and holds still under `prefers-reduced-motion`.
 
-## Before going public
+## Publishing
 
-- Promote scan-note entries to `checked` only after a session re-reads the source.
+Every push to `main` publishes. `.github/workflows/pages.yml` builds the site with
+`SITE_BASE=/kardashev.now/` and hands `dist/` to GitHub Pages, at
+https://aljazceru.github.io/kardashev.now/. A build that fails publishes nothing,
+and the last good version stays up. For a domain of its own, set the domain in the
+repository's Pages settings and `SITE_BASE` to `/` in the workflow.
