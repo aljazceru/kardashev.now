@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-24
+updated: 2026-12-29
 ---
 India runs on an average of 1.24 TW, 6.5% of the 19.02 TW the world used in 2025. Its supply grew 3.6% a year from 2015 to 2025, a little faster than China's, and made up 15% of the world's growth. Derived from the [Statistical Review of World Energy 2026](https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf).
 
@@ -52,9 +52,9 @@ Plants that burn no fossil fuel are 56% of this capacity, yet they made about a 
 
 **Solar.** India added about 44.7 GW between January and November 2026, with [6 GW in November alone](https://solarquarter.com/2026/12/15/indias-solar-capacity-crosses-180-gw-in-november-2026-adding-around-44-gw-during-january-november/). Rooftops hold 38.5 GW of the total.
 
-**Coal.** Another [56.6 GW of thermal plants is under construction](https://ddindia.co.in/2026/12/power-ministry-year-end-review-2026-india-meets-record-271-gw-power-demand-as-energy-shortage-falls-to-0-2/), and 3.7 GW was commissioned between April and November 2026.
+**Coal.** Another [56.6 GW of thermal plants is under construction](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2352234&lang=1&reg=3), and 3.73 GW was commissioned between April and November 2026.
 
-**Pumped storage.** Of an estimated potential of 347 GW, [7.4 GW exists and 16.8 GW is under construction](https://ddindia.co.in/2026/12/power-ministry-year-end-review-2026-india-meets-record-271-gw-power-demand-as-energy-shortage-falls-to-0-2/). [Pumped storage](entry:pumped-storage) explains how a pair of lakes keeps a grid steady.
+**Pumped storage.** Of an estimated potential of 347 GW, [7.4 GW exists and 16.8 GW is under construction](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2352234&lang=1&reg=3). [Pumped storage](entry:pumped-storage) explains how a pair of lakes keeps a grid steady.
 
 **Reactors.** India has 24 operable reactors of 7.9 GW net and eight under construction with 6.6 GW gross, by the [World Nuclear Association's count](https://world-nuclear.org/information-library/facts-and-figures/world-nuclear-power-reactors-and-uranium-requireme). Two of those eight, Kaiga 5 and 6, [had first concrete in March 2026](https://world-nuclear.org/information-library/country-profiles/countries-g-n/india). They are 700 MW heavy-water units of an Indian design that ten more are planned to follow. Rajasthan 8 [started its chain reaction on 30 November](https://www.world-nuclear-news.org/articles/first-criticality-for-indian-plant) and should enter commercial service by the end of March 2027.
 
@@ -64,13 +64,13 @@ Plants that burn no fossil fuel are 56% of this capacity, yet they made about a 
 
 **Some power is thrown away.** In the first quarter of 2026, 470 GWh of wind and solar output on the interstate grid went unused, and [300 GWh of that was for lack of lines](https://ember-energy.org/app/uploads/2026/05/Transmission-gaps-are-beginning-to-constrain-Indias-rapid-renewables-integration.pdf). In the worst regions this was 1.5 to 2% of what could have been generated, still far below the losses in [China](entry:china).
 
-**Batteries lag the awards.** Government support schemes target 44 GWh of batteries, and [1 GWh of it was running](https://ddindia.co.in/2026/12/power-ministry-year-end-review-2026-india-meets-record-271-gw-power-demand-as-energy-shortage-falls-to-0-2/) in the ministry's review of 2026.
+**Batteries lag the awards.** Government support schemes target 44 GWh of batteries, and [1 GWh of it was running](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2352234&lang=1&reg=3) in the ministry's review of 2026.
 
 **Reactors take long.** The units India connected between 2016 and 2025 took [12.8 years on average](http://www.worldnuclearreport.org/IMG/pdf/wnisr2026-table02.pdf) to build, twice China's 6.4 years.
 
 ## What has worked
 
-**Shortages almost ended.** The energy that customers wanted and could not get fell from 4.2% in 2013-14 to 0.2% in 2026-27. The grid met a [record demand of 270.8 GW on 21 May 2026](https://ddindia.co.in/2026/12/power-ministry-year-end-review-2026-india-meets-record-271-gw-power-demand-as-energy-shortage-falls-to-0-2/). Villages now get [more than 22 hours of supply a day](https://newsonair.gov.in/indias-power-generation-capacity-surges-by-126-over-the-decade/), up from about 12 in 2014-15.
+**Shortages almost ended.** The energy that customers wanted and could not get fell from 4.2% in 2013-14 to 0.2% in 2026-27. The grid met a [record demand of 270.82 GW on 21 May 2026](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2352234&lang=1&reg=3). Villages now get [more than 22 hours of supply a day](https://newsonair.gov.in/indias-power-generation-capacity-surges-by-126-over-the-decade/), up from about 12 in 2014-15.
 
 **Auctions make power cheap.** In October 2025 developers offered solar with four hours of storage behind half its capacity for [2.86 rupees a kWh](https://solarquarter.com/2025/10/16/seci-concludes-2000-mw-solar-and-1000-mw-4000-mwh-energy-storage-auction-at-₹2-86-per-kwh/). A later round with six hours of storage cleared at [3.12 to 3.13 rupees](https://solarquarter.com/2026/09/15/cerc-adopts-inr-3-12-inr-3-13-kwh-tariffs-for-1200-mw-solar-projects-with-3600-mwh-energy-storage/), and the regulator adopted those prices in September 2026. These are bid prices, and the plants still have to be built.
 

@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-24
+updated: 2026-12-29
 ---
 Every path to more power that this site follows, from the ones that run the world today to the ones that exist only on paper. The first table shows where 19 terawatts come from now. The tables after it are ordered by how close each path is to adding to that. Tools and factories have a table of their own at the end, because they make no power themselves.
 
@@ -84,6 +84,7 @@ Fusion has given the grid 0 W so far. The rows show the best result of each fami
 | Path | Stage | Best result | What it has yet to show |
 |---|---|---|---|
 | [Tokamaks](entry:fusion-programmes) | research | [69 MJ in one pulse](entry:fusion-survey), JET, 2023 | More heat out than was put in |
+| [Spherical tokamaks](entry:spherical-tokamaks) | research | More than 1,100 plasmas at MAST Upgrade, 2025–2026 | Gain above 1, and a compact plant that can be maintained |
 | [Stellarators](entry:stellarators) | research | A strong plasma held for 43 seconds, Germany, 2025 | A run on real fuel |
 | [Laser fusion](entry:inertial-fusion) | research | 8.6 MJ from 2.08 MJ of light, United States, 2025 | Ten good shots a second instead of one a day |
 | [Pulsed power](entry:inertial-fusion) | research | A net-gain machine begun in New Mexico in 2026 | A gain above 1 at any size |
@@ -91,7 +92,7 @@ Fusion has given the grid 0 W so far. The rows show the best result of each fami
 | [Fusion without fast neutrons](entry:fusion-fuel-cycle) | research | Hydrogen and boron machines being built in China | Far hotter plasma than ordinary fuel needs |
 | [Fusion core with a fission blanket](entry:fusion-programmes) | theory | Proposed in India as SST-Bharat | A design with money behind it |
 
-Sources: [JET](https://www.gov.uk/government/news/jets-final-tritium-experiments-yield-new-fusion-energy-record); [Wendelstein 7-X](https://www.ipp.mpg.de/5532945/w7x); the [National Ignition Facility](https://lmf.llnl.gov/science/achieving-fusion-ignition); [Pacific Fusion](https://www.world-nuclear-news.org/articles/pacific-fusion-breaks-ground-on-new-mexico-facility); [Helion](https://www.helionenergy.com/faq); [ENN in China](https://world-nuclear-news.org/articles/china-begins-building-hydrogen-boron-fusion-device); [SST-Bharat](https://shaastramag.iitm.ac.in/interview/india-needs-national-fusion-energy-mission-ipr-director-dinesh-aswal).
+Sources: [JET](https://www.gov.uk/government/news/jets-final-tritium-experiments-yield-new-fusion-energy-record); [MAST Upgrade](https://www.world-nuclear-news.org/articles/latest-mast-upgrade-experiments-achieve-milestones); [Wendelstein 7-X](https://www.ipp.mpg.de/5532945/w7x); the [National Ignition Facility](https://lmf.llnl.gov/science/achieving-fusion-ignition); [Pacific Fusion](https://www.world-nuclear-news.org/articles/pacific-fusion-breaks-ground-on-new-mexico-facility); [Helion](https://www.helionenergy.com/faq); [ENN in China](https://world-nuclear-news.org/articles/china-begins-building-hydrogen-boron-fusion-device); [SST-Bharat](https://shaastramag.iitm.ac.in/interview/india-needs-national-fusion-energy-mission-ipr-director-dinesh-aswal).
 
 ## Power from space
 

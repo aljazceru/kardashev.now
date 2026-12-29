@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-24
+updated: 2026-12-29
 ---
 China, the European Union, the United States and Japan spend the most public money on fusion, and seven governments share the largest machine, ITER in France. China states the earliest date for making electricity, [around 2030](https://english.hf.cas.cn/nr/hm/202601/t20260119_1145868.html). Every state plan so far describes a demonstration, and today's output is 0 W.
 
@@ -43,6 +43,8 @@ url: https://english.hf.cas.cn/nr/hm/202601/t20260119_1145868.html
 | KSTAR, South Korea | Running | [100 million °C](https://www.neimagazine.com/news/another-record-for-south-koreas-kstar-11661397/) ions for 48 s |
 | WEST, France | Running | [2,322 s](https://www.cea.fr/english/Pages/News/nuclear-fusion-CEA-WEST-tokamak-sets-new-world-record.aspx) with 4.6 GJ of heating |
 | Wendelstein 7-X, Germany | Running | [1.8 GJ](https://www.ipp.mpg.de/5532945/w7x) over 360 s in a [stellarator](entry:stellarators) |
+| MAST Upgrade, United Kingdom | Fifth campaign finished | [More than 1,100 plasmas](https://www.world-nuclear-news.org/articles/latest-mast-upgrade-experiments-achieve-milestones); a [spherical tokamak](entry:spherical-tokamaks) |
+| NSTX-U, United States | Magnet in place; plasma due 2027 | [Designed as the most powerful machine of its type](https://www.pppl.gov/news/2026/pppl%E2%80%99s-major-fusion-experiment-nears-completion) |
 
 ## ITER, where it stands
 

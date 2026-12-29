@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-24
+updated: 2026-12-29
 cut:
   - What this means for the growth rate
   - What you and a company can do
@@ -45,6 +45,8 @@ These gains reach reactors that already run. They are part of the same story as 
 High-temperature gas reactors burn pebbles full of tiny coated grains, known as TRISO fuel. Baotou in China makes about 300,000 pebbles a year for the HTR-PM, the only such power plant running ([World Nuclear Association](https://world-nuclear.org/information-library/nuclear-fuel-cycle/conversion-enrichment-and-fabrication/fuel-fabrication)).
 
 The first American factory, TRISO-X in Tennessee, got a 40-year licence in February 2026 and finished its building in September. Production is planned for early 2028 at 700,000 pebbles a year, enough for up to 11 Xe-100 reactors ([World Nuclear Association](https://world-nuclear.org/information-library/nuclear-fuel-cycle/conversion-enrichment-and-fabrication/fuel-fabrication)). Derived: eleven of those 80 MW units come to 0.88 GW, so one factory supports less than one large reactor's worth of power. Growth in this reactor family will need many such plants.
+
+BWX Technologies said on 23 December 2026 that it will nearly quadruple TRISO capacity at Lynchburg, Virginia, with more coating furnaces and related plant ([World Nuclear News](https://www.world-nuclear-news.org/articles/bwxt-to-quadruple-triso-capacity-at-virginia-plant)). The company gave no new yearly output. It has already made TRISO for government test reactors and for commercial customers. The expansion is a company plan.
 
 Fast reactors use mixed oxide, or MOX, made from recycled plutonium and uranium. World capacity is 440 tonnes a year, of which 130 tonnes is Japan's unfinished plant at Rokkasho ([World Nuclear Association](https://world-nuclear.org/information-library/charts/fuel-fabrication-capacity)). Where that material goes is covered in [advanced reactors](entry:advanced-reactors).
 

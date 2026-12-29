@@ -1,9 +1,9 @@
 ---
-updated: 2026-12-24
+updated: 2026-12-29
 ---
 Rockets put about 2,830 tonnes of payload into orbit in 2025, eight times the 347 tonnes of 2015. That total leaves out three empty Starship test ships, which the catalogue behind most launch statistics counts as payload. Launches themselves grew less than fourfold, from 87 attempts to 329. The rest of the gain came from fuller rockets, most of them carrying Starlink internet satellites. Derived from [Jonathan McDowell's launch tables](https://planet4589.org/space/stats/out/tab1a.txt).
 
-By 23 December 2026 there had been [304 attempts, of which 297 reached orbit](https://planet4589.org/space/stats/out/tab1b.txt). The year will probably close below the 2025 record. SpaceX flew fewer Falcons, and China's growth did not make up the difference.
+By 23 December 2026 there had been [304 attempts, of which 297 reached orbit](https://planet4589.org/space/stats/out/tab1b.txt). McDowell's yearly tables were still dated 23 December when they were read again on 29 December. The year will probably close below the 2025 record. SpaceX flew fewer Falcons, and China's growth did not make up the difference.
 
 ## Who launches
 
@@ -85,3 +85,4 @@ A power satellite built to NASA's lighter reference design would weigh [5,900 to
 - Starship caught both of its stages on [its sixteenth flight, on 21 and 22 December 2026](https://www.spacex.com/launches/starship-flight-16). SpaceX designs it to carry 100 tonnes. [The space industry survey](entry:space-industry-survey) follows its flights.
 - Europe's Ariane 6 flew five times in 2026, four of them with four boosters for Amazon's satellite network. Its next flight, with a weather satellite, [slipped from December to early January 2027](https://en.wikipedia.org/wiki/List_of_Ariane_launches_(2020%E2%80%932029)).
 - Blue Origin's New Glenn has not flown since [an explosion on its only pad on 28 May 2026](https://jatan.space/moon-monday-issue-277/).
+- Vega-C flew from French Guiana on [28 December 2026](https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/iride/six-radar-satellites-join-italy-s-iride) with six Italian radar satellites. That flight is after the 23 December cut-off of the yearly tables above.

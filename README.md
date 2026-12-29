@@ -6,10 +6,10 @@ what more power is for, who is already adding it, what holds the climb back, and
 where one person can move it.
 
 The design brings together two earlier previews, `preview/option-b` and
-`preview/mixed`. There are 97 entries in 12 topics. 50 of them
+`preview/mixed`. There are 98 entries in 12 topics. 50 of them
 start from the research wiki (kardashev-research `main` at 7a0d4c5, 24 Dec 2026)
-and are carried further here; the other 47 are written for the site. The figures
-of the climb were looked up on 23 and 24 Dec 2026, and each shows how far it was
+and are carried further here; the other 48 are written for the site. The figures
+of the climb were looked up through 29 Dec 2026, and each shows how far it was
 checked.
 
 ## The design: one world, three altitudes

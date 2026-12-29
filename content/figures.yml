@@ -89,6 +89,7 @@ europe: {value: "−232 GW", label: "change in average power from 2015 to 2025, 
 north-america: {value: "61 months", label: "from asking for a connection to running, for a typical American project finished in 2025", proof: "Months from request to operation, typical project 22 36 61"}
 how-fusion-works: {value: "340 TJ", label: "of heat from a kilogram of fusion fuel", proof: "A kilogram of fusion fuel releases about 340 TJ"}
 stellarators: {value: "43 s", label: "at a record for long pulses, held by Wendelstein 7-X in 2025", proof: "strong plasma lasting 43 seconds"}
+spherical-tokamaks: {value: "1,100", label: "plasmas in MAST Upgrade's fifth campaign, none of them on the grid", proof: "more than 1,100 fusion plasmas"}
 inertial-fusion: {value: "8.6 MJ", label: "from the best laser shot so far, for 2.08 MJ of light", proof: "8.6 MJ from 2.08 MJ of laser light"}
 fusion-companies: {value: "$14.2 bn", label: "raised by 56 fusion companies up to July 2026, by their own count", proof: "$14.2 billion"}
 launch-prices: {value: "$7,000 / kg", label: "to low orbit on a shared rocket in 2026", proof: "A small satellite can ride to orbit in 2026 for $7,000 a kilogram"}

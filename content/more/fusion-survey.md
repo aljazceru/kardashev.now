@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-24
+updated: 2026-12-29
 ---
 Fusion gives the grid 0 W today, and Britain's atomic energy authority expects [no significant contribution before 2050](https://assets.publishing.service.gov.uk/media/69e87bd8d36883a64473b7ec/ukaea-strategy-2026-2030.pdf). What has changed is the evidence. Lasers have passed breakeven on the target, magnets have held plasmas hotter than the Sun's core for most of an hour, and [56 companies](https://www.fusionindustryassociation.org/wp-content/uploads/2026/07/FIA-Industry-report-2026_d9.pdf) answered the latest industry survey. This survey sets out what has been shown and what is still missing. For the physics, start with [how fusion works](entry:how-fusion-works).
 
@@ -8,6 +8,7 @@ Fusion gives the grid 0 W today, and Britain's atomic energy authority expects [
 | Approach | Best result so far | What it has yet to show |
 |---|---|---|
 | Tokamak | [69 MJ in one pulse](https://www.gov.uk/government/news/jets-final-tritium-experiments-yield-new-fusion-energy-record), JET, 2023 | More heat out than was put in |
+| [Spherical tokamak](entry:spherical-tokamaks) | [More than 1,100 plasmas](https://www.world-nuclear-news.org/articles/latest-mast-upgrade-experiments-achieve-milestones) in MAST Upgrade's fifth campaign, 2025–2026 | Gain above 1, and a plant that breeds its own fuel |
 | [Stellarator](entry:stellarators) | [43 seconds](https://www.ipp.mpg.de/5532945/w7x) at a record long-pulse triple product, 2025 | Any run on real fuel, deuterium with tritium |
 | [Laser](entry:inertial-fusion) | [8.6 MJ from 2.08 MJ](https://lmf.llnl.gov/science/achieving-fusion-ignition) of light, 2025 | Ten good shots a second instead of one a day |
 | Pulsed power | [Ground broken](https://www.world-nuclear-news.org/articles/pacific-fusion-breaks-ground-on-new-mexico-facility) on a net-gain machine, 2026 | Gain above 1 at any scale |

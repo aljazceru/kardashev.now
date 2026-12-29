@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-24
+updated: 2026-12-29
 ---
 Five large designs account for 59 of the 81 reactors being built in the world. China's Hualong One leads, with 13 running and 20 more under construction in December 2026 ([reactor database](https://world-nuclear.org/nuclear-reactor-database)). It has taken 5.8 years on average to get one from first concrete to the grid. The European EPR has averaged 12.9 years. Derived from the [construction times by design](https://world-nuclear.org/information-library/charts/construction-time-by-design).
 
@@ -24,6 +24,8 @@ All large designs on sale today split uranium to boil water and turn a turbine, 
 Sizes come from the [World Nuclear Association's design guide](https://world-nuclear.org/information-library/nuclear-power-reactors/other/advanced-nuclear-power-reactors) and counts from its [reactor database](https://world-nuclear.org/nuclear-reactor-database) on 22 December 2026. Derived: these nine designs make up 62 of the 81 reactors under construction. The older VVER-1000 accounts for six more. The rest are small or experimental and are covered in [small reactors](entry:small-reactors) and [advanced reactors](entry:advanced-reactors), including China's fast reactor, the CFR-600.
 
 Hualong One runs in China and Pakistan. The VVER-1200 runs in Russia, Belarus, China and Bangladesh, and is being built in Turkey, Egypt and Hungary as well. The AP1000 runs in China and the United States, the APR1400 in South Korea and the United Arab Emirates, and the EPR in China, Finland and France, with two going up in Britain ([World Nuclear Association](https://world-nuclear.org/information-library/nuclear-power-reactors/other/advanced-nuclear-power-reactors)). All four finished ABWRs are in Japan. The first of them to return to service after the 2011 shutdowns was Kashiwazaki-Kariwa 6, in January 2026 ([Japan](https://world-nuclear.org/information-library/country-profiles/countries-g-n/japan-nuclear-power)).
+
+The first Chinese CAP1000, Sanmen 3, received its operating licence on 17 December 2026 and began loading 157 fuel assemblies the next day ([World Nuclear News](https://world-nuclear-news.org/articles/fuel-loading-under-way-for-sanmen-3)). Grid connection is expected in 2027. Fuel loading is not yet watts.
 
 ## How long they take
 

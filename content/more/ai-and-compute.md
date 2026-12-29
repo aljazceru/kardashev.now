@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-24
+updated: 2026-12-29
 cut:
   - Where you can act
 ---
@@ -15,7 +15,7 @@ Most published totals are models. A few countries read the meters, and the two m
 |---|---:|---:|---:|---|
 | United States, 2024 | 192 | 21.9 | 4.7% | [laboratory model](https://www.energy.gov/documents/united-states-data-center-energy-usage-report-2025-update) |
 | China, 2025 | 170 | 19.4 | 1.6% | [government count](https://www.nea.gov.cn/20260529/18c09743776c4dddb55288ceea38b8b1/c.html) |
-| Germany, 2025 | about 21 | 2.4 | about 4% | [government estimate](https://www.publikationen-bundesregierung.de/resource/blob/2277604/2418520/77be2a4d9543da619145270a635d664d/nationale-rechenzentrums-strategie-bf-download-bmds-data.pdf?download=1) |
+| Germany, 2025 | about 21 | 2.4 | about 4% | [government estimate](https://www.publikationen-bundesregierung.de/resource/blob/2277952/2418520/77be2a4d9543da619145270a635d664d/nationale-rechenzentrums-strategie-bf-download-bmds-data.pdf?download=1) |
 | Ireland, 2025 | 7.7 | 0.87 | 23% | [meters](https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2025/keyfindings/) |
 | Singapore, 2024 | about 6.5 | 0.74 | just over 10% | [press report](https://www.eco-business.com/news/singapore-sets-southeast-asias-first-binding-data-centre-rules-building-demand-for-clean-energy/) |
 | Netherlands, 2025 | 5.7 | 0.65 | 5.0% | [grid data, provisional](https://www.cbs.nl/en-gb/news/2026/47/data-centres-consume-5-percent-of-the-netherlands-electricity) |
@@ -23,6 +23,22 @@ Most published totals are models. A few countries read the meters, and the two m
 | Denmark, 2024 | about 1.1 | 0.13 | | [government projection](https://www.kefm.dk/Media/639189372262666213/KF26%20Kapitel%2029%20Serviceerhverv.pdf) |
 
 The averages are Derived from the yearly totals. In Malaysia, data centres took 9.28% of all electricity by the Energy Commission's 2026 count ([Digital Watch](https://dig.watch/updates/malaysia-data-centres-electricity-usage)). They were drawing 603 MW in June 2025, 47% of what they had reserved ([The Edge](https://theedgemalaysia.com/node/777620)). For Japan, no measured national total could be confirmed.
+
+## The largest AI sites, by the power they can draw
+
+National totals mix ordinary computing with AI. A separate tracker looks only at the largest AI campuses, using satellite pictures, permits and company statements. By 22 December 2026 it covered 101 sites with 16.5 GW of IT power, the electricity the chips themselves can take ([Epoch AI](https://epoch.ai/data/ai-data-centers)). Cooling and other plant raise the facility total to 21.4 GW. Epoch estimates that this sample covers 44% of the world's deployed AI computing, so the true fleet is larger. The figures are estimates, usually within a factor of 1.4.
+
+| Site | Current IT power |
+|---|---:|
+| Colossus 2, Memphis | 1,246 MW |
+| Anthropic-Amazon, New Carlisle | 1,037 MW |
+| Meta Prometheus | 833 MW |
+| OpenAI Stargate, Abilene | 824 MW |
+| Microsoft Fairwater, Atlanta | 636 MW |
+
+Source: [Epoch AI, largest AI data centres by power, December 2026](https://epoch.ai/graphs/largest-ai-data-centers-by-power-capacity). These are capacities the sites can draw, not a meter of what they used. Most of the tracked sites are in the United States. Outside it, the same tracker lists DayOne campuses in Johor, Malaysia, among the largest by computing. Derived: 16.5 GW of IT power is about a third of the IEA's 55 GW of average data-centre demand, which is a different measure and a wider set of buildings.
+
+The largest planned end-state in the same tracker is Microsoft Fairwater in Wisconsin, at about 2,347 MW of IT power, due in 2030 ([Epoch AI](https://epoch.ai/graphs/largest-ai-data-centers-by-power-capacity)). That is a plan. A campus of that size needs a power plant, a line and a transformer of its own, which is why these sites now sit in the same [queues](entry:interconnection-cycle-times) as everyone else.
 
 ```chart
 kind: columns
