@@ -29,7 +29,7 @@ a.ext::after{content:"";display:inline-block;width:.58em;height:.58em;margin-lef
  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M2 8 8 2M3 2h5v5'/%3E%3C/svg%3E") center/contain no-repeat;
  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M2 8 8 2M3 2h5v5'/%3E%3C/svg%3E") center/contain no-repeat}
 :focus-visible{outline:2px solid var(--sun);outline-offset:3px;border-radius:4px}
-.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.vh,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip:focus{position:fixed;left:12px;top:12px;z-index:99;background:#000;padding:8px 14px}
 .kicker{font:500 12.5px/1.4 var(--mono);letter-spacing:.04em;color:var(--sun2)}
 .sub{color:var(--txt);max-width:62ch}
@@ -128,8 +128,8 @@ html:not(.js) .is-story #scene{position:absolute;height:100svh}
 .stop>*{max-width:min(37vw,560px)}
 .stop .kicker{font-size:14.5px}
 .stop .big{font-size:clamp(56px,min(7.4vw,calc(35vw/(var(--n)*.66)),12.8vh),138px);margin:8px 0 14px -.04em}
-.stop h3{font-size:clamp(19px,1.75vw,28px);font-weight:300;line-height:1.24;letter-spacing:-.02em;color:#fff}
-.stop>p:not(.kicker,.big){margin-top:12px;font-size:clamp(15.5px,1.16vw,18px);line-height:1.55}
+.stop .unit{font-family:var(--display);font-size:clamp(19px,1.75vw,28px);font-weight:300;line-height:1.24;letter-spacing:-.02em;color:#fff}
+.stop>p:not(.kicker,.big,.unit){margin-top:12px;font-size:clamp(15.5px,1.16vw,18px);line-height:1.55}
 .stop .meta{margin-top:14px}
 .route{display:none;flex-wrap:wrap;gap:2px 0;max-width:min(66vw,900px);margin:clamp(12px,3.4vh,44px) 0 0 -10px}
 .js .route{display:flex}

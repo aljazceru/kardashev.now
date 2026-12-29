@@ -39,6 +39,10 @@ SITE_BASE=/new/ python3 scripts/build_site.py  # dist/, served under /new/
 python3 -m http.server -d dist                 # look at it (base /)
 ```
 
+Canonical URLs, Open Graph, the sitemap and `llms.txt` use `SITE_URL`
+(default `https://aljazceru.github.io/kardashev.now`). Relative links still
+follow `SITE_BASE`.
+
 The build stops when a leading figure is no longer in its entry, when an
 internal link is broken, or when `scripts/guard.py` finds internal research
 wording in the output.
@@ -65,7 +69,8 @@ Research session logs are not read, and the guard blocks internal pages.
 | `content/more/*.md` | What the site itself writes: a whole entry, or the text around an imported one |
 | `content/questions.yml` | What nobody knows yet, and what has been answered, for `/data/questions/` |
 | `content/fixes.yml`, `headings.yml`, `glossary.yml`, `whats-new.yml` | Wording fixes applied after each import, heading names, terms, dated movements |
-| `scripts/build_site.py` | Every page, the search index and the checks |
+| `scripts/build_site.py` | Every page, the search index, robots.txt, sitemap.xml, llms.txt and the checks |
+| `assets/og.png` | The 1200×630 card for Open Graph and Twitter. Redraw with `scripts/make_og.py` (needs Pillow) |
 | `scripts/more.py` | Reads `content/more`: text, tables, charts, links. Run alone, it lists numbers and tables without a source |
 | `scripts/story.py` | The chapters of the climb |
 | `scripts/parts.py` | The shell and the instruments both levels share |
@@ -121,7 +126,8 @@ slow devices, stops off screen and holds still under `prefers-reduced-motion`.
 ## Publishing
 
 Every push to `main` publishes. `.github/workflows/pages.yml` builds the site with
-`SITE_BASE=/kardashev.now/` and hands `dist/` to GitHub Pages, at
+`SITE_BASE=/kardashev.now/` and `SITE_URL=https://aljazceru.github.io/kardashev.now`
+and hands `dist/` to GitHub Pages, at
 https://aljazceru.github.io/kardashev.now/. A build that fails publishes nothing,
 and the last good version stays up. For a domain of its own, set the domain in the
-repository's Pages settings and `SITE_BASE` to `/` in the workflow.
+repository's Pages settings, `SITE_BASE` to `/` and `SITE_URL` to that domain.

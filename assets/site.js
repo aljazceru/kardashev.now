@@ -42,6 +42,7 @@ function follow() {
   kline.style.setProperty('--k', ((kOf(shown) - C.low) / (1 - C.low)).toFixed(4));
   $('#hudW').textContent = shown === P0 ? `${C.tw} TW` : fmtW(shown);
   $('#hudK').textContent = `K ${kOf(shown).toFixed(4)}`;
+  kline.setAttribute('aria-label', `World power ${$('#hudW').textContent}, Kardashev score ${kOf(shown).toFixed(4)}. The scale runs from K 0.7 to Type I.`);
   if (shown !== goal) tick = requestAnimationFrame(follow);
 }
 

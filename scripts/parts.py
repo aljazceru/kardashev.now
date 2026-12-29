@@ -13,10 +13,19 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "/" + os.environ.get("SITE_BASE", "/").strip("/") + "/"
 BASE = BASE.replace("//", "/")
+# Public origin used by canonicals, Open Graph, the sitemap and llms.txt.
+# Local preview still serves from SITE_BASE; crawlers should see the published URL.
+SITE_URL = os.environ.get("SITE_URL", "https://aljazceru.github.io/kardashev.now").rstrip("/")
+SITE_NAME = "Kardashev"
+OG_IMAGE = "assets/og.png"
 
 
 def u(path=""):
     return BASE + path.lstrip("/")
+
+
+def absu(path=""):
+    return SITE_URL + "/" + path.lstrip("/")
 
 
 def code(name):
@@ -96,7 +105,7 @@ def signal(grade):
 
 
 def ext(url, label="Source"):
-    return f'<a class="ext" href="{esc(url)}" rel="noopener">{esc(label)}</a>'
+    return f'<a class="ext" href="{esc(url)}" rel="noopener">{esc(label)}<span class="vh"> (external)</span></a>'
 
 
 def link(slug, label=None):
@@ -221,7 +230,7 @@ def child():
 def tour():
     """One lap of the Earth. Where the chapter is pinned the scroll moves from place to place; elsewhere the places are a strip to swipe."""
     stops = "".join(f"""<article class="stop" data-b="{i}-{i}" data-at="{p["at"][0]},{p["at"][1]}"><p class="kicker">{esc(p["name"])}</p>
-<p class="big" style="--n:{max(3, len(p["big"]))}">{esc(p["big"])}</p><h3>{esc(p["unit"])}</h3><p>{esc(p["body"])}</p>{meta(p, p["entry"])}</article>""" for i, p in enumerate(D["places"]))
+<p class="big" style="--n:{max(3, len(p["big"]))}">{esc(p["big"])}</p><p class="unit">{esc(p["unit"])}</p><p>{esc(p["body"])}</p>{meta(p, p["entry"])}</article>""" for i, p in enumerate(D["places"]))
     route = "".join(f'<button type="button">{esc(p["name"])}</button>' for p in D["places"])
     return f'<div class="tour" id="tour">{stops}</div><div class="route" id="route" role="group" aria-label="Go to a place">{route}</div>'
 
@@ -286,16 +295,84 @@ def canvas(pose, still):
             f'style="--still:url({u(f"assets/earth/{still}.webp")})" aria-hidden="true"></canvas>')
 
 
-def page(title, body, current=None, description="", cls=""):
+def scoped_tables(h):
+    return re.sub(r"<th(?![^>]*\bscope=)", '<th scope="col"', h)
+
+
+def mark_external(h):
+    """Tell a screen reader that a blue link leaves the site. Skip links that already say so."""
+    def rep(m):
+        inner = m.group(2)
+        if 'class="vh"' in inner:
+            return m.group(0)
+        return f'{m.group(1)}{inner}<span class="vh"> (external)</span></a>'
+    return re.sub(r'(<a\b[^>]*\bclass="[^"]*\bext\b[^"]*"[^>]*>)([\s\S]*?)</a>', rep, h)
+
+
+def jsonld(data):
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
+
+
+def structured(path, title, description, kind, updated=None, crumbs=()):
+    org_id, site_id = absu("#organization"), absu("#website")
+    org = {"@type": "Organization", "@id": org_id, "name": SITE_NAME, "url": absu(),
+           "logo": absu("favicon.svg"), "image": absu(OG_IMAGE)}
+    website = {"@type": "WebSite", "@id": site_id, "name": SITE_NAME, "url": absu(),
+               "description": "Where humanity stands on the Kardashev scale, and the work that moves us up.",
+               "publisher": {"@id": org_id}, "inLanguage": "en"}
+    page_url = absu(path)
+    graph = [org, website]
+    if kind == "article":
+        graph.append({
+            "@type": "Article", "@id": page_url + "#article", "headline": title, "description": description,
+            "url": page_url, "mainEntityOfPage": page_url, "image": absu(OG_IMAGE),
+            "dateModified": str(updated or D["built"]), "inLanguage": "en",
+            "author": {"@id": org_id}, "publisher": {"@id": org_id}, "isPartOf": {"@id": site_id},
+        })
+    elif kind == "about":
+        graph.append({"@type": "AboutPage", "@id": page_url + "#page", "name": title, "description": description,
+                      "url": page_url, "isPartOf": {"@id": site_id}, "about": {"@id": org_id}})
+    else:
+        graph.append({"@type": "WebPage", "@id": page_url + "#page", "name": title, "description": description,
+                      "url": page_url, "isPartOf": {"@id": site_id}, "inLanguage": "en"})
+    if crumbs:
+        graph.append({
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": i, "name": name, "item": absu(href)}
+                for i, (name, href) in enumerate(crumbs, 1)
+            ],
+        })
+    return {"@context": "https://schema.org", "@graph": graph}
+
+
+def page(title, body, current=None, description="", cls="", path="", kind="website", updated=None, crumbs=(), noindex=False):
     nav = "".join(f'<a href="{u(p)}"{" aria-current=page" if current == p else ""}>{esc(n)}</a>' for n, p in NAV)
     climb = json.dumps({"tw": H["tw"], "k": K0, "growth": H["growth"], "year": Y0, "now": NOW, "type1": T1, "fast": FAST, "low": K_LOW})
     legend = "".join(f"<li>{signal(g)}<span>{tip}</span></li>" for g, (_, _, tip) in GRADE.items())
     here = f"{(K0 - K_LOW) / (1 - K_LOW):.4f}"
     full = title if title.startswith("Kardashev") else f"{title} · Kardashev"
+    body = mark_external(scoped_tables(body))
+    canon = absu(path)
+    image = absu(OG_IMAGE)
+    og_type = "article" if kind == "article" else "website"
+    robots = "noindex,follow" if noindex else "index,follow"
+    ld = jsonld(structured(path, full, description, kind, updated, crumbs))
+    k_label = f"World power {H['tw']} terawatts, Kardashev score {K0}. The scale runs from K 0.7 to Type I."
     return f"""<!DOCTYPE html>
 <html lang="en" data-base="{BASE}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(full)}</title><meta name="description" content="{esc(description)}"><meta name="theme-color" content="#02030a">
-<meta property="og:title" content="{esc(full)}"><meta property="og:description" content="{esc(description)}"><meta property="og:type" content="website">
+<meta name="robots" content="{robots}"><link rel="canonical" href="{esc(canon)}">
+<link rel="describedby" href="{esc(absu("llms.txt"))}" type="text/plain">
+<meta property="og:site_name" content="{SITE_NAME}"><meta property="og:locale" content="en_US">
+<meta property="og:title" content="{esc(full)}"><meta property="og:description" content="{esc(description)}">
+<meta property="og:type" content="{og_type}"><meta property="og:url" content="{esc(canon)}">
+<meta property="og:image" content="{esc(image)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Earth at night, with Kardashev: the climb to Type I.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(full)}">
+<meta name="twitter:description" content="{esc(description)}"><meta name="twitter:image" content="{esc(image)}">
+<meta name="twitter:image:alt" content="Earth at night, with Kardashev: the climb to Type I.">
+{ld}
 <link rel="icon" href="{u("favicon.svg")}">
 <link rel="preload" href="{u("assets/fonts/unbounded.woff2")}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{u("assets/fonts/inter.woff2")}" as="font" type="font/woff2" crossorigin>
@@ -304,7 +381,7 @@ def page(title, body, current=None, description="", cls=""):
 <header class="hud"><a class="brand" href="{u()}" aria-label="Kardashev, home">{LOGO}<span>Kardashev</span></a>
 <nav aria-label="Main">{nav}</nav>
 <button type="button" class="find" data-search aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true">{ICON["research"]}</svg><span>Search</span><kbd>/</kbd></button>
-<div class="kline" id="kline" style="--k:{here}"><i></i><span class="k-mark"><b id="hudW">{H["tw"]} TW</b> <span id="hudK">K {K0}</span></span><span class="k-end">Type I</span></div></header>
+<div class="kline" id="kline" style="--k:{here}" role="img" aria-label="{esc(k_label)}"><i></i><span class="k-mark"><b id="hudW">{H["tw"]} TW</b> <span id="hudK">K {K0}</span></span><span class="k-end">Type I</span></div></header>
 {body}
 <footer class="site"><div class="foot"><div><p class="foot-h">Every figure links to its primary source and shows how far it has been checked.</p>
 <ul class="legend">{legend}</ul></div>

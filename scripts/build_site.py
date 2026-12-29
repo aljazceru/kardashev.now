@@ -18,7 +18,7 @@ from urllib.parse import urlparse
 
 import yaml
 
-from parts import (BASE, D, EMAP, ENTRY, H, LIGHTS, PAGE_ENTRY, ROOT, T1, avoid, canvas, columns, entry_path, esc, ext, fmt_date, gauge,
+from parts import (BASE, D, EMAP, ENTRY, H, LIGHTS, PAGE_ENTRY, ROOT, SITE_URL, T1, absu, avoid, canvas, columns, entry_path, esc, ext, fmt_date, gauge,
                    ladder_of_power, lanes, lights, link, page, power, race, reading, roles, signal, text_of, trajectory, u)
 from more import MORE, Bad, render, split
 from story import CHAPTERS, spelled, story
@@ -267,7 +267,7 @@ def topics_grid(tag):
 
 # the climb, with the topics index as its last chapter
 body = story(topics_grid("h3"), len(entries))
-write("index.html", page("Kardashev: the climb to Type I", body, "", "Every light was lit by someone. How humanity climbs from 19 terawatts to a Type I civilization, who is already doing it, and where you come in.", "is-story"))
+write("index.html", page("Kardashev: the climb to Type I", body, "", "Every light was lit by someone. How humanity climbs from 19 terawatts to a Type I civilization, who is already doing it, and where you come in.", "is-story", path="", kind="website", crumbs=[("Climb", "")]))
 IN_SCENE = {}
 for cid, chunk in re.findall(r'<section class="scene [^"]*" id="(\w+)"([\s\S]*?)(?=<section class="scene|<section class="library)', body):
     for slug in ENTRY:
@@ -315,11 +315,13 @@ for i, h in enumerate(HUBS, 1):
 <p class="back"><span>On the climb</span>{on_the_climb(h["scenes"])}</p></div>{first}</div><p class="place">{esc(h["place"])}</p></header>
 <div class="wrap">{chart(h)}<section class="entries">{groups}</section>
 <section class="related"><h2>Next to this topic</h2><ul>{related}</ul></section></div></main>"""
-    write(f"topics/{h['id']}/index.html", page(h["title"], body, "topics/act/" if h["id"] == "act" else "topics/", h["question"]))
-    index(h["title"], h["question"], f"topics/{h['id']}/", "Topic", h["intro"])
+    topic_path = f"topics/{h['id']}/"
+    write(f"{topic_path}index.html", page(h["title"], body, "topics/act/" if h["id"] == "act" else "topics/", f"{h['claim']} {h['question']}", path=topic_path,
+                                        crumbs=[("Climb", ""), ("Topics", "topics/"), (h["title"], topic_path)]))
+    index(h["title"], h["question"], topic_path, "Topic", h["intro"])
 
 write("topics/index.html", page("Topics", f"""<main id="main" class="plain"><header class="head"><h1>Topics</h1>
-<p class="lead">{len(entries)} entries in {len(HUBS)} topics, each led by the number it is about. Every figure links to its primary source.</p></header>{topics_grid("h2")}</main>""", "topics/", "Every topic and entry behind the climb."))
+<p class="lead">{len(entries)} entries in {len(HUBS)} topics, each led by the number it is about. Every figure links to its primary source.</p></header>{topics_grid("h2")}</main>""", "topics/", f"{len(entries)} entries in {len(HUBS)} topics, each led by the number it is about. Every figure links to its primary source.", path="topics/", crumbs=[("Climb", ""), ("Topics", "topics/")]))
 index("Topics", f"All {len(HUBS)} topics and their entries.", "topics/", "Page")
 
 
@@ -350,16 +352,21 @@ def entry_page(slug):
 <aside class="glance"><p class="fig">{power(e["figure"]["value"])}</p><p class="fig-l">{esc(e["figure"]["label"])}</p>
 <dl>{stage}<div><dt>Type</dt><dd>{esc(e["type"])}, {e["minutes"]} min</dd></div><div><dt>Updated</dt><dd>{fmt_date(e["updated"], True)}</dd></div>
 {f'<div><dt>Sources</dt><dd><a class="in" href="#sources">{len(e["cited"])} linked</a></dd></div>' if sources else ""}{seen}</dl></aside></div></main>"""
-    write(entry_path(slug) + "index.html", page(e["title"], body, "topics/act/" if h["id"] == "act" else "topics/", e["dek"]))
-    index(e["title"], e["dek"], entry_path(slug), e["type"], text_of(e["body"]), e.get("aliases", []), [t for _, _, t in e["toc"]])
+    entry_url = entry_path(slug)
+    doc_title = "Approaches map: every path" if slug == "approaches" else e["title"]
+    write(entry_url + "index.html", page(doc_title, body, "topics/act/" if h["id"] == "act" else "topics/", e["dek"], path=entry_url, kind="article", updated=e["updated"],
+                                        crumbs=[("Climb", ""), ("Topics", "topics/"), (h["title"], f"topics/{h['id']}/"), (e["title"], entry_url)]))
+    index(e["title"], e["dek"], entry_url, e["type"], text_of(e["body"]), e.get("aliases", []), [t for _, _, t in e["toc"]])
 
 
 for slug in entries:
     entry_page(slug)
 
 
-def plain(path, title, lead, inner, current=None, cls="", crumb=()):
-    write(path, page(title, f'<main id="main" class="plain {cls}"><header class="head">{crumbs(*crumb) if crumb else ""}<h1>{esc(title)}</h1><p class="lead">{lead}</p></header>{inner}</main>', current, text_of(lead)))
+def plain(path, title, lead, inner, current=None, cls="", crumb=(), description=None, kind="website"):
+    seo_path = path[: -len("index.html")] if path.endswith("index.html") else path
+    trail = [("Climb", "")] + [(n, p) for n, p in crumb] + [(title, seo_path)]
+    write(path, page(title, f'<main id="main" class="plain {cls}"><header class="head">{crumbs(*crumb) if crumb else ""}<h1>{esc(title)}</h1><p class="lead">{lead}</p></header>{inner}</main>', current, description or text_of(lead), path=seo_path, kind=kind, crumbs=trail))
 
 
 # how we measure
@@ -377,7 +384,8 @@ plain("data/measure/index.html", "One number, in watts.", "How the Kardashev num
 <div class="table-wrap"><table class="nums"><thead><tr><th>Boundary, 2025</th><th>EJ</th><th>TW</th><th>K</th></tr></thead><tbody>{table}</tbody></table></div>
 <p>{link("four-questions", "Which watts is the K-score?")} {link("kardashev-formula")} {link("k-score")}</p>
 <h2 id="what-the-power-is-for">What the power is for</h2><p>The {spelled(len(D["steps"])).lower()} steps on the climb are arithmetic. Each step keeps the ones before it running, so the last column is a running total that starts at today's {H["tw"]} TW. The year beside a step is the year in which growth at the chosen rate reaches that total, counted from {H["year"]}. It says when there is enough power. It does not say that the power goes there.</p></div>
-<div class="table-wrap rungs"><table><thead><tr><th>Step</th><th>What it does</th><th>How it is worked out</th><th>Total, TW</th></tr></thead><tbody>{rungs}</tbody></table></div>""", "topics/", crumb=[("Topics", "topics/"), (HUB["scale"]["title"], "topics/scale/")])
+<div class="table-wrap rungs"><table><thead><tr><th>Step</th><th>What it does</th><th>How it is worked out</th><th>Total, TW</th></tr></thead><tbody>{rungs}</tbody></table></div>""", "topics/", crumb=[("Topics", "topics/"), (HUB["scale"]["title"], "topics/scale/")],
+         description="How the Kardashev number is reached from world energy supply, which watts count, and what each step of power is for.")
 index("How we measure", "How the Kardashev number is reached, and which watts count.", "data/measure/", "Data", "K = (log10 W − 6) / 10 watts boundary primary final useful energy", ["measure", "formula"], ["Which watts count", "What the power is for"])
 
 # what's new, with the open questions
@@ -403,7 +411,8 @@ plain("whats-new/index.html", "What's new", "Dated movements on the climb, newes
 <section id="questions"><h2>{n_asks} open questions</h2><p class="lead">Nobody has published an answer that we could find. Find the primary source and the page changes.</p>
 <h3>These could change which path comes first</h3><ul class="qlist">{asks("plan")}</ul>
 <h3>These would sharpen a number</h3><ul class="qlist">{asks("number")}</ul></section>
-<section id="answered"><h2>Settled lately</h2><ul class="qlist">{"".join(question(q, q["a"]) for q in asked["answered"])}</ul></section>""", "whats-new/")
+<section id="answered"><h2>Settled lately</h2><ul class="qlist">{"".join(question(q, q["a"]) for q in asked["answered"])}</ul></section>""", "whats-new/",
+         description="Dated movements on the climb, newest first, with the open questions nobody has settled and the ones this site has answered.")
 index("What's new", "Dated movements on the climb, newest first.", "whats-new/", "Page", text_of(log), ["changelog", "news"])
 index("Open questions", f"{n_asks} questions nobody has settled, and what would settle them.", "whats-new/#questions", "Page", " ".join(q["q"] for q in asked["open"]))
 index("Settled questions", "Questions this site has answered, with where to read more.", "whats-new/#answered", "Page", " ".join(q["q"] + " " + q["a"] for q in asked["answered"]))
@@ -414,7 +423,8 @@ for t in sorted(load("glossary.yml")["terms"], key=lambda x: x["term"].lower()):
     i = slugify(t["term"])
     terms += f'<div id="{i}"><dt>{esc(t["term"])}</dt><dd>{power(t["def"])} {link(t["see"], "Read more") if t.get("see") else ""}</dd></div>'
     index(t["term"], t["def"], f"glossary/#{i}", "Term")
-plain("glossary/index.html", "Glossary", "The terms used on the climb and in the topics.", f'<dl class="glossary">{terms}</dl>')
+plain("glossary/index.html", "Glossary", "The terms used on the climb and in the topics, from watts and the K-score to fusion, grids and launch.", f'<dl class="glossary">{terms}</dl>')
+index("Glossary", "The terms used on the climb and in the topics.", "glossary/", "Page")
 
 # sources, by site
 by_host = {}
@@ -429,19 +439,91 @@ plain("about/index.html", "More power. Faster.", "This site shows where humanity
 <p>The aim is a higher growth rate of controllable, usable power, in watts. Using less energy is not the goal. Adding power is.</p>
 <p>Every number is measured, links to its primary source and shows how far it has been checked. <a class="in" href="{u("data/measure/")}">How we measure</a> explains the scale.</p>
 <p>The Earth behind the pages is lit by data too. Its city lights come from NASA's Black Marble composite of 2016 and its land and sea from Blue Marble, both served by {ext("https://www.earthdata.nasa.gov/gibs", "NASA GIBS")}. When the planet shows more power than today, the extra light and the ring around it are an illustration.</p>
-<p>Start with <a class="in" href="{u()}">the climb</a>, look through <a class="in" href="{u("topics/")}">the topics</a>, or find <a class="in" href="{u("topics/act/")}">where you can act</a>.</p></div>""")
-write("404.html", page("Not found", f'<main id="main" class="plain"><header class="head"><h1>This page is not here.</h1><p class="lead">Try <a class="in" href="{u("topics/")}">the topics</a>, or search with the button above.</p></header></main>'))
+<p>Start with <a class="in" href="{u()}">the climb</a>, look through <a class="in" href="{u("topics/")}">the topics</a>, or find <a class="in" href="{u("topics/act/")}">where you can act</a>.</p></div>""", kind="about")
+index("About", "Where humanity stands on the Kardashev scale, and the work that moves us up.", "about/", "Page")
+write("404.html", page("Not found", f'<main id="main" class="plain"><header class="head"><h1>This page is not here.</h1><p class="lead">Try <a class="in" href="{u("topics/")}">the topics</a>, or search with the button above.</p></header></main>',
+                      description="This address is not a page on Kardashev. Open the topics, or search the site.", path="404.html", noindex=True))
 
-# ---------- assets and checks ----------
+# ---------- assets, crawler files and checks ----------
 shutil.copytree(ROOT / "assets", DIST / "assets", dirs_exist_ok=True)
 shutil.copy(ROOT / "favicon.svg", DIST / "favicon.svg")
 (DIST / "assets" / "search.json").write_text(json.dumps(search, ensure_ascii=False))
+
+
+def public_path(rel):
+    if rel == "index.html":
+        return ""
+    if rel.endswith("/index.html"):
+        return rel[: -len("index.html")]
+    return rel
+
+
+def write_crawler_files():
+    urls = []
+    for p in sorted(DIST.rglob("*.html")):
+        rel = p.relative_to(DIST).as_posix()
+        if rel == "404.html":
+            continue
+        urls.append(absu(public_path(rel)))
+    lastmod = D["built"]
+    sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
+               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    sitemap += [f"  <url><loc>{esc(url)}</loc><lastmod>{lastmod}</lastmod></url>" for url in urls]
+    sitemap.append("</urlset>\n")
+    write("sitemap.xml", "\n".join(sitemap))
+    write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {absu('sitemap.xml')}\n")
+    topics = "\n".join(f"- [{h['title']}]({absu('topics/' + h['id'] + '/')}): {h['question']}" for h in HUBS)
+    write("llms.txt", f"""# Kardashev
+
+> A public site on where humanity stands on the Kardashev scale, what more power is for, who is already adding it, what holds the climb back, and where one person can move it.
+
+Base URL: {SITE_URL}/
+
+Humanity's total energy supply in {H["year"]} was {H["tw"]} terawatts, a Kardashev score of {H["k"]}. Type I on this scale is about 10^16 watts. Every figure links to its primary source and shows how far it has been checked. The Earth behind the pages uses NASA Black Marble and Blue Marble; light above today's power is an illustration.
+
+The climb is the story. Topics group {len(entries)} entries. Each entry is written for reading, with contents, sources and one leading number.
+
+## Key pages
+
+- [The climb]({absu()}): Eight chapters from the first fire to Type I, then the index of every topic and entry.
+- [Topics]({absu("topics/")}): All {len(HUBS)} topics and their entries.
+- [How we measure]({absu("data/measure/")}): How K is reached, and which watts count.
+- [K-score tracker]({absu("data/k-score/")}): World total energy supply from 2015 to {H["year"]}, placed on the scale.
+- [Where you can act]({absu("topics/act/")}): What a person or a company can do that adds watts.
+- [What's new]({absu("whats-new/")}): Dated movements, open questions and settled questions.
+- [Glossary]({absu("glossary/")}): Terms used on the climb and in the topics.
+- [Sources]({absu("sources/")}): Every source site cited, and where.
+- [About]({absu("about/")}): What the site is for, and how the figures are checked.
+
+## Topics
+
+{topics}
+
+## Optional
+
+- [Sitemap]({absu("sitemap.xml")}): Every public page.
+- [Search index]({absu("assets/search.json")}): Titles, descriptions and headings used by the site search.
+""")
+
+
+write_crawler_files()
 
 ids = {}
 for p in DIST.rglob("*.html"):
     ids[p] = set(re.findall(r'\bid="([^"]+)"', p.read_text()))
 for p in ids:
-    for href in set(re.findall(r'(?:href|src)="([^"]+)"', p.read_text())):
+    html_page = p.read_text()
+    rel = p.relative_to(DIST).as_posix()
+    desc = re.search(r'<meta name="description" content="([^"]*)"', html_page)
+    if not desc or not desc.group(1).strip():
+        problems.append(f"{rel}: missing meta description")
+    if 'rel="canonical"' not in html_page:
+        problems.append(f"{rel}: missing canonical URL")
+    if 'property="og:image"' not in html_page or 'name="twitter:card"' not in html_page:
+        problems.append(f"{rel}: missing social card tags")
+    if "application/ld+json" not in html_page:
+        problems.append(f"{rel}: missing JSON-LD")
+    for href in set(re.findall(r'(?:href|src)="([^"]+)"', html_page)):
         if re.match(r"(https?|data|mailto):", href):
             continue
         path, _, frag = href.partition("#")
@@ -449,7 +531,10 @@ for p in ids:
         if target.is_dir() or path.endswith("/"):
             target = target / "index.html"
         if not target.exists() or (frag and frag not in ids.get(target, ())):
-            problems.append(f"{p.relative_to(DIST)}: broken link {href}")
+            problems.append(f"{rel}: broken link {href}")
+for name in ("robots.txt", "sitemap.xml", "llms.txt", "assets/og.png"):
+    if not (DIST / name).exists():
+        problems.append(f"missing {name}")
 if problems:
     sys.exit("build failed:\n  " + "\n  ".join(problems))
 print(f"{len(ids)} pages in {DIST}, served at {BASE}")

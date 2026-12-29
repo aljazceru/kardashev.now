@@ -516,7 +516,7 @@ entries:
     type: Deep dive
     maturity: production
     title: Launch cadence
-    dek: Orbital launches and payload mass by year.
+    dek: Orbital launches and payload mass by year, and how much more the world now lifts.
     from: launch-cadence
     aliases: [launches, mass to orbit, Starship]
   - slug: space-industry-survey
@@ -676,11 +676,11 @@ entries:
   - {slug: batteries, kind: kb, hub: solar-grid, type: Deep dive, maturity: production, title: "Grid batteries", dek: "How much storage is running, what it costs, how long it lasts, and where it carries the evening.", from: site, aliases: ["battery storage", "BESS", "sodium-ion", "LFP", "iron-air", "long-duration storage"]}
   - {slug: pumped-storage, kind: kb, hub: solar-grid, type: Deep dive, maturity: production, title: "Pumped storage", dek: "The oldest large storage: two lakes and a turbine, 200 GW of it.", from: pumped-storage, aliases: ["pumped hydro", "water battery"]}
   - {slug: interconnection-cycle-times, kind: kb, hub: solar-grid, type: Comparison, maturity: production, title: How long a grid connection takes, dek: "The wait between asking for a connection and getting one, region by region.", from: interconnection-cycle-times}
-  - {slug: hvdc-and-uhv, kind: kb, hub: solar-grid, type: Deep dive, maturity: production, title: Long-distance lines, dek: "HVDC, ultra-high voltage and new wire on old towers.", from: hvdc-uhv-reconductoring}
+  - {slug: hvdc-and-uhv, kind: kb, hub: solar-grid, type: Deep dive, maturity: production, title: Long-distance lines, dek: "HVDC, ultra-high voltage and new wire on old towers, and why long lines decide where power can go.", from: hvdc-uhv-reconductoring}
   - {slug: transformers-and-cables, kind: kb, hub: solar-grid, type: Deep dive, maturity: production, title: Transformers and cables, dek: "The parts a grid waits for: lead times, prices and who makes them.", from: site}
   # ---- wind and sea ----
   - {slug: onshore-wind, kind: kb, hub: wind, type: Deep dive, maturity: production, title: Onshore wind, dek: "A decade of additions by country, and what the turbines actually deliver.", from: onshore-wind}
-  - {slug: offshore-wind, kind: kb, hub: wind, type: Deep dive, maturity: production, title: "Offshore wind", dek: "Turbines at sea, fixed and floating, by country.", from: offshore-wind, aliases: ["floating wind", "wind at sea"]}
+  - {slug: offshore-wind, kind: kb, hub: wind, type: Deep dive, maturity: production, title: "Offshore wind", dek: "Turbines at sea, fixed and floating, by country, and how fast that fleet is growing.", from: offshore-wind, aliases: ["floating wind", "wind at sea"]}
   - {slug: wind-turbine-makers, kind: kb, hub: wind, type: Deep dive, maturity: production, title: "Who makes the turbines", dek: "The manufacturers, how large the machines have become, and what they cost.", from: site, aliases: ["wind turbine manufacturers", "OEM", "Goldwind", "Vestas", "turbine prices"]}
   - {slug: tidal-and-wave, kind: kb, hub: wind, type: Survey, maturity: prototype, title: "Tides and waves", dek: "Sixty years of tidal power, two large plants, and many prototypes.", from: site, aliases: ["ocean energy", "marine energy", "La Rance", "Sihwa", "Swansea lagoon"]}
   # ---- fuels ----
