@@ -13,10 +13,17 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "/" + os.environ.get("SITE_BASE", "/").strip("/") + "/"
 BASE = BASE.replace("//", "/")
+# Canonical and share URLs always name the published site, even when a local build is served at /.
+SITE_URL = os.environ.get("SITE_URL", "https://aljazceru.github.io/kardashev.now").rstrip("/")
 
 
 def u(path=""):
     return BASE + path.lstrip("/")
+
+
+def abs_url(path=""):
+    path = str(path).lstrip("/")
+    return f"{SITE_URL}/{path}" if path else f"{SITE_URL}/"
 
 
 def code(name):
@@ -286,16 +293,42 @@ def canvas(pose, still):
             f'style="--still:url({u(f"assets/earth/{still}.webp")})" aria-hidden="true"></canvas>')
 
 
-def page(title, body, current=None, description="", cls=""):
+def page(title, body, current=None, description="", cls="", *, path="", kind="website", jsonld=None, modified="", robots=""):
     nav = "".join(f'<a href="{u(p)}"{" aria-current=page" if current == p else ""}>{esc(n)}</a>' for n, p in NAV)
     climb = json.dumps({"tw": H["tw"], "k": K0, "growth": H["growth"], "year": Y0, "now": NOW, "type1": T1, "fast": FAST, "low": K_LOW})
     legend = "".join(f"<li>{signal(g)}<span>{tip}</span></li>" for g, (_, _, tip) in GRADE.items())
     here = f"{(K0 - K_LOW) / (1 - K_LOW):.4f}"
     full = title if title.startswith("Kardashev") else f"{title} · Kardashev"
+    missing = path == "404.html"
+    robots = robots or ("noindex,follow" if missing else "index,follow")
+    canon = "" if missing else abs_url(path)
+    image = abs_url("assets/og.png")
+    image_alt = "Earth at night, with the words Kardashev: the climb to Type I"
+    og_type = "article" if kind == "article" else "website"
+    ld = json.dumps(jsonld, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c") if jsonld else ""
+    extra = ""
+    if canon:
+        extra += f'<link rel="canonical" href="{esc(canon)}">'
+        extra += f'<meta property="og:url" content="{esc(canon)}">'
+    extra += (
+        f'<meta name="robots" content="{esc(robots)}">'
+        f'<meta property="og:site_name" content="Kardashev"><meta property="og:locale" content="en_US">'
+        f'<meta property="og:image" content="{esc(image)}"><meta property="og:image:width" content="1200">'
+        f'<meta property="og:image:height" content="630"><meta property="og:image:alt" content="{esc(image_alt)}">'
+        f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(full)}">'
+        f'<meta name="twitter:description" content="{esc(description)}"><meta name="twitter:image" content="{esc(image)}">'
+        f'<meta name="twitter:image:alt" content="{esc(image_alt)}">'
+        f'<link rel="alternate" type="text/plain" href="{u("llms.txt")}" title="llms.txt">'
+    )
+    if kind == "article" and modified:
+        extra += f'<meta property="article:modified_time" content="{esc(str(modified)[:10])}">'
+    if ld:
+        extra += f'<script type="application/ld+json">{ld}</script>'
     return f"""<!DOCTYPE html>
 <html lang="en" data-base="{BASE}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(full)}</title><meta name="description" content="{esc(description)}"><meta name="theme-color" content="#02030a">
-<meta property="og:title" content="{esc(full)}"><meta property="og:description" content="{esc(description)}"><meta property="og:type" content="website">
+<meta property="og:title" content="{esc(full)}"><meta property="og:description" content="{esc(description)}"><meta property="og:type" content="{og_type}">
+{extra}
 <link rel="icon" href="{u("favicon.svg")}">
 <link rel="preload" href="{u("assets/fonts/unbounded.woff2")}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{u("assets/fonts/inter.woff2")}" as="font" type="font/woff2" crossorigin>

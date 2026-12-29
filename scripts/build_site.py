@@ -18,9 +18,10 @@ from urllib.parse import urlparse
 
 import yaml
 
-from parts import (BASE, D, EMAP, ENTRY, H, LIGHTS, PAGE_ENTRY, ROOT, T1, avoid, canvas, columns, entry_path, esc, ext, fmt_date, gauge,
+from parts import (BASE, D, EMAP, ENTRY, H, LIGHTS, PAGE_ENTRY, ROOT, T1, abs_url, avoid, canvas, columns, entry_path, esc, ext, fmt_date, gauge,
                    ladder_of_power, lanes, lights, link, page, power, race, reading, roles, signal, text_of, trajectory, u)
 from more import MORE, Bad, render, split
+from seo import article_ld, discovery_urls, home_ld, llms_txt, mark_tables, page_ld, robots_txt, sitemap_xml, write_og
 from story import CHAPTERS, spelled, story
 
 DIST = ROOT / "dist"
@@ -232,7 +233,11 @@ HUB["approaches"]["claim"] = HUB["approaches"]["claim"].replace("{paths}", str(n
 def write(path, content):
     p = DIST / path
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(content)
+    p.write_text(mark_tables(content) if path.endswith(".html") else content)
+
+
+def route(path):
+    return path[:-10] if path.endswith("index.html") else path
 
 
 def index(title, dek, url, label, text="", aliases=(), headings=()):
@@ -267,7 +272,10 @@ def topics_grid(tag):
 
 # the climb, with the topics index as its last chapter
 body = story(topics_grid("h3"), len(entries))
-write("index.html", page("Kardashev: the climb to Type I", body, "", "Every light was lit by someone. How humanity climbs from 19 terawatts to a Type I civilization, who is already doing it, and where you come in.", "is-story"))
+HOME_TITLE = "Kardashev: the climb to Type I"
+HOME_DEK = "Every light was lit by someone. How humanity climbs from 19 terawatts to a Type I civilization, who is already doing it, and where you come in."
+write("index.html", page(HOME_TITLE, body, "", HOME_DEK, "is-story", path="", kind="website", jsonld=home_ld(HOME_TITLE, HOME_DEK)))
+index(HOME_TITLE, HOME_DEK, "", "Page", "Kardashev scale Type I terawatts climb")
 IN_SCENE = {}
 for cid, chunk in re.findall(r'<section class="scene [^"]*" id="(\w+)"([\s\S]*?)(?=<section class="scene|<section class="library)', body):
     for slug in ENTRY:
@@ -315,11 +323,17 @@ for i, h in enumerate(HUBS, 1):
 <p class="back"><span>On the climb</span>{on_the_climb(h["scenes"])}</p></div>{first}</div><p class="place">{esc(h["place"])}</p></header>
 <div class="wrap">{chart(h)}<section class="entries">{groups}</section>
 <section class="related"><h2>Next to this topic</h2><ul>{related}</ul></section></div></main>"""
-    write(f"topics/{h['id']}/index.html", page(h["title"], body, "topics/act/" if h["id"] == "act" else "topics/", h["question"]))
-    index(h["title"], h["question"], f"topics/{h['id']}/", "Topic", h["intro"])
+    topic_title = "Approaches" if h["id"] == "approaches" else h["title"]
+    topic_path = f"topics/{h['id']}/"
+    write(f"{topic_path}index.html", page(topic_title, body, "topics/act/" if h["id"] == "act" else "topics/", h["question"],
+          path=topic_path, kind="collection",
+          jsonld=page_ld(topic_path, topic_title, h["question"], [("Climb", ""), ("Topics", "topics/"), (topic_title, topic_path)], "CollectionPage")))
+    index(h["title"], h["question"], topic_path, "Topic", h["intro"])
 
+TOPICS_DEK = f"{len(entries)} entries in {len(HUBS)} topics, each led by the number it is about. Every figure links to its primary source."
 write("topics/index.html", page("Topics", f"""<main id="main" class="plain"><header class="head"><h1>Topics</h1>
-<p class="lead">{len(entries)} entries in {len(HUBS)} topics, each led by the number it is about. Every figure links to its primary source.</p></header>{topics_grid("h2")}</main>""", "topics/", "Every topic and entry behind the climb."))
+<p class="lead">{TOPICS_DEK}</p></header>{topics_grid("h2")}</main>""", "topics/", TOPICS_DEK,
+      path="topics/", jsonld=page_ld("topics/", "Topics", TOPICS_DEK, [("Climb", ""), ("Topics", "topics/")], "CollectionPage")))
 index("Topics", f"All {len(HUBS)} topics and their entries.", "topics/", "Page")
 
 
@@ -350,16 +364,22 @@ def entry_page(slug):
 <aside class="glance"><p class="fig">{power(e["figure"]["value"])}</p><p class="fig-l">{esc(e["figure"]["label"])}</p>
 <dl>{stage}<div><dt>Type</dt><dd>{esc(e["type"])}, {e["minutes"]} min</dd></div><div><dt>Updated</dt><dd>{fmt_date(e["updated"], True)}</dd></div>
 {f'<div><dt>Sources</dt><dd><a class="in" href="#sources">{len(e["cited"])} linked</a></dd></div>' if sources else ""}{seen}</dl></aside></div></main>"""
-    write(entry_path(slug) + "index.html", page(e["title"], body, "topics/act/" if h["id"] == "act" else "topics/", e["dek"]))
-    index(e["title"], e["dek"], entry_path(slug), e["type"], text_of(e["body"]), e.get("aliases", []), [t for _, _, t in e["toc"]])
+    epath = entry_path(slug)
+    trail = [("Climb", ""), ("Topics", "topics/"), (h["title"], f"topics/{h['id']}/"), (e["title"], epath)]
+    write(epath + "index.html", page(e["title"], body, "topics/act/" if h["id"] == "act" else "topics/", e["dek"],
+          path=epath, kind="article", modified=e["updated"], jsonld=article_ld(epath, e["title"], e["dek"], e["updated"], trail)))
+    index(e["title"], e["dek"], epath, e["type"], text_of(e["body"]), e.get("aliases", []), [t for _, _, t in e["toc"]])
 
 
 for slug in entries:
     entry_page(slug)
 
 
-def plain(path, title, lead, inner, current=None, cls="", crumb=()):
-    write(path, page(title, f'<main id="main" class="plain {cls}"><header class="head">{crumbs(*crumb) if crumb else ""}<h1>{esc(title)}</h1><p class="lead">{lead}</p></header>{inner}</main>', current, text_of(lead)))
+def plain(path, title, lead, inner, current=None, cls="", crumb=(), kind="WebPage"):
+    here = route(path)
+    trail = [("Climb", "")] + [(n, p) for n, p in crumb] + [(title, here)]
+    write(path, page(title, f'<main id="main" class="plain {cls}"><header class="head">{crumbs(*crumb) if crumb else ""}<h1>{esc(title)}</h1><p class="lead">{lead}</p></header>{inner}</main>',
+                     current, text_of(lead), path=here, jsonld=page_ld(here, title, text_of(lead), trail, kind)))
 
 
 # how we measure
@@ -399,12 +419,13 @@ def asks(group):
 
 
 n_asks = len(asked["open"])
-plain("whats-new/index.html", "What's new", "Dated movements on the climb, newest first.", f"""<ul class="log">{log}</ul>
+NEWS_DEK = "Dated movements on the climb, newest first, with the questions still open and the ones settled lately."
+plain("whats-new/index.html", "What's new", NEWS_DEK, f"""<ul class="log">{log}</ul>
 <section id="questions"><h2>{n_asks} open questions</h2><p class="lead">Nobody has published an answer that we could find. Find the primary source and the page changes.</p>
 <h3>These could change which path comes first</h3><ul class="qlist">{asks("plan")}</ul>
 <h3>These would sharpen a number</h3><ul class="qlist">{asks("number")}</ul></section>
 <section id="answered"><h2>Settled lately</h2><ul class="qlist">{"".join(question(q, q["a"]) for q in asked["answered"])}</ul></section>""", "whats-new/")
-index("What's new", "Dated movements on the climb, newest first.", "whats-new/", "Page", text_of(log), ["changelog", "news"])
+index("What's new", NEWS_DEK, "whats-new/", "Page", text_of(log), ["changelog", "news"])
 index("Open questions", f"{n_asks} questions nobody has settled, and what would settle them.", "whats-new/#questions", "Page", " ".join(q["q"] for q in asked["open"]))
 index("Settled questions", "Questions this site has answered, with where to read more.", "whats-new/#answered", "Page", " ".join(q["q"] + " " + q["a"] for q in asked["answered"]))
 
@@ -414,7 +435,9 @@ for t in sorted(load("glossary.yml")["terms"], key=lambda x: x["term"].lower()):
     i = slugify(t["term"])
     terms += f'<div id="{i}"><dt>{esc(t["term"])}</dt><dd>{power(t["def"])} {link(t["see"], "Read more") if t.get("see") else ""}</dd></div>'
     index(t["term"], t["def"], f"glossary/#{i}", "Term")
-plain("glossary/index.html", "Glossary", "The terms used on the climb and in the topics.", f'<dl class="glossary">{terms}</dl>')
+GLOSS_DEK = "The terms used on the climb and in the topics, from the Kardashev scale and the K-score to reactors, grids and fuels."
+plain("glossary/index.html", "Glossary", GLOSS_DEK, f'<dl class="glossary">{terms}</dl>')
+index("Glossary", GLOSS_DEK, "glossary/", "Page")
 
 # sources, by site
 by_host = {}
@@ -425,23 +448,46 @@ hosts = "".join(f'<li><b>{esc(k)}</b>{"".join(link(s) for s in sorted(v))}</li>'
 plain("sources/index.html", "Sources", f"{len(by_host)} source sites are cited, the most used first. Each entry lists its own sources with direct links.", f'<ul class="hosts">{hosts}</ul>')
 index("Sources", "Every source site cited, and where.", "sources/", "Page")
 
-plain("about/index.html", "More power. Faster.", "This site shows where humanity stands on the Kardashev scale, and the work that moves us up.", f"""<div class="prose">
+ABOUT_DEK = "This site shows where humanity stands on the Kardashev scale, and the work that moves us up."
+plain("about/index.html", "About", ABOUT_DEK, f"""<div class="prose">
+<h2>More power. Faster.</h2>
 <p>The aim is a higher growth rate of controllable, usable power, in watts. Using less energy is not the goal. Adding power is.</p>
 <p>Every number is measured, links to its primary source and shows how far it has been checked. <a class="in" href="{u("data/measure/")}">How we measure</a> explains the scale.</p>
 <p>The Earth behind the pages is lit by data too. Its city lights come from NASA's Black Marble composite of 2016 and its land and sea from Blue Marble, both served by {ext("https://www.earthdata.nasa.gov/gibs", "NASA GIBS")}. When the planet shows more power than today, the extra light and the ring around it are an illustration.</p>
-<p>Start with <a class="in" href="{u()}">the climb</a>, look through <a class="in" href="{u("topics/")}">the topics</a>, or find <a class="in" href="{u("topics/act/")}">where you can act</a>.</p></div>""")
-write("404.html", page("Not found", f'<main id="main" class="plain"><header class="head"><h1>This page is not here.</h1><p class="lead">Try <a class="in" href="{u("topics/")}">the topics</a>, or search with the button above.</p></header></main>'))
+<p>Start with <a class="in" href="{u()}">the climb</a>, look through <a class="in" href="{u("topics/")}">the topics</a>, or find <a class="in" href="{u("topics/act/")}">where you can act</a>.</p></div>""", kind="AboutPage")
+index("About", ABOUT_DEK, "about/", "Page")
+write("404.html", page("Not found", f'<main id="main" class="plain"><header class="head"><h1>This page is not here.</h1><p class="lead">Try <a class="in" href="{u("topics/")}">the topics</a>, or search with the button above.</p></header></main>',
+                       path="404.html", robots="noindex,follow",
+                       description="This address is not a page on Kardashev. Try the topics, or search the site.",
+                       jsonld=page_ld("404.html", "Not found", "This address is not a page on Kardashev.", [("Climb", "")])))
 
 # ---------- assets and checks ----------
 shutil.copytree(ROOT / "assets", DIST / "assets", dirs_exist_ok=True)
 shutil.copy(ROOT / "favicon.svg", DIST / "favicon.svg")
+write_og(DIST / "assets" / "og.png")
 (DIST / "assets" / "search.json").write_text(json.dumps(search, ensure_ascii=False))
+urls = discovery_urls(entries)
+(DIST / "robots.txt").write_text(robots_txt())
+(DIST / "sitemap.xml").write_text(sitemap_xml(urls))
+(DIST / "llms.txt").write_text(llms_txt())
 
 ids = {}
 for p in DIST.rglob("*.html"):
     ids[p] = set(re.findall(r'\bid="([^"]+)"', p.read_text()))
 for p in ids:
-    for href in set(re.findall(r'(?:href|src)="([^"]+)"', p.read_text())):
+    html = p.read_text()
+    rel = p.relative_to(DIST).as_posix()
+    desc = re.search(r'<meta name="description" content="([^"]*)"', html)
+    if not desc or not desc.group(1).strip():
+        problems.append(f"{rel}: missing meta description")
+    if rel != "404.html":
+        if 'rel="canonical"' not in html:
+            problems.append(f"{rel}: missing canonical URL")
+        if 'property="og:image"' not in html or 'name="twitter:card"' not in html:
+            problems.append(f"{rel}: missing share tags")
+        if 'application/ld+json' not in html:
+            problems.append(f"{rel}: missing structured data")
+    for href in set(re.findall(r'(?:href|src)="([^"]+)"', html)):
         if re.match(r"(https?|data|mailto):", href):
             continue
         path, _, frag = href.partition("#")
@@ -449,7 +495,14 @@ for p in ids:
         if target.is_dir() or path.endswith("/"):
             target = target / "index.html"
         if not target.exists() or (frag and frag not in ids.get(target, ())):
-            problems.append(f"{p.relative_to(DIST)}: broken link {href}")
+            problems.append(f"{rel}: broken link {href}")
+for name in ("robots.txt", "sitemap.xml", "llms.txt", "assets/og.png"):
+    if not (DIST / name).exists():
+        problems.append(f"missing {name}")
+sitemap = (DIST / "sitemap.xml").read_text()
+for path, _ in urls:
+    if abs_url(path) not in sitemap:
+        problems.append(f"sitemap.xml: missing {path or '/'}")
 if problems:
     sys.exit("build failed:\n  " + "\n  ".join(problems))
 print(f"{len(ids)} pages in {DIST}, served at {BASE}")
