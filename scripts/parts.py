@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BASE = "/" + os.environ.get("SITE_BASE", "/").strip("/") + "/"
 BASE = BASE.replace("//", "/")
 # Canonical and share URLs always name the published site, even when a local build is served at /.
-SITE_URL = os.environ.get("SITE_URL", "https://aljazceru.github.io/kardashev.now").rstrip("/")
+SITE_URL = os.environ.get("SITE_URL", "https://kardashev.autonomica.xyz").rstrip("/")
 
 
 def u(path=""):
