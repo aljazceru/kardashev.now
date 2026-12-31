@@ -175,7 +175,6 @@ let here = 0;
 function visit(i) {
   here = i;
   route.forEach((b, j) => mark(b, j === i));
-  $('#route').scrollLeft = route[i].offsetLeft - route[0].offsetLeft - 90;   // a row that scrolls, on a phone
   Sc?.pose('world', stops[i].dataset.at.split(',').map(Number));
 }
 if (tour) {
@@ -242,6 +241,7 @@ function layout() {
     const st = $('.stage', s), cs = getComputedStyle(st);
     s.classList.toggle('flow', $('.inner', s).scrollHeight > innerHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) + 2);
   }
+  if (tour) tour.scrollLeft = stops[here].offsetLeft - stops[0].offsetLeft;   // the strip opens at the place on show
   cur = beat = -1;
   read();
 }

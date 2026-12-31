@@ -220,7 +220,7 @@ def tour():
     """One lap of the Earth. Where the chapter is pinned the scroll moves from place to place; elsewhere the places are a strip to swipe."""
     stops = "".join(f"""<article class="stop" data-b="{i}-{i}" data-at="{p["at"][0]},{p["at"][1]}"><p class="kicker">{esc(p["name"])}</p>
 <p class="big" style="--n:{max(3, len(p["big"]))}">{esc(p["big"])}</p><h3>{esc(p["unit"])}</h3><p>{esc(p["body"])}</p>{meta(p, p["entry"])}</article>""" for i, p in enumerate(D["places"]))
-    route = "".join(f'<button type="button">{esc(p["name"])}</button>' for p in D["places"])
+    route = "".join(f'<button type="button" aria-label="{esc(p["name"])}"></button>' for p in D["places"])
     return f'<div class="tour" id="tour">{stops}</div><div class="route" id="route" role="group" aria-label="Go to a place">{route}</div>'
 
 
