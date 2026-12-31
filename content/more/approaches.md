@@ -1,7 +1,7 @@
 ---
 updated: 2026-12-24
 ---
-Every path to more power that this site follows, from the ones that run the world today to the ones that exist only on paper. The first table shows where 19 terawatts come from now. The tables after it are ordered by how close each path is to adding to that. Tools and factories have a table of their own at the end, because they make no power themselves.
+Start with the 19 terawatts that powered civilization in 2025, derived from the [Energy Institute’s Statistical Review](https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf). Where could the next 19 come from? The first table shows what works at scale today. The next tables follow technologies from working prototypes to ideas still on paper, then the tools and factories that make faster growth possible.
 
 A path is in **production** when it delivers power as a normal business. It is a **prototype** when real machines work at trial scale. It is in **research** when its parts have been shown one by one. It is **theory** when it exists only as calculation. Power is averaged over a year, so a plant that runs a quarter of the time counts for a quarter of its size.
 

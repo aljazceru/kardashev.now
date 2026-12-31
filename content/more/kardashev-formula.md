@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 The Kardashev score is one line of arithmetic: K = (log10 W − 6) / 10, where W is the average power a civilization uses, in watts. Put in the 19.02 terawatts of 2025 and it gives 0.7279. Put in 10^16 watts and it gives exactly 1. Derived.
 
@@ -8,7 +8,7 @@ The logarithm is what makes the scale useful. Human power has gone from under on
 ## Working it out by hand
 
 1. Take a year's energy: 600.31 exajoules in 2025, from the [Energy Institute](https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf).
-2. Divide by the seconds in a year, 31,557,600. That gives 1.9023×10^13 watts, or 19.02 terawatts. Derived.
+2. Convert exajoules to joules by multiplying by 10^18. Divide by 31,557,600 seconds, the standard 365.25-day year used throughout the tracker. That gives 1.9023×10^13 watts, or 19.02 terawatts. Derived.
 3. Take the base-10 logarithm: 13.2793. Derived.
 4. Subtract 6 and divide by 10: 0.7279. Derived.
 
@@ -44,4 +44,4 @@ The same gain in K costs more power the higher you stand. Going from 0.72 to 0.7
 
 A single number that grows with total power keeps the question honest. A record wind farm, a new reactor or a fusion result counts for as many watts as it delivers. For scale, all the electricity the world generates averages 3.67 terawatts, and on its own would score K 0.657. Derived from the [Energy Institute](https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf).
 
-The live version of the score is the [K-score tracker](entry:k-score). [Growth scenarios](entry:growth-scenarios) turns it into dates.
+The [K-score tracker](entry:k-score) follows the annual data. [Growth scenarios](entry:growth-scenarios) turns them into dates. To reverse the formula, raise ten to the power of (10K + 6) for watts. To find doubling time in years, divide log(2) by log(1 + r), with the annual growth rate r written as a fraction. Derived. [Try the rate control](topic:scale).

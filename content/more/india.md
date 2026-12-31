@@ -70,7 +70,7 @@ Plants that burn no fossil fuel are 56% of this capacity, yet they made about a 
 
 ## What has worked
 
-**Shortages almost ended.** The energy that customers wanted and could not get fell from 4.2% in 2013-14 to 0.2% in 2026-27. The grid met a [record demand of 270.8 GW on 21 May 2026](https://ddindia.co.in/2026/12/power-ministry-year-end-review-2026-india-meets-record-271-gw-power-demand-as-energy-shortage-falls-to-0-2/). Villages now get [more than 22 hours of supply a day](https://newsonair.gov.in/indias-power-generation-capacity-surges-by-126-over-the-decade/), up from about 12 in 2014-15.
+**The national shortfall shrank.** The reported electricity shortage fell from 4.2% in 2013–14 to 0.2% so far in 2026–27. The national average can hide local outages. The grid met a [record demand of 270.8 GW on 21 May 2026](https://ddindia.co.in/2026/12/power-ministry-year-end-review-2026-india-meets-record-271-gw-power-demand-as-energy-shortage-falls-to-0-2/). Villages now get [more than 22 hours of supply a day](https://newsonair.gov.in/indias-power-generation-capacity-surges-by-126-over-the-decade/), up from about 12 in 2014-15.
 
 **Auctions make power cheap.** In October 2025 developers offered solar with four hours of storage behind half its capacity for [2.86 rupees a kWh](https://solarquarter.com/2025/10/16/seci-concludes-2000-mw-solar-and-1000-mw-4000-mwh-energy-storage-auction-at-₹2-86-per-kwh/). A later round with six hours of storage cleared at [3.12 to 3.13 rupees](https://solarquarter.com/2026/09/15/cerc-adopts-inr-3-12-inr-3-13-kwh-tariffs-for-1200-mw-solar-projects-with-3600-mwh-energy-storage/), and the regulator adopted those prices in September 2026. These are bid prices, and the plants still have to be built.
 

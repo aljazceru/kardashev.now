@@ -38,7 +38,7 @@ url: https://english.hf.cas.cn/nr/hm/202601/t20260119_1145868.html
 | ITER, France | Seven of nine sections [in place](https://www.neimagazine.com/news/iter-installs-seventh-tokamak-module/) | Goal: 500 MW of heat from [50 MW](https://www.iter.org/faqs) |
 | BEST, China | Over half [assembled](https://news.cgtn.com/news/2026-10-01/China-s-artificial-sun-project-enters-key-construction-phase-1QSYBsXj0d2/p.html) | Goal: [20 to 200 MW](https://conferences.iaea.org/event/385/contributions/35557/contribution.pdf) of fusion and some electricity |
 | JT-60SA, Japan | Sealed; plasma due [early 2027](https://fusionforenergy.europa.eu/news/jt60sa-vacuum-pumping-commissioning-upgrades) | First plasmas in 2023; largest tokamak in service |
-| T-15MD, Russia | Running since [March 2023](https://conferences.iaea.org/event/392/contributions/35634/attachments/19708/35784/Manuscript_Kirneva.pdf) | 0.6 million amperes, of 2 million planned |
+| T-15MD, Russia | First stable plasma [April 2023](https://www-pub.iaea.org/MTCD/Publications/PDF/FusionOutlook2023_web.pdf) | 0.6 million amperes, of 2 million planned |
 | EAST, China | Running | [1,066 s](https://bcas.cas.cn/head/202602/t20260214_1151007.html) at high confinement |
 | KSTAR, South Korea | Running | [100 million °C](https://www.neimagazine.com/news/another-record-for-south-koreas-kstar-11661397/) ions for 48 s |
 | WEST, France | Running | [2,322 s](https://www.cea.fr/english/Pages/News/nuclear-fusion-CEA-WEST-tokamak-sets-new-world-record.aspx) with 4.6 GJ of heating |

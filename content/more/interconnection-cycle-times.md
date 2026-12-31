@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-24
+updated: 2026-12-26
 cut:
   - What this means for the build rate
   - What you and a company can do
@@ -58,7 +58,7 @@ The fastest way in is a flexible connection. The plant joins at once and agrees 
 | Japan | 26 GW had applied by October 2024 |
 | Ireland | could connect up to 1 GW |
 
-Source: [IEA, Electricity 2026, pp. 55-56](https://iea.blob.core.windows.net/assets/b73798cb-e452-42b9-9d8a-07542de7a041/Electricity_2026.pdf). By November 2025, 15 EU countries offered such contracts.
+Source: [IEA, Electricity 2026, pp. 55-56](https://iea.blob.core.windows.net/assets/b73798cb-e452-42b9-9d8a-07542de7a041/Electricity_2026.pdf). By November 2025, 15 EU countries offered such contracts. The IEA's global estimate is much larger than any single country's list: non-firm agreements alone could free capacity for 750-900 GW of queued projects, and grid-enhancing technology another 450-700 GW, enough for 1,200-1,600 GW of advanced-stage projects ([IEA, Electricity 2026](https://iea.blob.core.windows.net/assets/b73798cb-e452-42b9-9d8a-07542de7a041/Electricity_2026.pdf)).
 
 ## Why the line takes longer than the plant
 
@@ -78,7 +78,7 @@ url: https://iea.blob.core.windows.net/assets/744ff0bb-905a-4f9f-83e3-2d04ce99e0
 
 ## What it means for the climb
 
-A gigawatt in the queue is a rating, and much of it will never be built. About half of the early-stage solar projects left the queues in a single year ([IEA, Renewables 2026](https://iea.blob.core.windows.net/assets/2e65f28e-b5f9-4f1b-86eb-942fc2946ceb/Renewables2026.pdf)). Derived: if one in five of today's 4,400 GW were built and ran at 20% of its rating on average, it would deliver about 176 GW, or 0.0004 K. A shorter queue brings that power forward. It does not create it.
+A gigawatt in the queue is a rating, and much of it will never be built. About half of the early-stage solar projects left the queues in a single year ([IEA, Renewables 2026](https://iea.blob.core.windows.net/assets/2e65f28e-b5f9-4f1b-86eb-942fc2946ceb/Renewables2026.pdf)). Derived: if one in five of today's 4,400 GW were built and ran at 20% of its rating on average, it would deliver about 176 GW, or 0.0004 K. The IEA's larger estimate, 1,200-1,600 GW connectable with non-firm rules and grid technology, would correspond to 240–320 GW of average generation if all were built at a 20% capacity factor. The effect on K depends on what that output displaces. A shorter queue brings that power forward. It does not create it.
 
 ## What a person can do
 

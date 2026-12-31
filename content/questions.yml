@@ -12,16 +12,16 @@ open:
     settle: Final accounts of a finished unit, checked by someone other than the builder.
     entry: cost-and-learning-curves
   - group: plan
-    q: Can a blanket breed more tritium than a fusion plasma burns?
-    settle: A measured breeding ratio from a machine with a working blanket. None has tried.
+    q: Can a working fusion plant produce enough tritium to sustain itself?
+    settle: A measured fuel balance over an operating cycle, accounting for losses and the fuel tied up in processing.
     entry: fusion-fuel-cycle
   - group: plan
-    q: Has any machine recovered electricity from fusion?
-    settle: A published measurement of electricity out against electricity in.
+    q: Can a fusion machine deliver net electricity over a full operating cycle?
+    settle: Published electricity exported minus all electricity consumed, including start-up, heating and cooling.
     entry: fusion-companies
   - group: plan
-    q: Will anyone outside China and Russia order the same large reactor many times over?
-    settle: A signed contract for a series, with one crew moving from unit to unit.
+    q: How much faster will France build its sixth EPR2 than its first?
+    settle: Compare first concrete to first grid connection, and check how many crews moved between sites. An investment decision starts neither clock.
     entry: series-financing
   - group: plan
     q: How much average power is waiting in grid queues worldwide?
@@ -40,8 +40,8 @@ open:
     settle: Order books of the three large makers, matched to projects.
     entry: natural-gas
   - group: plan
-    q: Has any power satellite delivered measured power to the ground?
-    settle: Watts read at a receiver, published by whoever flew the test.
+    q: How much usable electricity can a satellite deliver to a customer on Earth?
+    settle: Caltech detected a signal in 2023. Look for sustained electrical output at a ground load and the input power needed in orbit.
     entry: beamed-power
   - group: plan
     q: Did the Hormuz crisis move energy investment?
@@ -117,16 +117,16 @@ open:
     entry: remaining-large-hydro
 answered:
   - q: How much does the 19 terawatts leave out?
-    a: About 1.2 terawatts of heat from firewood, charcoal and other biomass. With it, K would be 0.731 where it now stands at 0.728.
+    a: Roughly 1.2–1.3 terawatts from traditional biomass such as firewood and charcoal. Including it would put K near 0.731 rather than 0.728.
     entry: bioenergy
-  - q: How far can the climb go on the ground?
-    a: To about 500 terawatts. Beyond that the waste heat reaches one watt for every square metre of the planet.
+  - q: What would one extra watt of heat per square metre mean worldwide?
+    a: About 510 terawatts. That is a comparison, not a safe limit. What matters is how much additional heat stays on Earth.
     entry: limits-of-earth
   - q: Has any country grown its energy supply by 13% a year?
     a: Yes, for a while. South Korea did it for 14 years and Vietnam for 12. No large economy has held even 12% for twenty.
     entry: growth-scenarios
-  - q: What binds the nuclear build rate?
-    a: Orders for many of the same design. The forges could supply about 30 large reactors a year.
+  - q: Could today's forges support more nuclear construction?
+    a: Industry estimates suggest capacity for about 30 large reactors a year. That is not a delivery count. Orders, financing, approvals and crews also set the pace.
     entry: critical-path
   - q: Who has started building reactors lately, apart from China and Russia?
     a: Of 52 starts from 2020 to 2025, one, Shin Hanul 3 in South Korea. In 2026 there were four, two of them in India and one each in South Korea and Canada.
@@ -140,8 +140,8 @@ answered:
   - q: How much tritium does a fusion plant need to start?
     a: About 11 kilograms for 3 gigawatts of heat, or under 5 with better fuelling.
     entry: fusion-fuel-cycle
-  - q: What costs more in poor countries, the panels or the money?
-    a: The money. Country risk explains 56% of the difference in financing costs, by IRENA's analysis.
+  - q: Can the cost of capital double the cost per unit of solar electricity?
+    a: Yes for the capital component. At a 16% capacity factor over 25 years, raising the rate from 3% to 11% takes it from about $27 to $56 per MWh.
     entry: energy-investment
   - q: Why are there three figures for the solar power added in 2025?
     a: 647 gigawatts counts the panels. 511 and 514 count what the grid connection can carry, in two editions of the same report.
@@ -149,8 +149,8 @@ answered:
   - q: What launch price makes solar power from orbit worth building?
     a: Between a quarter and a third of what a full Falcon 9 costs today, for NASA's basic design, and about a seventh for its competitive one. A full rocket costs roughly $3,200 to $4,400 a kilogram.
     entry: space-solar-survey
-  - q: How few watts would bring electricity to everyone who has none?
-    a: 0.075 terawatts, at 1,000 kilowatt-hours a year for each person.
+  - q: How much electricity would a modern minimum for the unconnected take?
+    a: About 75 GW on average for the 655 million people counted in 2024, at 1,000 kWh each per year. That excludes grid losses and says nothing about peak demand.
     entry: energy-access
   - q: Has the record for the strongest steady magnet been passed?
     a: No. It stands at 48.7 tesla. All-superconducting magnets have moved from 32 to 35.6.

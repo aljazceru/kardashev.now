@@ -3,13 +3,13 @@ updated: 2026-12-24
 ---
 What holds the climb back today is the pace of building and connecting, and no physical limit is close. In 2025 the world added 258 gigawatts of average power. Growing at 3% a year would take 571, and the 50-year road to Type I would take 2,540 in its first year alone. Derived from the [Energy Institute's tables](https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf).
 
-The table ranks the limits by how much average power a year each one holds back, as far as published numbers allow.
+These are comparisons of scale, not measured losses. Factory capacity tells us what could be made, not what customers would buy, crews could install or grids could connect.
 
 ## The limits, ranked
 
-| Rank | Limit | Where it stands | What it holds back each year |
+| Rank | Limit | Where it stands | Scale of the opportunity |
 |---:|---|---|---|
-| 1 | Finding room for solar power on the grid and after dark | Module factories run at 47% of capacity | About 120 GW average |
+| 1 | Finding room for solar power on the grid and after dark | Module factories run at 47% of capacity | About 129 GW average at a 16% capacity factor |
 | 2 | Orders for nuclear reactors | 12 construction starts in 2025, forges for 30 | About 16 GW average |
 | 3 | Years spent building a reactor | 9.5 on average, 6.4 in China | Delays every GW in rank 2 |
 | 4 | Rivers left to dam | 18.4 GW of hydro added in 2025 | Small: the whole 2025 addition averages under 10 GW |
@@ -17,9 +17,9 @@ The table ranks the limits by how much average power a year each one holds back,
 
 Sources: module factories [IEA-PVPS](https://iea-pvps.org/trends-reports/trends-in-pv-applications-2026/); reactor starts and build times [WNISR 2026](https://www.worldnuclearreport.org/World-Nuclear-Industry-Status-Report-2026-HTML-version); forges [IEA](https://iea.blob.core.windows.net/assets/b6a6fc8c-c62e-411d-a15c-bf211ccc06f3/ThePathtoaNewEraforNuclearEnergy.pdf); hydro [IRENA](https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Mar/IRENA_DAT_RE_Capacity_Highlights_2026.pdf). The last column is Derived, and the arithmetic is below.
 
-**How rank 1 is worked out.** Factories could make 1,531 gigawatts of solar modules a year and made 722 in 2025, [IEA-PVPS counts](https://iea-pvps.org/trends-reports/trends-in-pv-applications-2026/). The idle part is 809 gigawatts. Solar plants deliver about 15% of their nameplate on average over the year, from [2,811 TWh](https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf) and [IRENA's capacity count](https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_DAT_RE_Statistics_2026.pdf). That makes about 120 gigawatts of average power a year that could be built and is not. It is an upper bound, since it takes every idle line running and every panel sold. Derived.
+**How rank 1 is worked out.** Factories could make 1,531 gigawatts of solar modules a year and made 722 in 2025, [IEA-PVPS counts](https://iea-pvps.org/trends-reports/trends-in-pv-applications-2026/). The idle part is 809 gigawatts. If a year’s spare output were installed and ran at the [16% capacity factor of new solar plants](entry:cost-and-learning-curves), it would deliver about 129 gigawatts on average. This assumes every idle line runs and every module finds a buyer and a grid connection. Dividing annual generation by year-end capacity would understate performance because many panels operated for only part of the year. Derived.
 
-**How rank 2 is worked out.** Forges can supply [30 large reactors a year](https://iea.blob.core.windows.net/assets/b6a6fc8c-c62e-411d-a15c-bf211ccc06f3/ThePathtoaNewEraforNuclearEnergy.pdf), 18 more than were started in 2025. At 1.1 gigawatts each and running 80% of the time, as [today's fleet](https://www-pub.iaea.org/MTCD/Publications/PDF/RDS-2_46web.pdf) does, those 18 are worth 16 gigawatts of average power. Derived.
+**How rank 2 is worked out.** Forges can supply [30 large reactors a year](https://iea.blob.core.windows.net/assets/b6a6fc8c-c62e-411d-a15c-bf211ccc06f3/ThePathtoaNewEraforNuclearEnergy.pdf), 18 more than the [12 starts WNISR counts for 2025](entry:fission-survey). At 1.1 gigawatts each and running 80% of the time, as [today's fleet](https://www-pub.iaea.org/MTCD/Publications/PDF/RDS-2_46web.pdf) does, those 18 would deliver about 16 gigawatts on average once completed. Derived.
 
 ## What was added in 2025
 
@@ -50,7 +50,7 @@ Several things that are often named as bottlenecks have slack today.
 | Step | Capacity | Used or needed |
 |---|---:|---:|
 | Solar modules, 2025 | 1,531 GW a year | 722 GW made |
-| Large reactor forgings | 30 reactors a year | 12 started in 2025 |
+| Large reactor forgings | 30 reactors a year | 12 started in 2025 by WNISR’s count |
 | Reactor fuel assemblies | 14,912 t a year | about 7,000 t |
 | Uranium conversion, 2024 | 62,000 t a year | 56,259 t made |
 

@@ -1,7 +1,7 @@
 ---
-updated: 2026-12-24
+updated: 2026-12-26
 ---
-The world will put about [$3.4 trillion into energy in 2026](https://mercomindia.com/global-energy-investment-hits-3-4-trillion-as-security-concerns-reshape-spending), by the count of the International Energy Agency. That is 2.9% of the world's yearly output (derived). It pays for everything from oil wells to power lines to electric cars, and it keeps the climb at its present pace of about a quarter of a terawatt a year. How fast K rises from here depends on two things: how much is spent, and how many watts each dollar buys. The second varies by a factor of five between sources, and by a factor of two between countries for the very same solar farm.
+The [International Energy Agency](https://iea.blob.core.windows.net/assets/de35b632-c4ae-476b-a167-97ef3b40f0fd/WorldEnergyInvestment2026_LaunchPresentation.pdf) projects $3.4 trillion in energy investment in 2026. That covers oil wells, power lines and electric cars as well as new generators. What could help us build faster on the same budget? Start with the cost of borrowing. It can double the price of electricity from the very same solar farm.
 
 ## Where the $3.4 trillion goes
 
@@ -19,7 +19,7 @@ The world will put about [$3.4 trillion into energy in 2026](https://mercomindia
 
 Sources: the agency's [World Energy Investment 2026](https://iea.blob.core.windows.net/assets/de35b632-c4ae-476b-a167-97ef3b40f0fd/WorldEnergyInvestment2026_LaunchPresentation.pdf), 28 May 2026, with figures as reported by [Mercom](https://mercomindia.com/global-energy-investment-hits-3-4-trillion-as-security-concerns-reshape-spending) and [Taiyang News](https://taiyangnews.info/business/iea-projects-1-billion-per-day-global-solar-investment-2026).
 
-Fossil fuels take $1.2 trillion of the total. The other [$2.2 trillion](https://mercomindia.com/global-energy-investment-hits-3-4-trillion-as-security-concerns-reshape-spending) goes to clean power, grids, storage, efficiency and electric machines. About $800 billion of that never makes a watt: it buys electric cars, heat pumps and better buildings (derived, by subtracting the power rows above). Electricity supply and grids together get $1.6 trillion. In 2015 the whole world spent [$2.6 trillion](https://iea.blob.core.windows.net/assets/de35b632-c4ae-476b-a167-97ef3b40f0fd/WorldEnergyInvestment2026_LaunchPresentation.pdf) on energy, and oil was the largest item.
+Fossil fuels take $1.2 trillion of the total. The other [$2.2 trillion](https://mercomindia.com/global-energy-investment-hits-3-4-trillion-as-security-concerns-reshape-spending) goes to grids, storage, efficiency, low-carbon generators and electric machines. At least $820 billion of that is new solar, wind, nuclear, hydro and grid batteries (the rows above); the rest is wires, efficiency and consumer machines, and BloombergNEF counts $893 billion of cars and chargers in its own total below. Heat pumps and better buildings let existing generators serve more homes. In 2015 the whole world spent [$2.6 trillion](https://iea.blob.core.windows.net/assets/de35b632-c4ae-476b-a167-97ef3b40f0fd/WorldEnergyInvestment2026_LaunchPresentation.pdf) on energy, and oil was the largest item.
 
 Solar shows what cheaper hardware does. Between 2015 and 2025 the money spent on it grew 2.4 times, and the gigawatts added each year grew [from 55 to 580](https://iea.blob.core.windows.net/assets/de35b632-c4ae-476b-a167-97ef3b40f0fd/WorldEnergyInvestment2026_LaunchPresentation.pdf).
 
@@ -46,13 +46,13 @@ The totals overlap and cover different years, so they cannot be added. All three
 
 Sources: figures marked "about" are read off the bars of [the agency's own chart](https://iea.blob.core.windows.net/assets/de35b632-c4ae-476b-a167-97ef3b40f0fd/WorldEnergyInvestment2026_LaunchPresentation.pdf) and could be out by $10 billion or so. India is from [Mercom](https://mercomindia.com/global-energy-investment-hits-3-4-trillion-as-security-concerns-reshape-spending) and Africa from [ThisDay](https://www.thisdaylive.com/2026/06/29/nigeria-leads-as-africas-energy-investment-set-to-hit-110bn-in-2026/), both quoting the report. The chart's bars for those two look different, near 120 and 140, so its regional lines may be drawn in another way.
 
-Against the size of the economy, China spends 4.8%, India 4.3%, and the United States and the European Union 2.0% each. Derived from [World Bank output figures for 2025](https://api.worldbank.org/v2/country/WLD/indicator/NY.GDP.MKTP.CD?format=json). The two countries adding the most power are the two that spend the most of their income on it.
+China and India together accounted for about 72% of the net rise in world supply over 2015–25. Derived from the [Energy Institute’s country data](https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf). Today's investment estimates alone cannot explain a decade of growth.
 
 Africa has [about 20% of the world's people and 3.3% of its energy investment](https://www.thisdaylive.com/2026/06/29/nigeria-leads-as-africas-energy-investment-set-to-hit-110bn-in-2026/). Five oil and gas producers (Nigeria, Algeria, Angola, Egypt and Libya) receive about 70% of it. Spending on African oil and gas fell from $68 billion in 2016 to $37 billion in 2025, and power has not filled the gap.
 
 ## How many watts a dollar buys
 
-| Source, plants finished in 2025 | Cost of 1 average kW | Average GW from $100 billion |
+| Source, 2025 renewables and nuclear cost scenarios | Cost of 1 average kW | Average GW from $100 billion |
 |---|---:|---:|
 | Onshore wind | $2,710 | 36.9 |
 | Solar farms | $4,170 | 24.0 |
@@ -76,7 +76,7 @@ A solar farm that costs the [world average of $667 a kilowatt](https://www.irena
 | 5% | $34 | |
 | 7% | $41 | India, solar, 2020 |
 | 9% | $48 | China, 2017–19, at 8.4 to 8.7% |
-| 11% | $57 | Sub-Saharan Africa, 2024, as assumed by DNV |
+| 11% | $56 | Sub-Saharan Africa, 2024, as assumed by DNV |
 
 Derived for a farm paid off over 25 years at a 16% capacity factor, without running costs. Rates are from an [Oxford review of Indian projects](https://sustainablefinance.ox.ac.uk/wp-content/uploads/2025/12/Cost-of-Capitol-for-Indian-Renewable-Energy-Projects.pdf), [IRENA](https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf) and [DNV](https://www.dnv.com/energy-transition/costly-capital-money-for-green-megawatts-in-sub-saharan-africa/). They mix years and methods, some before inflation and some after, so they show the spread and no exact ranking.
 
@@ -94,20 +94,20 @@ Most energy projects are paid for commercially, with bank loans, bonds, shares a
 
 ## What a faster climb would cost
 
-At 1.4% growth a year the world reaches Type I in about 450 years. At three times that pace it takes about 150. Derived from the 19.02 TW of 2025. If tripling the pace meant tripling all of today's spending, it would take $10.2 trillion a year, or 8.6% of world output. That is an upper bound, because much of today's money replaces worn-out wells and plants and need not triple.
+What would it cost to build plants generating **one additional terawatt of average electricity**? At the unit costs above, about $2.7 trillion for onshore wind, $4.2 trillion for solar farms or $6.5 trillion for repeat-build reactors. Derived by multiplying the cost per average kilowatt by a billion. These are alternative capital bills, not annual costs or equally reliable supplies at every hour.
 
-A tighter estimate starts from the new watts. Adding one terawatt of average power a year is roughly four times today's growth. With onshore wind alone it costs $2.7 trillion a year, or 2.3% of world output. With solar farms it is $4.2 trillion, or 3.5%. With repeat-build reactors at the OECD median it is $6.5 trillion, or 5.5% (derived from the table above). Grids, storage and interest come on top. China already spends 4.8% of its output on energy, so the sum is within what a large economy has shown it will pay. The limit is elsewhere: in [materials](entry:critical-materials), [grid queues](entry:capital-queues-and-build-balance), [trained crews](entry:energy-jobs) and lenders' trust.
+Grids, storage and interest come on top. Replacing a retiring plant preserves output rather than adding to it. Getting from investment to [the next doubling](entry:next-doubling) also takes [materials](entry:critical-materials), [grid connections](entry:capital-queues-and-build-balance), [trained crews](entry:energy-jobs) and lenders' trust.
 
 ## What would make each dollar buy more
 
 1. **Long contracts.** Projects that sell at whatever the market pays face [about twice the cost of capital](https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf) of projects with a fixed long-term buyer. Good contracts can cut the price of power by 30 to 40%.
 2. **Cover for the risks a builder cannot control.** Insurance against currency falls, unpaid bills and political change, such as that sold by the [World Bank's guarantee arm](https://www.dnv.com/energy-transition/costly-capital-money-for-green-megawatts-in-sub-saharan-africa/), lets ordinary lenders in.
 3. **Refinancing after start-up.** Most of the risk ends when a plant runs. Selling it on to pension funds at a lower rate frees the builder's money for the next one.
-4. **Repeat orders.** The second table shows a factor of two between a next reactor and a repeat one.
+4. **Repeat orders.** The [two nuclear cost scenarios](entry:cost-and-learning-curves) illustrate what crews and suppliers could save by repeating a design.
 
 People who can write a power contract, judge a grid connection or structure a guarantee are as scarce in many countries as electricians. [Energy jobs](entry:energy-jobs) lists where to start.
 
 ## What to watch
 
-- **January 2027.** China plans to [end its export tax rebate on batteries](https://about.bnef.com/insights/clean-transport/battery-pack-prices-rise-5-to-117-per-kilowatt-hour-as-storage-demand-and-policy-changes-push-up-costs-bloombergnef/), which raises the price of storage everywhere else.
+- **January 2027.** China plans to [end its export tax rebate on batteries](https://about.bnef.com/insights/clean-transport/battery-pack-prices-rise-5-to-117-per-kilowatt-hour-as-storage-demand-and-policy-changes-push-up-costs-bloombergnef/). Watch how much of that cost exporters pass to buyers.
 - **2027 editions.** BloombergNEF published its last yearly count on 26 January 2026 and the energy agency on 28 May 2026. The next ones will show whether the Hormuz crisis moved money. About three quarters of 2026 spending was [decided before it began](https://taiyangnews.info/business/iea-projects-1-billion-per-day-global-solar-investment-2026).

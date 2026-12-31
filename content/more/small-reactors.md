@@ -29,7 +29,7 @@ It is not yet. The database still listed it as under construction on 22 December
 
 ## How well the first ones have done
 
-A capacity factor is the share of its full output that a plant actually delivers. Large reactors averaged about 82% over the last five years ([reactor database](https://world-nuclear.org/nuclear-reactor-database)).
+A capacity factor is the share of its full output that a plant actually delivers. Large reactors averaged about 82% over the last five years on the [association's basis](https://www.world-nuclear.org/our-association/publications/world-nuclear-outlook-report/global-highlights-for-2025-world-nuclear-outlook-report-2026) (idle units left out, gross ratings); against net capacity, 2025's 2,702 TWh on 408 GW was 76%.
 
 ```chart
 kind: lanes

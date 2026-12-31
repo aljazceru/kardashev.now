@@ -23,7 +23,7 @@ Outside Africa the largest groups are in [Pakistan, Myanmar and North Korea](htt
 
 In 1998, about [1.6 billion people](https://ourworldindata.org/grapher/number-without-electricity-by-region) lived without electricity and 73% of the world had it. By 2024 the share was 92%. Derived: the number without has more than halved while the population grew by about two billion.
 
-Progress has slowed since 2020. Some [89 million people gained access in 2024](https://www.seforall.org/system/files/2026-07/SEforALL%20Tracking%20SDG7%20-%20The%20Energy%20Progress%20Report%202026_22Jul2026.pdf), but population growth swallowed most of it, and the number without fell by only 11.5 million. Reaching everyone by 2030 would take 177 million a year. On the present path, 644 million would still be without power then.
+Progress has slowed since 2020. Some [89 million people gained access in 2024](https://www.seforall.org/system/files/2026-07/SEforALL%20Tracking%20SDG7%20-%20The%20Energy%20Progress%20Report%202026_22Jul2026.pdf), but population growth swallowed most of it, and the number without fell by only 11.5 million. Reaching everyone by 2030 would take [177 million connections a year](https://www.seforall.org/news/universal-electricity-access-by-2030-a-race-of-pace), population growth included. On the present path, 644 million would still be without power then.
 
 ## Who did it fastest
 
@@ -98,13 +98,12 @@ Electricity can do this job with little energy. Kenyan families who cooked every
 | Electricity at 1,000 kWh each | 655 million | 655 | 0.075 |
 | Cooking on electricity | 1,991 million | 335 | 0.038 |
 | Cooling to 26 °C | 3,700 million | 786 | 0.090 |
-| All three | | 1,776 | 0.20 |
 
 Derived from the figures above, with [IIASA's estimate](https://pure.iiasa.ac.at/id/eprint/15739/1/1-s2.0-S0378778818323958-main.pdf) for cooling.
 
-Derived: 1,000 kWh a year is an average of 114 watts per person. For 655 million people that is 0.075 TW, or 0.4% of the 19.02 TW the world runs on, and about as much as world power use grows in 100 days at 1.4% a year. All three needs together come to 1% and would lift the [K-score](entry:k-score) by 0.0005. The climb to [Type I](entry:kardashev-types) needs far more than this. What the first watts do is let another 655 million people work, study and build with everyone else.
+Derived: 1,000 kWh a year is an average of 114 watts per person. For 655 million people that is 0.075 TW, about 2% of [world electricity generation](entry:energy-baseline). The rows overlap: part of that allowance could already be spent on cooking and cooling. These are comparisons, not three separate bills. The aim is to let another 655 million people work, study and build with everyone else.
 
-What holds it back is money and wires more than power plants. Africa south of the Sahara needs about [$15 billion a year until 2035](https://energyalliance.org/wp-content/uploads/2026/06/2.-Structuring-For-The-Last-Mile-Part-I.pdf) for this work, and commitments in 2023 were under $2.5 billion. Only about [22% of homes without power](https://unstats.un.org/sdgs/report/2026/extended-report/Extended-Report-2026_Goal-7.pdf) can afford the monthly payments on the smallest solar kit.
+What holds it back is money and wires more than power plants. Africa south of the Sahara needs about [$15 billion a year until 2035](https://energyalliance.org/wp-content/uploads/2026/06/2.-Structuring-For-The-Last-Mile-Part-I.pdf) for this work, and commitments in 2023 were under $2.5 billion. Only about [22% of homes without power](https://unstats.un.org/sdgs/report/2026/extended-report/Extended-Report-2026_Goal-7.pdf) can afford the monthly payments on the smallest solar kit. That is the affordability floor: below it, a connection has to be paid for by someone else, which is what subsidies, minigrids run as businesses and grid extension programmes are for.
 
 ## What you can do
 

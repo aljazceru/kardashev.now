@@ -4,6 +4,12 @@ import { fileURLToPath } from 'node:url';
 import matter from 'gray-matter';
 import { marked, type Token } from 'marked';
 
+// gray-matter runs a header that opens with ---js as code. Research pages are text: refuse it.
+const refuse = () => {
+  throw new Error('front matter must be YAML');
+};
+const frontMatter = (raw: string) => matter(raw, { engines: { javascript: { parse: refuse, stringify: refuse } } });
+
 export type LinkRef = {
   href: string;
   label: string;
@@ -206,7 +212,8 @@ const STOP = new Set([
 export function repoRoot(): string {
   const here = path.dirname(fileURLToPath(import.meta.url));
   const candidates = [
-    path.resolve(here, '../../..'), process.env.KB_RESEARCH || '/tmp/knb-research/repo',
+    ...(process.env.KB_RESEARCH ? [process.env.KB_RESEARCH] : []),
+    path.resolve(here, '../../..'),
     path.resolve(process.cwd(), '..'),
     path.resolve(process.cwd()),
   ];
@@ -389,7 +396,7 @@ function walk(dir: string): string[] {
 
 function parseDoc(root: string, file: string): WikiDoc {
   const raw = fs.readFileSync(file, 'utf8');
-  const parsed = matter(raw);
+  const parsed = frontMatter(raw);
   const rel = path.relative(root, file).split(path.sep).join('/');
   const tokens = marked.lexer(parsed.content) as Token[];
   const data = parsed.data as Record<string, unknown>;
@@ -436,7 +443,7 @@ function loadLogs(root: string): LogEntry[] {
     .map((name) => {
       const file = path.join(dir, name);
       const raw = fs.readFileSync(file, 'utf8');
-      const parsed = matter(raw);
+      const parsed = frontMatter(raw);
       const tokens = marked.lexer(parsed.content) as Token[];
       const h1 = tokens.find((token) => token.type === 'heading' && token.depth === 1);
       const slug = name.slice(0, -3);
@@ -487,7 +494,7 @@ function parseReading(doc: WikiDoc): Reading | null {
   const latest = rows[0];
   if (!latest) return null;
   if (!latest.growth || !latest.sourceHref) {
-    const prose = matter(fs.readFileSync(doc.file, 'utf8')).content as string;
+    const prose = frontMatter(fs.readFileSync(doc.file, 'utf8')).content as string;
     if (!latest.growth) {
       const g = prose.match(/([\d.]+%)\s*(?:\/\s*(?:yr|year)|a year|per year)\s*(?:for|over)\s*(\d{4}\s*[–-]\s*\d{2,4})/i);
       if (g) latest.growth = g[0];
@@ -534,7 +541,7 @@ function rowToReading(
 }
 
 function parseExtracts(doc: WikiDoc): Extracts {
-  const raw = matter(fs.readFileSync(doc.file, 'utf8')).content;
+  const raw = frontMatter(fs.readFileSync(doc.file, 'utf8')).content;
   const definitionRaw = findParagraph(raw, (paragraph) => paragraph.includes('log10'));
   const derivedRaw = findParagraph(raw, (paragraph) => /years (away|from)/i.test(paragraph));
   const stepRaw = findParagraph(raw, (paragraph) => paragraph.includes('0.01 in K'));
@@ -1036,7 +1043,7 @@ function h2Sections(tokens: Token[]): Section[] {
 }
 
 function lexFile(file: string): Token[] {
-  const parsed = matter(fs.readFileSync(file, 'utf8'));
+  const parsed = frontMatter(fs.readFileSync(file, 'utf8'));
   return marked.lexer(parsed.content) as Token[];
 }
 
@@ -1089,6 +1096,8 @@ function trimStartToken(tokens: Token[]): Token[] {
 
 export function resolveHref(fromFile: string, href: string): string {
   if (!href || href.startsWith('#') || href.startsWith('mailto:') || /^https?:/i.test(href)) return href;
+  // Browsers skip spaces and control characters in a scheme, so look past them. Any other scheme goes nowhere.
+  if (/^[a-z][a-z0-9+.-]*:/i.test(href.replace(/[\u0000-\u0020]/g, ''))) return '#';
   const hashAt = href.indexOf('#');
   const pathPart = hashAt === -1 ? href : href.slice(0, hashAt);
   const hash = hashAt === -1 ? '' : href.slice(hashAt);
@@ -1139,7 +1148,7 @@ function blockHtml(tokens: Token[], file: string): string {
         .join('');
       html += `<div class="table-wrap"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
     } else if (token.type === 'html') {
-      html += token.text;
+      html += escapeHtml(token.text);
     } else if (token.type === 'text') {
       html += `<p>${inlineHtml(token.tokens?.length ? token.tokens : [token], file)}</p>`;
     }

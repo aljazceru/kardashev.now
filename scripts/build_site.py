@@ -18,11 +18,11 @@ from urllib.parse import urlparse
 
 import yaml
 
-from parts import (BASE, D, EMAP, ENTRY, H, LIGHTS, PAGE_ENTRY, ROOT, T1, abs_url, avoid, canvas, columns, entry_path, esc, ext, fmt_date, gauge,
-                   ladder_of_power, lanes, lights, link, page, power, race, reading, roles, signal, text_of, trajectory, u)
+from parts import (BASE, D, EMAP, ENTRY, H, LIGHTS, PAGE_ENTRY, ROOT, T1, abs_url, canvas, columns, entry_path, esc, ext, fmt_date, gauge,
+                   ladder_of_power, lanes, lights, link, page, power, project_questions, race, reading, roles, text_of, trajectory, u)
 from more import MORE, Bad, render, split
 from seo import article_ld, discovery_urls, home_ld, llms_txt, mark_tables, page_ld, robots_txt, sitemap_xml, write_og
-from story import CHAPTERS, spelled, story
+from story import CHAPTERS, story
 
 DIST = ROOT / "dist"
 CONTENT = ROOT / "content"
@@ -273,7 +273,7 @@ def topics_grid(tag):
 # the climb, with the topics index as its last chapter
 body = story(topics_grid("h3"), len(entries))
 HOME_TITLE = "Kardashev: the climb to Type I"
-HOME_DEK = "Every light was lit by someone. How humanity climbs from 19 terawatts to a Type I civilization, who is already doing it, and where you come in."
+HOME_DEK = "Double humanity’s power in a generation. Explore the 3% challenge, see what countries are building and find your part in the climb to Type I."
 write("index.html", page(HOME_TITLE, body, "", HOME_DEK, "is-story", path="", kind="website", jsonld=home_ld(HOME_TITLE, HOME_DEK)))
 index(HOME_TITLE, HOME_DEK, "", "Page", "Kardashev scale Type I terawatts climb")
 IN_SCENE = {}
@@ -296,7 +296,7 @@ def chart(h):
     elif kind == "race":
         inner = race(every=True)
     elif kind == "roles":
-        inner = roles() + avoid()
+        inner = roles() + project_questions()
     elif kind == "table":
         inner = re.search(r'<div class="table-wrap">[\s\S]*?</table></div>', entries[c["entry"]]["body"]).group(0)
     elif kind == "board":
@@ -306,7 +306,7 @@ def chart(h):
         inner = columns(c["rows"]) if kind == "columns" else lanes(c["rows"], c["unit"])
     note = f'<p class="sub">{esc(c["note"])}</p>' if c.get("note") else ""
     src = f'<div class="meta">{ext(c["url"]) if c.get("url") else ""}{link(c["entry"])}</div>' if c.get("entry") else ""
-    more = (f'<section class="chart is-lights"><h2>Type I is {LIGHTS} of today\'s civilization</h2>'
+    more = (f'<section class="chart is-lights"><h2>Type I takes about {LIGHTS} times our 2025 power</h2>'
             f'<p class="sub">Each light is everything humanity runs today. The growth rate above lights them.</p>{lights()}</section>') if kind == "clock" else ""
     return f'<section class="chart is-{kind}"><h2>{esc(c["title"])}</h2>{note}{inner}{src}</section>{more}'
 
@@ -317,7 +317,7 @@ for i, h in enumerate(HUBS, 1):
     first = gauge(GAUGES[h["gauge"]], tag="h2") if h.get("gauge") else reading(h.get("reading") or {"value": str(n_paths), "unit": "paths tracked, on Earth and in space", "note": counts})
     groups = "".join(f'<h2>{esc(n)}</h2><ul class="rows">{"".join(row(s) for s in g)}</ul>' for n, g in h["groups"])
     related = "".join(f'<li><a href="{u("topics/" + r + "/")}"><b>{esc(HUB[r]["title"])}</b><span>{esc(HUB[r]["claim"])}</span></a></li>' for r in h["related"])
-    backed = f'<div class="meta">{signal("checked")}<span>{esc(h["claim_note"])}</span>{ext(h["claim_url"])}</div>' if h.get("claim_note") else ""
+    backed = f'<div class="meta"><span>{esc(h["claim_note"])}</span>{ext(h["claim_url"])}</div>' if h.get("claim_note") else ""
     body = f"""<main id="main" class="hub"><header class="hero">{canvas(h["pose"], h["id"])}<div class="hero-in"><div>{crumbs(("Topics", "topics/"), here=h["title"])}
 <h1>{esc(h["claim"])}</h1>{backed}<p class="ask">{esc(h["question"])}</p><p class="lead">{esc(h["intro"])}</p>
 <p class="back"><span>On the climb</span>{on_the_climb(h["scenes"])}</p></div>{first}</div><p class="place">{esc(h["place"])}</p></header>
@@ -330,7 +330,7 @@ for i, h in enumerate(HUBS, 1):
           jsonld=page_ld(topic_path, topic_title, h["question"], [("Climb", ""), ("Topics", "topics/"), (topic_title, topic_path)], "CollectionPage")))
     index(h["title"], h["question"], topic_path, "Topic", h["intro"])
 
-TOPICS_DEK = f"{len(entries)} entries in {len(HUBS)} topics, each led by the number it is about. Every figure links to its primary source."
+TOPICS_DEK = f"{len(entries)} entries in {len(HUBS)} topics, each led by the number it is about. Follow each entry to its evidence and assumptions."
 write("topics/index.html", page("Topics", f"""<main id="main" class="plain"><header class="head"><h1>Topics</h1>
 <p class="lead">{TOPICS_DEK}</p></header>{topics_grid("h2")}</main>""", "topics/", TOPICS_DEK,
       path="topics/", jsonld=page_ld("topics/", "Topics", TOPICS_DEK, [("Climb", ""), ("Topics", "topics/")], "CollectionPage")))
@@ -390,14 +390,17 @@ rungs = "".join(f'<tr><td>{esc(s["name"])}</td><td>{esc(s["line"])}</td><td>{pow
 plain("data/measure/index.html", "One number, in watts.", "How the Kardashev number is reached, and which watts count.", f"""<div class="prose">
 <p class="formula">K = (log<sub>10</sub> W − 6) / 10</p>
 <p>W is the power in use, in watts. We take humanity's total energy supply for the latest year and average it into continuous power.</p>
-<p>In 2025 that supply was 600.31 exajoules, or 19.023 terawatts. On the scale, K is 0.7279. {ext(H["source"], "Energy Institute, Statistical Review 2026")}</p>
-<p>Type I on this scale is about 10<sup>16</sup> W. At 1.4% a year it is about 451 years away. That is arithmetic from the recent growth rate, not a prediction of what we will do.</p>
-<p>A step of 0.01 on the scale is about +4.9 terawatts, or +155 exajoules a year. Electricity, counted on its own, averaged 3.67 terawatts in 2025 and grows 2.8% a year.</p>
-<h2>Which watts count</h2><p>The same year can be counted in more than one way. The site uses the Energy Institute's total energy supply, because it is free, yearly and covers every large country up to 2025. It leaves out firewood and other fuel that people gather themselves. That would add about 1.2 terawatts and lift K to 0.731. {link("bioenergy", "How that is counted")}</p>
+<p>In 2025 that supply was 600.31 exajoules. Divide by 31,557,600 seconds (a standard 365.25-day year) to get 19.023 terawatts. That puts us at K 0.7279. {ext(H["source"], "Energy Institute, Statistical Review 2026, pp. 23 and 63")}</p>
+<p>We use {link("kardashev-types", "Sagan’s Type I benchmark")} of 10<sup>16</sup> W. K is logarithmic. We use about 0.19% of that power, not 73%. Moving up 0.01 from here takes another 4.9 TW, or about 155 EJ a year.</p>
+<p>In 2015–25 world supply grew 1.4% a year. Electricity generation grew 2.8% a year, reaching 3.67 TW on average. They overlap: the fuels used in power stations already count toward supply. {link("energy-baseline", "Why the two measures can move in opposite directions")}</p>
+<h2>How fast could we climb?</h2>
+<p>Years to a target = log(target power / starting power) ÷ log(1 + annual growth rate). Use 0.03 for 3%. We start in 2025, round to the nearest year and show 2026 for the first year’s gains. At 1.4%, Type I would take about 451 years. At 3%, about 212. {link("next-doubling", "What the first decade would take")}</p>
+<h2>Which watts count</h2><p>The same year can be counted in more than one way. The site uses the Energy Institute's total energy supply, because it is free, yearly and covers every large country up to 2025. It leaves out firewood and other fuel that people gather themselves. Estimates put that at 1.2–1.3 terawatts. Including it would put K near 0.731. {link("bioenergy", "How that is counted")}</p>
 <div class="table-wrap"><table class="nums"><thead><tr><th>Boundary, 2025</th><th>EJ</th><th>TW</th><th>K</th></tr></thead><tbody>{table}</tbody></table></div>
 <p>{link("four-questions", "Which watts is the K-score?")} {link("kardashev-formula")} {link("k-score")}</p>
-<h2 id="what-the-power-is-for">What the power is for</h2><p>The {spelled(len(D["steps"])).lower()} steps on the climb are arithmetic. Each step keeps the ones before it running, so the last column is a running total that starts at today's {H["tw"]} TW. The year beside a step is the year in which growth at the chosen rate reaches that total, counted from {H["year"]}. It says when there is enough power. It does not say that the power goes there.</p></div>
-<div class="table-wrap rungs"><table><thead><tr><th>Step</th><th>What it does</th><th>How it is worked out</th><th>Total, TW</th></tr></thead><tbody>{rungs}</tbody></table></div>""", "topics/", crumb=[("Topics", "topics/"), (HUB["scale"]["title"], "topics/scale/")])
+<h2 id="what-the-power-is-for">What the power is for</h2><p>Each row compares a task with growth above the same 2025 baseline. We do not add the rows together. Some of the household electricity could already pay for cooking or cooling. Stars compares a ship’s kinetic energy with the entire output of a Type I civilization.</p>
+<p>These are energy equivalents, not completion dates. Divide annual TWh by 8,766 hours to get average TW. A watt of extra supply is not necessarily a watt at a socket: conversion losses, location, peak demand, cost and construction all matter. {link("energy-access")} {link("starflight")}</p></div>
+<div class="table-wrap rungs"><table><thead><tr><th>Example</th><th>What it does</th><th>How it is worked out</th><th>Benchmark, TW</th></tr></thead><tbody>{rungs}</tbody></table></div>""", "topics/", crumb=[("Topics", "topics/"), (HUB["scale"]["title"], "topics/scale/")])
 index("How we measure", "How the Kardashev number is reached, and which watts count.", "data/measure/", "Data", "K = (log10 W − 6) / 10 watts boundary primary final useful energy", ["measure", "formula"], ["Which watts count", "What the power is for"])
 
 # what's new, with the open questions
@@ -451,8 +454,9 @@ index("Sources", "Every source site cited, and where.", "sources/", "Page")
 ABOUT_DEK = "This site shows where humanity stands on the Kardashev scale, and the work that moves us up."
 plain("about/index.html", "About", ABOUT_DEK, f"""<div class="prose">
 <h2>More power. Faster.</h2>
-<p>The aim is a higher growth rate of controllable, usable power, in watts. Using less energy is not the goal. Adding power is.</p>
-<p>Every number is measured, links to its primary source and shows how far it has been checked. <a class="in" href="{u("data/measure/")}">How we measure</a> explains the scale.</p>
+<p>We want to accelerate. Every year we bring reliable power forward is another year a clinic can keep vaccines cold, a factory can hire or a laboratory can try something new. Our proposal is {link("next-doubling", "to double world power in a generation")}.</p>
+<p>We track energy supply because we can compare it across decades. The goal is what people can do with it. More efficient machines, cleaner air, affordable connections and fewer outages matter even when the score misses them.</p>
+<p>We distinguish reported results, calculations and company claims. The growth rates you can try are scenarios, not forecasts. <a class="in" href="{u("data/measure/")}">How we measure</a> explains the assumptions.</p>
 <p>The Earth behind the pages is lit by data too. Its city lights come from NASA's Black Marble composite of 2016 and its land and sea from Blue Marble, both served by {ext("https://www.earthdata.nasa.gov/gibs", "NASA GIBS")}. When the planet shows more power than today, the extra light and the ring around it are an illustration.</p>
 <p>Start with <a class="in" href="{u()}">the climb</a>, look through <a class="in" href="{u("topics/")}">the topics</a>, or find <a class="in" href="{u("topics/act/")}">where you can act</a>.</p></div>""", kind="AboutPage")
 index("About", ABOUT_DEK, "about/", "Page")

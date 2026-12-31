@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Import kardashev-research into public entries.
 
-1. Reads a read-only checkout of kardashev-research (default /tmp/knb-research/repo).
+1. Reads a read-only checkout of kardashev-research, named in KARDASHEV_RESEARCH.
 2. Renders and scrubs each mapped wiki page with the parser and distiller in tools/mixlib.
 3. Splits pages into entries as content/entry-map.yml says, rewrites wiki links to site URLs.
 4. Applies content/fixes.yml (hand corrections that survive re-imports).
@@ -12,7 +12,9 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-RESEARCH = Path(os.environ.get("KARDASHEV_RESEARCH", "/tmp/knb-research/repo")).resolve()
+if not os.environ.get("KARDASHEV_RESEARCH"):
+    sys.exit("Set KARDASHEV_RESEARCH to a checkout of kardashev-research.")
+RESEARCH = Path(os.environ["KARDASHEV_RESEARCH"]).resolve()
 DUMP = ROOT / "build-cache" / "dump"
 OUT = ROOT / "content" / "entries"
 

@@ -127,7 +127,7 @@ items:
     source: "TransnetBW"
     url: "https://www.transnetbw.de/_Resources/Persistent/0/8/1/4/0814ee1c1e3970443c2c1e5e2e1815dd08316f5d/20261130%20PM%20Abschluss%20Reifegradverfahren.pdf"
   - date: 2026-11-30
-    text: "Palisades in Michigan, 805 MW, entered cold shutdown with its fuel loaded, a step before testing. It would be the first closed American reactor to restart."
+    text: "Palisades in Michigan, 805 MW, entered cold shutdown with its fuel loaded, a step toward restarting after its 2022 closure. It has yet to send power back to the grid."
     entry: ai-and-compute
     source: "World Nuclear News"
     url: "https://world-nuclear-news.org/articles/palisades-enters-cold-shutdown-on-road-to-restart"
@@ -147,7 +147,7 @@ items:
     source: "National Energy Administration"
     url: "https://www.nea.gov.cn/20261211/c49732dc3120428c889580bd0ada2f92/c.html"
   - date: 2026-12-10
-    text: "Kazakhstan's first nuclear plant: site work is planned for 2027, first concrete for 2029 and the first unit for 2034."
+    text: "Kazakhstan’s planned nuclear plant on Lake Balkhash targets site work in 2027, first concrete in 2029 and the first unit in 2034."
     entry: russia-and-central-asia
     source: "World Nuclear News"
     url: "https://www.world-nuclear-news.org/articles/site-survey-work-99-completed-for-kazakhstans-nuclear-plant"
@@ -172,7 +172,7 @@ items:
     source: "Down To Earth, on the IEA's Coal 2026"
     url: "https://www.downtoearth.org.in/energy/west-asia-conflict-pushes-global-coal-demand-to-record-89-billion-tonnes-in-2026-iea"
   - date: 2026-12-11
-    text: "The International Energy Agency says oil use fell by 2.7 million barrels a day in 2026. OPEC says it rose by 0.1 million."
+    text: "The International Energy Agency estimates a fall in 2026 oil demand of 2.7 million barrels a day. OPEC estimates an increase of 0.1 million."
     entry: oil
     source: "Oil & Gas Journal"
     url: "https://www.ogj.com/general-interest/economics-markets/news/55424614/iea-cuts-2027-oil-supply-forecast-as-disruptions-intensify"
@@ -237,7 +237,7 @@ items:
     source: "World Nuclear News"
     url: "https://world-nuclear-news.org/articles/first-construction-permit-issued-for-bwrx300-smr-in-us"
   - date: 2026-06-26
-    text: "First concrete was poured for Darlington 1 in Ontario, the first small power reactor under construction in North America or Europe. In November its owner said it will miss its October 2030 date and its C$7.7 billion budget."
+    text: "First concrete was poured for the first BWRX-300 at Darlington in Ontario. In November its owner said it would miss its October 2030 date and its C$7.7 billion budget."
     entry: small-reactors
     source: "World Nuclear News"
     url: "https://world-nuclear-news.org/articles/opg-to-revise-timeline-and-cost-of-first-smr-unit"

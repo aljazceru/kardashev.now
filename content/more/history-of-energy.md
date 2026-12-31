@@ -1,9 +1,9 @@
 ---
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 In 1800 the world ran on about 0.65 terawatts, and 98 percent of it was firewood, dung and other plant fuel. In 2025 it ran on 20.3 terawatts counted the same way. That is a thirtyfold climb in 225 years, and it moved humanity from K 0.58 to K 0.73. Source: [Our World in Data, from Vaclav Smil and the Energy Institute](https://ourworldindata.org/grapher/global-primary-energy-by-source).
 
-The climb was never steady. Between 1950 and 1973 world power grew by 4.3% a year, the fastest stretch in the series. Since 2015 it has grown by 1.3% a year. Derived from the same series.
+The climb was never steady. Between 1950 and 1973 world power grew by 4.3% a year. From 2015 to 2025 it grew by 1.3% a year on this broader measure. Derived from the same series.
 
 ## The climb in numbers
 
@@ -72,9 +72,9 @@ Solar passed 1% in 2024 and is the one to watch now. Its output grew by about 30
 
 New sources have mostly piled on top of old ones. Coal's share has halved since 1910, yet coal gave more power in 2025 than in any earlier year, 5.26 TW against 1.44 TW in 1950. Even traditional biomass gives twice what it gave in 1800. Derived from [the same series](https://ourworldindata.org/grapher/global-primary-energy-by-source).
 
-## Dated firsts
+## Milestones
 
-| Date | What happened first | Source |
+| Date | What happened | Source |
 |---|---|---|
 | 1.07 to 1.79 million years ago | Fire used inside Wonderwerk Cave, South Africa | [PLOS One, 2026](https://doi.org/10.1371/journal.pone.0347480) |
 | About 400,000 years ago | Fire made on purpose, Barnham, England | [Nature](https://www.nature.com/articles/s41586-025-09855-6) |

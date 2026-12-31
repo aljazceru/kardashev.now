@@ -1,13 +1,38 @@
 ---
-updated: 2026-12-24
+updated: 2026-12-26
 cut:
   - Non-nuclear actions
 ---
-One person's year of work can switch on 49 kilowatts of power that then runs for decades. It takes about 5,200 people working for a year to build a gigawatt of wind farms on land, so [each of them](https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2017/Jun/IRENA_Leveraging_for_Onshore_Wind_2017.pdf) adds roughly 190 kilowatts of turbines. The wind being what it is, those give about 49 kilowatts averaged over day and night. Derived from IRENA's count of the labour, line by line.
+Start with a place you want to see thrive. It could be the workshop that turns down orders when the power cuts out, or the school with a sunny roof and a high electricity bill. Ask someone there what they would do with reliable, affordable power. Then pick a task that helps them get it.
+
+## An evening, no budget
+
+- **Like maps?** Try one evening of volunteer mapping with the [MapYourGrid starter kit](https://mapyourgrid.org/starter-kit/). Start with the beginner exercise. Submit only what you can verify, and ask an experienced mapper to review your first edit.
+- **Good with languages?** Ask a local energy group for the question they hear most. Translate their answer, have a second speaker check it and give the group a version they can print or read aloud.
+- **Know how to make a chart?** Pick a plant in the [Global Integrated Power Tracker](https://globalenergymonitor.org/projects/global-integrated-power-tracker). Find a dated announcement and the operator’s latest update. Draw a timeline that distinguishes a promised opening from the first power delivered. Send it to a local reporter with both sources.
+- **Know somebody in a trade?** Ask whether they would take a call from a school leaver. Make the introduction with permission. A useful question for that call: “Which qualification would get me an interview here?”
+
+## A project where you live
+
+**If you rent.** Ask your utility about shared generation. In some places [community solar](https://www.energy.gov/communitysolar) lets people participate without putting panels on their own roof. Ask for a sample bill with all fees, check whether you can leave when you move and ask whether your subscription helps build a new project. If there is no scheme, find out whether neighbours would join a discussion with the building owner.
+
+**If you teach or run a club.** Pick a real load, like the lights at evening practice. Ask the facilities team for the wattage and operating hours. Have students calculate the energy needed after dark, then compare a new supply with a change of schedule. [We Care Solar](https://wecaresolar.org/education/curriculum/) has classroom activities. Share the best proposal with the people who run the building.
+
+**If you can bring people together.** Invite the owner of a potential site, someone who would use the power and someone who has already built a similar project. Try [REScoop’s European network](https://www.rescoop.eu/network/map) or [Solar United Neighbors in the US](https://solarunitedneighbors.org/volunteer/). Ask who will pay for maintenance and how neighbours without capital can benefit.
+
+**If you can spare money or equipment.** Ask a training provider whether tools, exam fees, transport or childcare are keeping people out. Agree on what the provider can accept before buying anything. For a health project, ask who will fix the equipment after installation and how the clinic will report downtime. [One example of solar equipment for clinics](https://wecaresolar.org/solar-suitcase/).
+
+## A message you can send
+
+“Hi, I live nearby and would like to help with the school solar proposal. I can make calls on Thursday evening. Would it help if I asked other schools which installer they used and what they would do differently? I can send your team a short comparison on Friday.”
+
+Swap in your project, skill and availability. If nobody needs the task, ask what is waiting for a volunteer. When you finish, write down what changed and what someone else could repeat. [Explore other ways to help](topic:act).
+
+## A route into paid work
 
 The world is short of the people who do this. Electricians, pipefitters, line workers, plant operators and nuclear engineers are the [scarcest skills](https://www.powermag.com/bridging-the-gap-how-the-power-industry-is-tackling-its-workforce-crisis/) in energy. This guide sorts the ways in by what you already have, then by where you live.
 
-## Pick a route
+### Training and first jobs
 
 | What you bring | First step | Time to be useful | Pay while you learn |
 |---|---|---|---|
@@ -22,17 +47,19 @@ The world is short of the people who do this. Electricians, pipefitters, line wo
 
 Age matters less than people fear. The hard limits are on scholarships: [35 for a master's](https://sie.xjtu.edu.cn/en/info/1224/2950.htm) on China's nuclear one, for example. Utilities' courses usually ask only that you are 18 and have finished school.
 
-## What a year of your work adds
+## How much power does a crew build?
 
-| Work | Nameplate added per person-year | Round-the-clock power |
+It takes about 5,200 person-years to build a gigawatt of wind farms on land in [IRENA’s example](https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2017/Jun/IRENA_Leveraging_for_Onshore_Wind_2017.pdf). Dividing the turbines’ average output by that labour gives about 49 kilowatts per person-year. Derived. These are team averages, not promises about the impact of hiring one more person.
+
+| Work | Nameplate added per person-year | Average output per person-year |
 |---|---:|---:|
 | Building solar, factory to field | 109 kW | 16 kW |
 | Building wind on land, factory to field | 193 kW | 49 kW |
-| Building a reactor, site crew only | 83 kW | 72 kW |
+| Building a reactor, site crew only | 83 kW | 67 kW |
 
 Derived from labour counts by [IRENA for solar](https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2017/Jun/IRENA_Leveraging_for_Solar_PV_2017.pdf) and [wind](https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2017/Jun/IRENA_Leveraging_for_Onshore_Wind_2017.pdf) and by the [nuclear agencies of the OECD and the UN](https://world-nuclear-news.org/articles/study-quantifies-nuclear-sector-s-job-creation), and world average output in 2025. The renewable counts date from 2017 and crews have become faster since, so read them as low. The reactor count leaves out the factories, and first-of-a-kind sites have needed several times more people. The method is laid out in [energy jobs](entry:energy-jobs).
 
-Running a plant that exists is worth more per person than anything on that list. A reactor needs about [600 staff per gigawatt](https://world-nuclear-news.org/articles/study-quantifies-nuclear-sector-s-job-creation). Derived: each keeps 1.4 megawatts flowing, day and night.
+Operating a plant is different from building one. A reactor needs about [600 staff per gigawatt](https://world-nuclear-news.org/articles/study-quantifies-nuclear-sector-s-job-creation). At an assumed 85% capacity factor, that is about 1.4 megawatts of average output per worker. Derived. The plant needs that crew every year.
 
 %% research: The nuclear routes, one by one %%
 

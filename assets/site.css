@@ -81,8 +81,10 @@ kbd{font:500 11px var(--mono);padding:2px 7px;border:1px solid rgba(255,255,255,
 html:not(.js) .is-story #scene{position:absolute;height:100svh}
 :is(.flat,html:not(.js)) .live{display:none!important}  /* the Earth stands still here */
 .shade{position:fixed;inset:0;z-index:-1;pointer-events:none;transition:opacity 1.2s var(--ease);opacity:0;background:linear-gradient(180deg,rgba(2,3,10,.62),rgba(2,3,10,.56) 60%,transparent 84%)}
-[data-scene=brakes] .shade,[data-scene=you] .shade{opacity:.6}
+[data-scene=brakes] .shade{opacity:.6}
+[data-scene=you] .shade{opacity:1;background:linear-gradient(160deg,rgba(2,3,10,.42),rgba(2,3,10,.84))}
 [data-scene=race] .shade,[data-scene=gates] .shade{opacity:.4}
+[data-scene=for] .shade{opacity:1;background:linear-gradient(125deg,transparent 30%,rgba(2,3,10,.8) 75%)}
 [data-scene=library] .shade{opacity:1;background:var(--void)}
 .scene,.library{scroll-margin-top:calc(-1*(var(--hud) + 34px))}
 .stage{min-height:100svh;display:grid;align-items:center;padding:calc(var(--hud) + 44px) var(--pad) 70px}
@@ -119,7 +121,8 @@ html:not(.js) .is-story #scene{position:absolute;height:100svh}
 .step small{display:block;margin-top:2px;font:500 12px var(--mono);color:var(--mut)}
 .when{min-width:4.1ch;text-align:right;font:300 clamp(25px,2.4vw,40px)/1 var(--display);letter-spacing:-.045em;color:var(--mut);transition:color .8s}
 .ours .when{color:var(--sun)}
-#child{margin:4px 0 clamp(14px,2.4vh,26px);color:var(--sun2)}
+#doubling{margin:4px 0;color:var(--sun2);font-variant-numeric:tabular-nums}
+#addition{margin-bottom:clamp(14px,2.4vh,26px);font-variant-numeric:tabular-nums}
 .steps+.meta{margin-top:14px}
 .s-world .stage{align-items:start;padding-top:calc(var(--hud) + max(46px,9svh))}
 .s-world .intro{margin-bottom:clamp(14px,4.4vh,60px)}
@@ -251,27 +254,25 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radiu
 .pin .s-gates[data-beat="0"]:not(.flow) [data-g="1"]>.n,.pin .s-gates[data-beat="1"]:not(.flow) [data-g="2"]>.n,.pin .s-gates[data-beat="2"]:not(.flow) [data-g="3"]>.n{background:var(--sun);color:#1d1204}
 
 /* roles */
-.js .roles{display:grid;grid-template-columns:minmax(230px,300px) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.js .roles{display:grid;grid-template-columns:minmax(360px,2fr) minmax(0,3fr);gap:clamp(24px,4vw,64px);align-items:start}
 .role-tabs{display:none}
 .role+.role{margin-top:30px}
 .js .role{margin:0}
-.js .role-tabs{display:grid}
-.role-tabs button{display:flex;align-items:center;gap:13px;min-height:50px;padding:8px 4px;border:0;border-top:1px solid var(--line);background:none;text-align:left;color:var(--txt);transition:color .2s,padding .3s var(--ease)}
-.role-tabs button:hover{color:#fff}
-.role-tabs [aria-selected=true]{color:var(--sun);padding-left:12px}
+.js .role-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+.role-tabs button{display:flex;align-items:center;gap:10px;min-height:50px;padding:8px;border:0;border-top:1px solid var(--line);background:none;text-align:left;line-height:1.25;color:var(--txt);transition:color .2s,background-color .2s}
+.role-tabs button:hover{color:#fff;background:rgba(160,185,235,.07)}
+.role-tabs [aria-selected=true]{color:var(--sun);background:rgba(255,196,107,.11);box-shadow:inset 2px 0 var(--sun)}
 .role-tabs svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .js .role:not(.on),.js .role-h{display:none}
 .role-h{font-size:14px;color:var(--mut)}
-.role{display:grid;gap:26px}
-.brief{display:grid;gap:12px;max-width:760px}
-.brief+.brief{padding-top:22px;border-top:1px solid var(--line)}
-.brief h3{font-size:clamp(20px,1.9vw,28px)}
-.role .brief:nth-of-type(n+2) h3{font-size:19px}
+.role{display:grid;gap:12px;max-width:760px}
+.role h3{font-size:clamp(20px,1.9vw,28px)}
+.role .to{display:flex;flex-wrap:wrap;gap:8px 16px}
 .doors li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;padding:9px 0;border-top:1px solid var(--line);line-height:1.45}
 .doors span{color:var(--mut)}
-.avoid{margin-top:clamp(20px,3.6vh,40px);padding-top:16px;border-top:1px solid var(--line)}
-.avoid h3{font-size:16px;color:var(--red)}
-.avoid ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px 36px;margin-top:10px;font-size:14px;line-height:1.5}
+.project-questions{margin-top:48px;padding-top:16px;border-top:1px solid var(--line)}
+.project-questions h3{font-size:16px;color:var(--sun2)}
+.project-questions ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 36px;margin-top:14px;font-size:16px;line-height:1.5}
 
 /* dated movements */
 .log li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:18px;padding:13px 0;border-top:1px solid var(--line)}
@@ -354,7 +355,6 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radiu
 .is-clock .traj{grid-area:1/2/4/3}
 .is-clock .rate{grid-area:3/1;margin-top:18px}
 .is-lights .sub{margin-bottom:20px}
-.is-roles .avoid{margin-top:48px}
 .entries h2{margin:44px 0 6px}
 .entries h2:first-child{margin-top:0}
 .row{display:grid;grid-template-columns:172px minmax(0,1fr) auto;gap:clamp(16px,2.6vw,40px);align-items:baseline;padding:17px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;transition:border-color .2s}
@@ -511,6 +511,9 @@ td.nw{white-space:nowrap}
  .s-open .lines{display:contents}
  .s-open .first{max-width:none;margin-top:18px}
  .s-open .go,.s-open .meta{order:1}
+ .s-open .go{margin:24px 0 14px}
+ .s-open .meta{column-gap:10px;width:fit-content;background:rgba(2,3,10,.84);box-shadow:0 0 18px 10px rgba(2,3,10,.84)}
+ .entry .head::before{opacity:.48}
  .s-open .say.l{order:2;margin-top:34svh;font-size:clamp(25px,4.4vw,36px);text-shadow:0 0 24px #000}
  .s-open .say.l[data-b="1-1"]{margin-top:max(40svh,calc(100svh - 400px))}
  .s-for .split{display:flex;flex-direction:column;gap:0}
@@ -563,7 +566,8 @@ td.nw{white-space:nowrap}
  .cells{grid-template-columns:repeat(24,1fr)}
  /* the slider stays in reach while the steps go by */
  .s-for .rate{position:sticky;top:calc(var(--hud) + 28px);z-index:2;margin:0 calc(-1*var(--pad)) 24px;padding:6px var(--pad) 0;background:#03040c;box-shadow:0 0 16px 10px #03040c}
- #child{margin:0 0 4px;font-size:19px}
+ #doubling{margin:0 0 4px;font-size:19px}
+ #addition{margin-bottom:6px}
  .ticks small{font-size:11px}
  .who small{display:block;margin:0;line-height:1.3}
  .tour{gap:20px}
@@ -581,15 +585,15 @@ td.nw{white-space:nowrap}
  .doors li{grid-template-columns:minmax(0,1fr);gap:0}
  .meta,.deeper,.back{row-gap:10px}
  .log li{grid-template-columns:minmax(0,1fr);gap:2px}
- .js .role-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--pad));padding:2px var(--pad)}
- .role-tabs button{flex:none;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:15px}
- .role-tabs [aria-selected=true]{padding-left:14px;border-color:var(--sun)}
+ .js .role-tabs{column-gap:8px}
+ .role-tabs button{min-height:44px;gap:7px;font-size:14px}
+ .role-tabs svg{width:18px;height:18px}
  .legend li{grid-template-columns:minmax(0,1fr);gap:2px}
  .hosts b{flex-basis:100%}
  .go{gap:10px 22px;font-size:15px}
 }
 @media (min-width:1000px) and (max-height:800px){
- [data-scene=for] .shade,[data-scene=gates] .shade{opacity:.8}
+ [data-scene=gates] .shade{opacity:.8}
 }
 @media (max-width:460px){
  .ticks button:nth-child(2) small{display:none}

@@ -15,13 +15,13 @@ Fusion gives the grid 0 W today, and Britain's atomic energy authority expects [
 
 ## How long can we hold it
 
-Several machines claim a duration record, and each is right about something different. Temperature decides which ones matter. The Sun's core is about [15 million °C](https://science.nasa.gov/sun/facts/).
+A long pulse tests how well the machine can handle heat. To compare fusion performance we also need temperature, density and how well the plasma retains energy. The Sun's core is about [15 million °C](https://science.nasa.gov/sun/facts/).
 
 | Plasma | How long | Temperature | Date |
 |---|---:|---|---|
 | [HH70](https://english.news.cn/20261212/7450d8f990ea44b78e45c79c8464b478/c.html), Shanghai, company claim | 5 h 31 min | Not published; an earlier run was about [10 million °C](https://singularityhub.com/2026/12/21/chinese-fusion-startup-breaks-23-year-old-record-for-longest-plasma-run/) | Dec 2026 |
 | [LHD](https://www.nifs.ac.jp/en/research/lhdreport-o/mailinfo_247.html), Japan, stellarator type | 48 min | 23 million °C | 2013 |
-| [WEST](https://www.cea.fr/english/Pages/News/nuclear-fusion-CEA-WEST-tokamak-sets-new-world-record.aspx), France | 38 min 42 s | About 40 million °C | 10 Dec 2026 |
+| [WEST](https://www.cea.fr/english/Pages/News/nuclear-fusion-CEA-WEST-tokamak-sets-new-world-record.aspx), France | 38 min 42 s | Peak core about 40 million °C | 10 Dec 2026 |
 | [EAST](https://bcas.cas.cn/head/202602/t20260214_1151007.html), China | 17 min 46 s | 100 million °C, high confinement | 20 Jan 2025 |
 | [Wendelstein 7-X](https://www.ipp.mpg.de/5532945/w7x), Germany | 6 min | Not stated for this run | 2025 |
 | [KSTAR](https://www.neimagazine.com/news/another-record-for-south-koreas-kstar-11661397/), South Korea | 48 s | 100 million °C, ions | 2024 |

@@ -4,6 +4,11 @@ terms:
   - {term: "Type I", def: "About 10^16 W, roughly 526 times humanity's 2025 average power of 19.02 TW.", see: growth-scenarios}
   - {term: "W (watt)", def: "The unit of power, one joule per second. The site measures growth in watts.", see: energy-baseline}
   - {term: "TW (terawatt)", def: "One trillion watts, 10^12 W."}
+  - {term: "GW (gigawatt)", def: "One billion watts. A thousand gigawatts make one terawatt.", see: next-doubling}
+  - {term: "kWh (kilowatt-hour)", def: "Energy used by a 1 kW device running for one hour. A 100 W lamp running for ten hours uses the same amount.", see: energy-access}
+  - {term: "TWh (terawatt-hour)", def: "One billion kilowatt-hours of energy. Divide TWh per year by 8,766 hours to get average TW on the tracker.", see: energy-baseline}
+  - {term: "Compound annual growth rate (CAGR)", def: "The constant yearly percentage that would turn a starting value into the observed ending value. Each year's increase builds on the previous year's total.", see: growth-scenarios}
+  - {term: "Doubling time", def: "How long it takes at a fixed growth rate to reach twice the starting power. About 23 years at 3% a year.", see: next-doubling}
   - {term: "EJ (exajoule)", def: "One quintillion joules, 10^18 J. One EJ a year is about 31.7 GW of average power.", see: k-score}
   - {term: "TES (total energy supply)", def: "The energy supplied in a country or the world, as counted by the Energy Institute. It is the series behind the K-score tracker.", see: k-score}
   - {term: "Average power", def: "Energy over a period divided by the length of the period. A plant's average power is lower than its nameplate when it does not run all the time.", see: energy-baseline}
@@ -96,7 +101,7 @@ terms:
   - {term: "Albedo", def: "The share of sunlight a surface reflects. A dark solar panel reflects less than the ground it covers.", see: "limits-of-earth"}
   - {term: "Primary energy", def: "Energy as it is first captured, before losses in power plants, refineries and engines.", see: "energy-baseline"}
   - {term: "Final energy", def: "Energy as it reaches homes, vehicles and factories.", see: "energy-baseline"}
-  - {term: "Useful energy", def: "The light, heat and motion people actually get, after the last losses. It is estimated, never metered.", see: "energy-baseline"}
+  - {term: "Useful energy", def: "The light, heat and motion people actually get after conversion losses. The world total is estimated.", see: "energy-baseline"}
   - {term: "Physical energy content", def: "A way to add up sources: nuclear power counts as the heat its reactors make, and wind, solar and hydro as the electricity they deliver.", see: "history-of-energy"}
   - {term: "Type II", def: "About 10^26 W, a quarter of the Sun's output.", see: "kardashev-types"}
   - {term: "Type III", def: "About 10^36 W, the scale of a galaxy.", see: "kardashev-types"}
@@ -136,7 +141,7 @@ terms:
   - {term: "Helium-3", def: "A light form of helium, rare on Earth and thinly spread in lunar soil. It could fuel a kind of fusion that no machine has yet used to make net power.", see: "space-resources"}
   - {term: "Light sail", def: "A thin mirror pushed by sunlight or a laser beam, so that a craft needs no fuel on board.", see: "starflight"}
   - {term: "Cost of capital", def: "What a project pays each year for its money, as a blend of interest to lenders and return to owners. Also called WACC. A high rate can double the price of power from the same solar farm.", see: "energy-investment"}
-  - {term: "LCOE (levelised cost of electricity)", def: "All the costs of a plant over its life divided by all the electricity it makes. It leaves out storage, lines and the hour at which the power comes.", see: "cost-and-learning-curves"}
+  - {term: "LCOE (levelised cost of electricity)", def: "Discounted lifetime costs divided by discounted lifetime electricity output. A plant-only comparison misses grid costs and the value of electricity at different hours.", see: "cost-and-learning-curves"}
   - {term: "REBCO", def: "A superconductor made of rare earth, barium, copper and oxygen, coated on metal tape. It carries current without loss in very strong magnetic fields.", see: "hts-conductors-and-magnets"}
   - {term: "Tesla (magnetic field)", def: "The unit of magnetic field strength. Fusion magnets built with REBCO tape aim for about 20 tesla at the coil. The strongest steady field so far is 48.7.", see: "hts-conductors-and-magnets"}
   - {term: "Mineral reserves", def: "The part of a deposit that can be mined at a profit with today's prices and methods. The figure grows when prices rise or new ore is found.", see: "critical-materials"}
@@ -145,7 +150,7 @@ terms:
   - {term: "Job-year", def: "One person working full time for one year. Ten people for a year and one person for ten years are both ten job-years.", see: "energy-jobs"}
   - {term: "EPC", def: "Engineering, procurement and construction: a contract in which one company designs a plant, buys the parts and builds it.", see: "actions-for-companies"}
   - {term: "Dual study", def: "A degree or trade course that alternates between a school and a paid job at a company, common in Germany.", see: "study-and-scholarships"}
-  - {term: "Outage", def: "A planned stop of a power plant for refuelling, inspection and repair. Large crews are hired for a few weeks.", see: "life-extension-and-uprates"}
+  - {term: "Outage", def: "An interruption of supply or a period when equipment is unavailable. It can be planned, as for refuelling, or unexpected.", see: "life-extension-and-uprates"}
   - {term: "Rotor diameter", def: "The width of the circle a turbine's blades sweep. Doubling it lets the turbine catch four times as much wind.", see: "wind-turbine-makers"}
   - {term: "Nacelle", def: "The housing at the top of a wind turbine's tower. It holds the shaft, the gearbox and the generator.", see: "wind-turbine-makers"}
   - {term: "Floating wind", def: "Wind turbines on anchored floats, for water too deep for a foundation on the seabed.", see: "offshore-wind"}

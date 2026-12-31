@@ -1,6 +1,8 @@
 # The number each entry leads with, in the topics index, the topic pages and the entry itself.
 # proof is copied word for word from the entry. The build fails when the entry no longer says it,
 # so a figure cannot outlive the finding behind it.
+next-doubling: {value: "23 years", label: "to double world power at 3% annual growth", proof: "in about 23 years"}
+more-work-per-watt: {value: "2.8×", label: "heat delivered per unit of electricity, median for air-source systems in a British trial", proof: "291 air-source heat pumps delivered a median of 2.8 units of heat per unit of electricity"}
 energy-baseline: {value: "19.02 TW", label: "what the world ran on in 2025, averaged", proof: "(19.02 TW) average"}
 growth-scenarios: {value: "13.3%", label: "growth a year to reach Type I in 50 years", proof: "A 50-year path needs 13.3%/year"}
 critical-path: {value: "258 GW", label: "of average power added in 2025, where 3% growth takes 571", proof: "In 2025 the world added 258 gigawatts of average power"}
@@ -12,14 +14,14 @@ cost-and-learning-curves: {value: "−88%", label: "in the cost of a solar farm 
 capital-queues-and-build-balance: {value: "89 GW", label: "of reactors under construction worldwide, 81 units", proof: "The construction stock is about 89 GW gross"}
 k-score: {value: "0.7279", label: "K in 2025, up 0.0059 since 2015", proof: "K in 2025 is 0.0059 above 2015"}
 
-fission-survey: {value: "308 GW", label: "delivered around the clock by the world’s reactors in 2025", proof: "The world's reactors deliver about 308 GW around the clock"}
+fission-survey: {value: "308 GW", label: "average nuclear electricity output in 2025", proof: "The world's reactors delivered about 308 GW of electricity on average in 2025"}
 factory-and-crew: {value: "30 a year", label: "large reactors the world can already forge", proof: "is sufficient for 30 large reactors per year"}
 series-owners: {value: "52 of 75", label: "active reactor projects repeat one of four designs", proof: "These four designs make up 52 of the 75 reactors on which work is really going on."}
 series-financing: {value: "€72.8bn", label: "expected cost behind the decision to build six French reactors", proof: "the figure behind the decision is €72.8 billion in 2020 euros"}
 licensing-cycle-times: {value: "8.68 yr", label: "from application to permit, Shin Hanul 3 and 4", proof: "3,170 days, 8.68 years"}
 life-extension-and-uprates: {value: "66.5%", label: "of reactor capacity has run more than 30 years", proof: "about 66.5% of operational reactor capacity had run more than 30 years"}
 
-fusion-survey: {value: "38 min 42 s", label: "of plasma at about 40 million °C, held by WEST in 2026", proof: "38 min 42 s"}
+fusion-survey: {value: "38 min 42 s", label: "duration of WEST’s plasma discharge in December 2026", proof: "38 min 42 s"}
 fusion-programmes: {value: "0 W", label: "on any grid; a significant share is unlikely before 2050", proof: "fusion is unlikely to make any significant contribution to global energy supply before 2050"}
 fusion-fuel-cycle: {value: "167 kg", label: "of tritium a year for one 1 GW plant; the world's stock is about 20 kg", proof: "would burn about 167 kg of tritium a year"}
 high-temperature-materials: {value: "550 °C", label: "the upper limit of today's blanket steels", proof: "print an upper temperature limit of about 550°C"}
@@ -35,12 +37,12 @@ geothermal: {value: "0.3 GW", label: "of geothermal added in 2025, to a stock of
 
 launch-cadence: {value: "2,830 t", label: "of payload put into orbit in 2025, eight times 2015", proof: "Rockets put about 2,830 tonnes of payload into orbit in 2025, eight times the 347 tonnes of 2015"}
 space-industry-survey: {value: "329", label: "launches to orbit attempted in 2025, the record year", proof: "2025's 329 attempts is the record year in this table"}
-beamed-power: {value: "30 kW", label: "received by beam a mile away in 1975, still the record", proof: "turned a microwave beam into more than 30 kilowatts of electricity a mile away"}
+beamed-power: {value: "30 kW", label: "of electricity received by microwave beam a mile away in 1975", proof: "turned a microwave beam into more than 30 kilowatts of electricity a mile away"}
 space-solar-survey: {value: "2 GW", label: "to the grid from 5,900 tonnes in orbit, in a NASA study", proof: "2 GW to grid; RD1 5.9e6 kg"}
 
-actions-for-people: {value: "18 to 24 mo", label: "to license one reactor operator", proof: "18- to 24-month pipeline per operator"}
+actions-for-people: {value: "One evening", label: "a starting point for a volunteer mapping project", proof: "Try one evening of volunteer mapping"}
 actions-for-companies: {value: "0 of 40", label: "reactor starts, 2020 to 2024, by builders outside China’s and Russia’s industries", proof: "all 40 construction starts in 2020–2024 were carried out by the Chinese or the Russian nuclear industry"}
-where-effort-counts: {value: "49 kW", label: "of steady power added by one person-year of wind building", proof: "adds about 49 kilowatts of round-the-clock power"}
+where-effort-counts: {value: "49 kW", label: "of average wind output per person-year of construction in this estimate", proof: "about 49 kilowatts of average wind output"}
 nuclear-trade-placements: {value: "90", label: "apprentice welders in training, EDF says", proof: "90 apprentice welders are in training"}
 construction-robotics: {value: "3.3 times", label: "the output per worker placing solar panels with a robot, its maker reports", proof: "3.3 times the output per worker"}
 
@@ -71,13 +73,13 @@ uranium-mining: {value: "66,908 t", label: "uranium mined in 2025", proof: "66,9
 conversion-capacity: {value: "56,259 t", label: "uranium converted in 2024, 91% of licensed capacity", proof: "made 56,259 tonnes, 91% of the limit"}
 uranium-enrichment: {value: "447 GW", label: "of reactors the 2024 enrichment plants could supply", proof: "the 2024 plants could supply about 447 GW of reactors"}
 fuel-fabrication: {value: "2x", label: "fuel factory capacity against yearly demand", proof: "about twice the 7,000 tonnes that reactors ask for in a year"}
-reactor-designs: {value: "59 of 81", label: "reactors being built are one of five designs", proof: "Five large designs account for 59 of the 81 reactors being built in the world."}
+reactor-designs: {value: "61 of 81", label: "reactors being built in December 2026 fall into nine design families", proof: "The nine designs below account for 61 of the 81 reactors being built in the world."}
 small-reactors: {value: "82 MW", label: "average output of all small reactors in 2025", proof: "in 2025 the two together delivered 718 GWh, or 82 MW on average"}
 advanced-reactors: {value: "1 GW", label: "average output of fast and gas-cooled reactors, 2025", proof: "Together they gave 8.8 TWh in 2025, or about 1 GW on average."}
 safety-and-waste: {value: "0.03", label: "deaths per TWh from nuclear, against 24.6 for coal", proof: "Our World in Data counts 0.03 deaths per terawatt-hour for nuclear"}
-history-of-energy: {value: "4.3%", label: "a year from 1950 to 1973, the fastest stretch since 1800", proof: "Between 1950 and 1973 world power grew by 4.3% a year"}
-limits-of-earth: {value: "500 TW", label: "is about where the heat of our power starts to warm the Earth", proof: "At about 500 terawatts, 27 times today's power"}
-kardashev-types: {value: "1 in 526", label: "of Type I power is what humanity uses today", proof: "which is one part in 526 of the way to Type I"}
+history-of-energy: {value: "4.3%", label: "annual growth in world power from 1950 to 1973, including traditional biomass", proof: "Between 1950 and 1973 world power grew by 4.3% a year"}
+limits-of-earth: {value: "510 TW", label: "of additional heat would average one watt per square metre of Earth", proof: "510 terawatts of extra heat"}
+kardashev-types: {value: "1 in 526", label: "of Type I power is what humanity uses today", proof: "one part in 526 of Type I power"}
 energy-access: {value: "655 million", label: "people still without electricity in 2024", proof: "655 million people had no electricity"}
 desalination: {value: "3 kWh", label: "to make a cubic metre of fresh water from the sea", proof: "Turning seawater into drinking water takes about 3 kWh for a cubic metre"}
 air-capture: {value: "1,500 t", label: "of CO₂ taken from the air by machines in 2025", proof: "about 1,500 tonnes in 2025"}
@@ -85,7 +87,7 @@ energy-and-living-standards: {value: "2.3 kW", label: "of steady power for the a
 africa: {value: "0.45 kW", label: "for each person in Africa, a fifth of the world average", proof: "0.45 kW against a world average of 2.31 kW"}
 latin-america: {value: "48%", label: "of the electricity in South and Central America comes from dams", proof: "Dams made 48% of South and Central America's electricity in 2025"}
 middle-east: {value: "39 GW", label: "of solar at the end of 2025, from 1 GW ten years before", proof: "Solar capacity grew from 1 GW to 39 GW"}
-europe: {value: "−232 GW", label: "change in average power from 2015 to 2025, the only large region to shrink", proof: "by 1.0% a year from 2015 to 2025, or 232 GW in all"}
+europe: {value: "−232 GW", label: "change in average power from 2015 to 2025, the largest regional fall", proof: "by 1.0% a year from 2015 to 2025, or 232 GW in all"}
 north-america: {value: "61 months", label: "from asking for a connection to running, for a typical American project finished in 2025", proof: "Months from request to operation, typical project 22 36 61"}
 how-fusion-works: {value: "340 TJ", label: "of heat from a kilogram of fusion fuel", proof: "A kilogram of fusion fuel releases about 340 TJ"}
 stellarators: {value: "43 s", label: "at a record for long pulses, held by Wendelstein 7-X in 2025", proof: "strong plasma lasting 43 seconds"}
@@ -94,11 +96,11 @@ fusion-companies: {value: "$14.2 bn", label: "raised by 56 fusion companies up t
 launch-prices: {value: "$7,000 / kg", label: "to low orbit on a shared rocket in 2026", proof: "A small satellite can ride to orbit in 2026 for $7,000 a kilogram"}
 power-in-space: {value: "215 kW", label: "from the Space Station, the largest power plant off the Earth", proof: "Its solar arrays can make about 215 kilowatts in sunlight"}
 space-resources: {value: "386 kg", label: "of the Moon brought home so far, and nothing mined", proof: "comes to about 386 kilograms, and from asteroids 127 grams"}
-starflight: {value: "13 hours", label: "of Type I power to send 1,000 tonnes off at a tenth of light speed", proof: "A Type I civilization makes it in under 13 hours"}
-energy-investment: {value: "$3.4 trillion", label: "to be spent on energy in 2026, 2.9% of world output", proof: "That is 2.9% of the world's yearly output"}
+starflight: {value: "13 hours", label: "of Type I power matches the kinetic energy of 1,000 tonnes at a tenth of light speed", proof: "At Type I, 13 hours of energy matches the ship's motion"}
+energy-investment: {value: "$3.4 trillion", label: "projected global energy investment in 2026", proof: "projects $3.4 trillion in energy investment"}
 critical-materials: {value: "99%", label: "of a year’s refined copper would go into one terawatt of average solar power", proof: "28.8 Mt, 99%"}
 energy-jobs: {value: "78 million", label: "people work in energy worldwide", proof: "78.2 million energy workers in 2025"}
-study-and-scholarships: {value: "€40,000", label: "at most, from the UN’s master’s fellowship for women", proof: "Up to €20,000 for tuition and €20,000 to live on"}
+study-and-scholarships: {value: "€40,000", label: "largest award on the list: the IAEA master’s fellowship, for women", proof: "Up to €20,000 for tuition and €20,000 to live on"}
 onshore-wind: {value: "2,714 TWh", label: "of electricity from wind in 2025, on land and at sea", proof: "Wind turbines made 2,714 TWh of electricity in 2025"}
 offshore-wind: {value: "91 GW", label: "of turbines at sea at the end of 2025", proof: "Turbines at sea had a nameplate of 91 GW at the end of 2025"}
 wind-turbine-makers: {value: "78 a day", label: "is how many wind turbines went up in 2025", proof: "that is 78 turbines a day, averaging 6.3 MW each"}

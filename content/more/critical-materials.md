@@ -1,7 +1,7 @@
 ---
 updated: 2026-12-24
 ---
-Building one terawatt of average power from solar farms in a single year would take about as much copper as the world refined in 2025, and two and a half times the silver it mined. Reactors for the same power would take about a twentieth of the copper. No energy source on the list is ruled out by what lies in the ground. What can stop a build is narrower: a mine takes years to open, one country refines most of nearly every battery and magnet metal, and in 2025 and 2026 several governments used that position.
+Building one terawatt of average power from solar farms in a single year would take about as much copper as the world refined in 2025, and 2.4 times the silver it mined. Reactors for the same power would take about a twentieth of the copper. Derived from the material intensities below and [US Geological Survey production data](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026.pdf). We can change those ratios faster than we can open new mines. Solar manufacturers are already replacing some of the silver in each cell with copper.
 
 ## What one gigawatt takes
 
@@ -37,7 +37,7 @@ The world would need roughly four times its present growth to add a terawatt of 
 | Copper, refined: 29 Mt | 28.8 Mt, 99% | 3.9 Mt, 13% | 1.3 Mt, 5% |
 | Aluminium: 74 Mt | 47 Mt, 63% | 3.9 Mt, 5% | 0.2 Mt, under 1% |
 | Steel: 1,900 Mt | 424 Mt, 22% | 364 Mt, 19% | 68 Mt, 4% |
-| Silver, mined: 26,000 t | 64,000 t, 250% | | |
+| Silver, mined: 26,000 t | 62,500 t, 240% | | |
 | Zinc: 12.7 Mt | | 15 Mt, 120% | |
 | Rare earths, all: 390,000 t | | 33,000 to 500,000 t, 9 to 128% | |
 | Silicon metal: 4.6 Mt | 12 Mt, 260% | | |
@@ -66,7 +66,7 @@ Three things follow.
 
 Sources: mining and reserves derived from the [US Geological Survey](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026.pdf), whose lithium total leaves out the United States; refining from the IEA's 2026 outlook, as summarised by the [Bank of Finland](https://www.bofit.fi/en/monitoring/weekly/2026/vw202632_2/); uranium from the [World Nuclear Association](https://world-nuclear.org/information-library/nuclear-fuel-cycle/mining-of-uranium/world-uranium-mining-production). The Statistical Review counts some metals differently: it has 273,600 tonnes of cobalt for the same year.
 
-Reserves are what companies can mine at a profit at current prices. They grow with exploration, so silver will not end when the years in the table run out. The figure does mean that a tenfold build needs mines that nobody has yet opened.
+Reserves are what companies can mine at a profit at current prices. Prices, exploration, recycling and new designs can change the picture. The reserve-to-production ratio is not a countdown to exhaustion. A tenfold build at the same metal intensity would put new pressure on mines.
 
 Mining is spread over several continents. Refining is not. The largest refiner's average share, leaving out rare earths, [rose from 70% in 2023 to 72% in 2025](https://aa.com.tr/en/economy/explainer-why-the-iea-says-critical-minerals-have-become-a-65-trillion-economic-security-risk/4000476). New plants elsewhere cost 20 to 150% more to build. Investment in critical minerals fell 9% in 2025, and by about 40% at lithium companies, even as lithium prices more than doubled between January 2025 and April 2026.
 
@@ -86,7 +86,7 @@ Mining is spread over several continents. Refining is not. The largest refiner's
 
 ## How shortages get solved
 
-The record favours the engineers. Solar cells used [197.5 million ounces of silver in 2024 and are forecast to use 151 million in 2026](https://mercomindia.com/silver-demand-forecast-to-drop-19-in-2026-on-lower-solar-cell-loadings), because the price more than doubled and makers switched to thinner lines and copper. Grid batteries dropped nickel and cobalt. Geared wind turbines use a fifteenth of the neodymium of direct-drive ones (derived from the first table). Sodium cells need no lithium, and at [$80 per kilowatt-hour in China](https://about.bnef.com/insights/clean-transport/battery-pack-prices-rise-5-to-117-per-kilowatt-hour-as-storage-demand-and-policy-changes-push-up-costs-bloombergnef/) they already undercut nickel-based ones.
+The record favours the engineers. Solar cells used [197.5 million ounces of silver in 2024 and are forecast to use 151 million in 2026](https://mercomindia.com/silver-demand-forecast-to-drop-19-in-2026-on-lower-solar-cell-loadings), because the price more than doubled and makers switched to thinner lines and copper. Lithium iron phosphate batteries avoid both nickel and cobalt. Geared wind turbines use a fifteenth of the neodymium of direct-drive ones (derived from the first table). Sodium cells need no lithium, and at [$80 per kilowatt-hour in China](https://about.bnef.com/insights/clean-transport/battery-pack-prices-rise-5-to-117-per-kilowatt-hour-as-storage-demand-and-policy-changes-push-up-costs-bloombergnef/) they already undercut nickel-based ones.
 
 Copper has fewer ways out. The IEA expects supply to fall short of demand by [about a quarter by 2035](https://aa.com.tr/en/economy/explainer-why-the-iea-says-critical-minerals-have-become-a-65-trillion-economic-security-risk/4000476). Aluminium lines, higher voltages, recycling and new mines all help, and all take years.
 

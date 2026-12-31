@@ -13,7 +13,7 @@ The idea is old and the record is mixed. Russia has shown that a fast reactor ca
 
 ## What has run, and how well
 
-A capacity factor is the share of full output a plant delivers over time. The world's reactors as a whole have averaged about 82% over five years ([reactor database](https://world-nuclear.org/nuclear-reactor-database)).
+A capacity factor is the share of full output a plant delivers over time. The association puts the world's fleet at [83.7% in 2025 and about 82% over five years](https://www.world-nuclear.org/our-association/publications/world-nuclear-outlook-report/global-highlights-for-2025-world-nuclear-outlook-report-2026), leaving out reactors that generated nothing that year; 2,702 TWh against 408 GW of net capacity is 76%.
 
 | Reactor | Type | Net size | On the grid | Capacity factor |
 |---|---|---:|---|---|

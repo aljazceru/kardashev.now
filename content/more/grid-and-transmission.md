@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-24
+updated: 2026-12-26
 cut:
   - What this means for the growth rate
   - What you and a company can do
@@ -94,16 +94,18 @@ Yearly spending on networks passed USD 400 billion and is expected to reach abou
 ```chart
 kind: lanes
 title: Grid spending in 2026, where the IEA gives a regional figure
-note: Billion US dollars, estimates for the full year. The IEA text gives no comparable figure for North America.
+note: Billion US dollars, estimates for the full year. The IEA gives Latin America about USD 25 billion, up 25% from 2020; it gives no comparable figure for North America.
 unit: bn USD
-rows: [["China", 140], ["European Union", 110], ["India", 26], ["Latin America", 25], ["Southeast Asia", 15], ["Middle East", 10]]
+rows: [["China", 140], ["European Union", 110], ["India", 26], ["Latin America", 25], ["Southeast Asia", 15]]
 source: IEA, World Energy Investment 2026
 url: https://iea.blob.core.windows.net/assets/64594543-cf6e-4fd9-8238-d3cae35daf48/WorldEnergyInvestment2026.pdf
 ```
 
+The upgrades above are not the whole menu. Conditional, non-firm connections let a project share capacity that is idle part of the time. The IEA estimates they could free enough capacity for 750-900 GW of queued projects worldwide, and grid-enhancing technology another 450-700 GW: together enough for 1,200-1,600 GW of advanced-stage projects now stuck in queues ([IEA, Electricity 2026](https://iea.blob.core.windows.net/assets/b73798cb-e452-42b9-9d8a-07542de7a041/Electricity_2026.pdf)).
+
 ## What it means for the climb
 
-A grid adds no power of its own. It decides how much of the power that is built gets used, and how soon. Derived: if one tenth of the 4,400 GW now waiting were connected and ran at an average of 20% of its rating, that would be 88 GW of steady power, about 0.0002 K. The larger effect is on pace. A solar or wind farm takes one to five years to build and new grid takes five to fifteen ([IEA, Electricity 2026](https://iea.blob.core.windows.net/assets/b73798cb-e452-42b9-9d8a-07542de7a041/Electricity_2026.pdf)), so the next decade of [solar with storage](entry:solar-plus-storage) can only grow as fast as the lines that carry it.
+A grid adds no power of its own. It decides how much of the power that is built gets used, and how soon. Derived: if the 1,200-1,600 GW of queued projects the IEA says can be connected with non-firm rules and grid technology were all built and ran at 20% of rating, that would be 240–320 GW of average output. That would add about 0.0005–0.0007 to K only if it all increased total supply. A grid connection alone guarantees neither production nor a net gain. The lines that need building take five to fifteen years while a solar or wind farm takes one to five ([IEA, Electricity 2026](https://iea.blob.core.windows.net/assets/b73798cb-e452-42b9-9d8a-07542de7a041/Electricity_2026.pdf)), so the next decade of [solar with storage](entry:solar-plus-storage) can only grow as fast as the lines that carry it.
 
 ## Dates ahead
 

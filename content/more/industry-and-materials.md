@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 About a sixth of the world's power is spent on making six materials: steel, plastics, cement, ammonia, aluminium and glass. Derived: together they take some 95 EJ a year, or 3.0 TW. The buildings, rails, pipes and [reactors](topic:fission) of a larger civilisation are made of the same six, so the climb begins in these furnaces.
 
@@ -9,9 +9,9 @@ About a sixth of the world's power is spent on making six materials: steel, plas
 |---|---:|---:|---:|---:|
 | Steel | 1,849 | 21.2 | 39 | 1.24 |
 | Plastics from oil and gas | 395 | about 80 | 32 | 1.0 |
-| Cement | 3,800 | about 3 | 11 | 0.36 |
+| Cement | 3,800 | about 3 | 11 | 0.35 |
 | Ammonia | 195 | 41 | 8 | 0.25 |
-| Aluminium | 74 | 47 to 54, all electric | 3.5 to 4 | 0.11 to 0.13 |
+| Primary aluminium smelting | 74 | 47 to 54, electricity | 3.5 to 4.0 | 0.11 to 0.13 |
 | Glass | 150, in 2014 | up to 9 | up to 1.4 | up to 0.04 |
 
 Sources for the tonnes: steel from [worldsteel](https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf), plastics from [Plastics Europe's December count](https://www.scrapmonster.com/news/plastic-recycling/worldwide-plastics-output-reaches-469.8-million-tonnes-in-2025-2026-12-14/100705), [cement](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-cement.pdf), [ammonia](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-nitrogen.pdf) and [aluminium](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf) from the US Geological Survey, glass from [Cambridge](https://www.repository.cam.ac.uk/items/49437813-1fc4-47a5-8dbc-1307a04b25ac). Sources for the energy: [worldsteel](https://worldsteel.org/wp-content/uploads/Sustainability-Indicators-2026.pdf) for steel, the [International Energy Agency](https://iea.blob.core.windows.net/assets/6ee41bb9-8e81-4b64-8701-2acc064ff6e4/AmmoniaTechnologyRoadmap.pdf) for cement, ammonia and the basic chemicals in plastics, [an industry fair](https://www.aluminiumchina.com/en-gb/news-center/industry-news/2026/5/8.html) for aluminium, [IEEE Spectrum](https://spectrum.ieee.org/float-glass/how-plate-glass-is-made) for glass. The last two columns are derived. They count energy delivered to the plant, so losses in making the electricity come on top.
@@ -64,7 +64,7 @@ Steel has come most of the way already, from [about 50 GJ a tonne in the 1960s](
 
 Aluminium and scrap steel already run on power. For the rest, the electric route is at the stage of first plants.
 
-**Steel.** Hydrogen can take the place of [coal](entry:coal) in pulling oxygen from ore. It needs [3.48 MWh of electricity a tonne](https://lup.lub.lu.se/record/47f58242-a20b-4d85-a43d-92c5904590c1), a Lund University team calculated. Derived: making all of today's blast-furnace steel this way would take 4,500 TWh a year, 14% of the world's electricity. The largest attempt, Stegra in northern Sweden, closed a [1.4 billion euro funding round in June 2026, dismissed its chief executive in September and says it needs more money](https://gmk.center/en/news/stegra-requires-additional-funding-for-the-construction-of-a-green-plant/). Its last published date for first steel was early 2027, and the company has said that date is being revised. Salzgitter in Germany expects its [first plant in 2027](https://salcos.salzgitter-ag.com/en/salcos.html).
+**Steel.** Hydrogen can take the place of [coal](entry:coal) in pulling oxygen from ore. It needs [3.48 MWh of electricity a tonne](https://lup.lub.lu.se/record/47f58242-a20b-4d85-a43d-92c5904590c1), a Lund University team calculated. Derived: making all of today's blast-furnace steel this way would take about 4,500 TWh a year, around 14% of the world's electricity (70% of 1,849 million tonnes × 3.48 MWh per tonne). The largest attempt, Stegra in northern Sweden, closed a [1.4 billion euro funding round in June 2026, dismissed its chief executive in September and says it needs more money](https://gmk.center/en/news/stegra-requires-additional-funding-for-the-construction-of-a-green-plant/). Its last published date for first steel was early 2027, and the company has said that date is being revised. Salzgitter in Germany expects its [first plant in 2027](https://salcos.salzgitter-ag.com/en/salcos.html).
 
 **Ammonia.** This one is running. Envision's plant at Chifeng in Inner Mongolia makes [320,000 tonnes a year](https://ammoniaenergy.org/articles/envision-delivers-first-renewable-cargo-to-south-korea/) from wind and solar power and shipped its first cargo to South Korea in February 2026. The company plans 1.5 million tonnes by 2028. NEOM in Saudi Arabia, designed for 1.2 million tonnes with 4 GW of sun and wind, has [finished construction](https://guest.meed.com/acwa-completes-construction-of-85bn-hydrogen-project/) and expects to sell from 2027.
 
@@ -81,11 +81,11 @@ South Korea built its cities, ports and railways within a lifetime, and it still
 
 Sources: [worldsteel](https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf) for steel; cement derived from the [US Geological Survey](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-cement.pdf) and the population in the [Statistical Review](https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf).
 
-Derived: if all 8.2 billion people used materials at that rate, steel would need another 119 EJ a year and cement 6 EJ. That is 4.0 TW more, which would lift the world from 19.0 to 23.0 TW and [K](entry:k-score) from 0.7279 to 0.7362. Part of Korea's steel leaves again as ships and cars, so the true figure is somewhat lower.
+Derived: for 8.2 billion people the difference is 5.2 billion extra tonnes of finished steel and 2.1 billion extra tonnes of cement each year. Using the average intensities above as a rough guide gives about 117 EJ a year, or 3.7 TW more. This ignores steelmaking yield losses and trade. Some of Korea's steel leaves again as ships and cars.
 
 What lasts is the stock, the steel and concrete already standing. Rich countries level off at [13 tonnes of steel per person, give or take 2](https://archive.metabolismofcities.org/publication/359). Korea had between 6 and 10 in 2008 and was rising fast. For cement, Korea has used [about 850 kg per person each year since 1998](https://globalcement.com/magazine/articles/1368-cement-demand-forecast-2050). Derived: that is 24 tonnes each, and most of it still stands. The world average was [10 tonnes in 2014](https://www.nature.com/articles/s41467-020-17583-w).
 
-Derived: 13 tonnes of steel and 24 tonnes of cement for everyone alive takes 2,860 EJ, nearly five years of all the energy the world uses. Spread over 30 years it is 3.0 TW. A good part has been built already. The material base of a [good life](entry:energy-and-living-standards) for everyone is a matter of a few terawatts for one generation.
+Derived: at the intensities above, 13 tonnes of steel and 24 tonnes of cement take about 348 GJ per person. For 8.2 billion people that is about 2,850 EJ, or 3 TW averaged over 30 years. That is the scale of building the stock from scratch. Existing structures, recycling and longer building lives can bring the cost of a [good life](entry:energy-and-living-standards) down.
 
 ## What comes next
 

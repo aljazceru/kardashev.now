@@ -12,29 +12,29 @@
 hubs:
   - id: scale
     title: The scale and the critical path
-    claim: We have climbed thirtyfold since 1800.
+    claim: Humanity uses over thirty times as much power as in 1800.
     claim_note: "5,653 TWh in 1800 and 177,865 TWh in 2025, both counting firewood."
     claim_url: "https://ourworldindata.org/grapher/global-primary-energy-by-source"
-    question: Where does humanity stand in watts, and what sets the pace of the climb?
-    intro: Every year the world uses about 19 terawatts of energy on average, a Kardashev score of 0.73. Reaching Type I means about 526 times that. These pages show how the number is measured, which growth rates would get there within a lifetime, and which limits bind today.
+    question: Can we double world power in a generation?
+    intro: "Our proposal: grow at 3% a year. That cuts the doubling time from about 50 years to 23. Try it below. The Kardashev scale measures power logarithmically: each doubling adds 0.0301 to K. Type I takes just over nine doublings from here."
     pose: scale
     place: The Nile, Arabia and the Gulf at night
     scenes: [open, for, gates]
-    reading: {value: "0.7279", unit: "K, the Kardashev score in 2025", note: "19.02 TW, growing 1.4% a year. Type I is K 1, about 451 years away at that rate.", grade: derived, url: "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf"}
+    reading: {value: "0.7279", unit: "K, the Kardashev score in 2025", note: "19.02 TW of average supply, excluding traditional biomass. Growth averaged 1.4% a year over 2015–25. K is logarithmic: we use 0.19% of Type I power.", grade: derived, url: "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf"}
     chart: {kind: clock, title: Set the growth rate}
     groups:
-      - [Start here, [energy-baseline, history-of-energy, growth-scenarios, critical-path]]
+      - [Start here, [next-doubling, energy-baseline, history-of-energy, growth-scenarios, critical-path]]
       - [The scale itself, [k-score, kardashev-formula, kardashev-types, limits-of-earth]]
       - [What moves the climb, [what-moves-watts, four-questions, trajectory-risks]]
       - [Cost and capital, [cost-and-learning-curves, energy-investment, capital-queues-and-build-balance]]
     related: [uses, regions, approaches]
   - id: uses
     title: What the power is for
-    claim: Cambodia switched the lights on in ten years.
+    claim: In a decade, Cambodia went from one in five people with electricity to nearly nine in ten.
     claim_note: "20.2% of its people had electricity in 2007 and 89.1% in 2017, the largest ten-year gain of any country since 1990."
     claim_url: "https://ourworldindata.org/grapher/share-of-the-population-with-access-to-electricity"
     question: What does a watt do for a person, and what would more of them make possible?
-    intro: "The first watts bring light, clean water and children who live. The next ones bring schooling, income and room to choose. These pages show what power has done country by country, and what far more of it would allow: fresh water from the sea, air by choice, steel and food without limit, and ships to other stars."
+    intro: "A refrigerator keeps vaccines cold. A pump brings clean water to a village. Reliable power lets a workshop take bigger orders. What could we do with much more? Start with fresh water from the sea, cleaner steel and carbon removal. Then consider a journey to another star."
     pose: uses
     place: Korea at night. The South is lit, the North is dark
     scenes: [for]
@@ -49,7 +49,7 @@ hubs:
       proof: ["The world average is 2.3 kW, and in Bangladesh it is 0.37 kW"]
       url: https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf
     groups:
-      - [Start here, [energy-and-living-standards, energy-access]]
+      - [Start here, [energy-and-living-standards, energy-access, more-work-per-watt]]
       - ["Water, air and materials", [desalination, air-capture, industry-and-materials]]
       - [Further out, [starflight]]
     related: [act, scale, fuels]
@@ -58,13 +58,13 @@ hubs:
     claim: A reactor in under six years. Pakistan has done it four times.
     claim_note: "Four units finished between 2016 and 2025, 5.6 years each on average."
     claim_url: "http://www.worldnuclearreport.org/IMG/pdf/wnisr2026-table02.pdf"
-    question: Why does a proven power source add almost nothing to the world's watts?
-    intro: The nuclear fleet is large, but new reactors barely replace the ones that retire. What decides the pace is whether identical reactors are ordered in series, and whether the forges, crews, financing and permits can keep up.
+    question: How can more countries build that quickly?
+    intro: In 2025 retirements nearly cancelled new nuclear capacity. In 2026 the fleet grew again. Compare construction times, then look at what lets crews repeat a design, finance the next unit and keep existing plants running safely.
     pose: fission
     place: Pakistan and northern India at night
     scenes: [world, race, brakes, gates]
     gauge: nuclear
-    chart: {kind: race, title: "Same machine. Different clocks."}
+    chart: {kind: race, title: "How fast can we build a reactor?"}
     groups:
       - [Start here, [fission-survey, nuclear-by-country, factory-and-crew]]
       - [The machines, [reactor-designs, small-reactors, advanced-reactors, safety-and-waste]]
@@ -74,11 +74,11 @@ hubs:
     related: [scale, act, fusion]
   - id: fusion
     title: Fusion
-    claim: We can hold a plasma hotter than the heart of the Sun for 38 minutes.
-    claim_note: "The WEST tokamak in southern France, 2,322 seconds at about 40 million °C on 10 December 2026. Japan's LHD, now closed, held 23 million °C for 48 minutes in 2013."
+    claim: France kept a fusion experiment running for over 38 minutes.
+    claim_note: "On 10 December 2026 the WEST tokamak in France sustained a plasma for 2,322 seconds. Its core reached about 40 million °C. Neither duration nor peak temperature tells us how much electricity a plant could sell."
     claim_url: "https://www.cea.fr/english/Pages/News/nuclear-fusion-CEA-WEST-tokamak-sets-new-world-record.aspx"
     question: When could fusion add watts to the grid, and what stands in the way?
-    intro: Fusion has not yet delivered a watt to the grid. It has given back more energy than it took on a laser target, and never in a magnetic machine. These pages track the state programmes, the private companies, the tritium fuel cycle and the materials a power plant would need.
+    intro: Laser experiments have released more fusion energy than the laser light hitting the target. The next challenge is much bigger. A plant must power its own equipment and still send electricity to the grid. No fusion plant has done that yet.
     pose: fusion
     place: Western Europe at night
     scenes: [world, gates]
@@ -103,7 +103,7 @@ hubs:
     chart:
       kind: columns
       title: Solar added each year
-      note: Net additions in gigawatts, worked out from the year-end stock. Nameplate capacity, not average power.
+      note: IRENA’s July series shows net changes in reported capacity. Ember’s larger figure above counts the DC rating of panels. Neither measures average output.
       rows: [["2017", 94], ["2018", 96], ["2019", 102], ["2020", 131], ["2021", 145], ["2022", 192], ["2023", 366], ["2024", 459], ["2025", 514]]
       entry: decade-of-solar-and-grid
       proof: ["93,836 (2017), 95,503, 102,274, 131,102, 144,699, 191,947, 366,120, 459,190, 513,531 (2025)"]
@@ -145,7 +145,7 @@ hubs:
     claim_note: "Itaipu passed 3.2 billion megawatt-hours on 8 December 2026."
     claim_url: "https://www.itaipu.gov.br/noticias/energia/lider-mundial-em-geracao-acumulada-itaipu-atinge-marca-de-32-bilhoes-de-mwh"
     question: How much can large hydro and geothermal still add?
-    intro: Large hydro and geothermal are real operating stock. Their yearly additions are small next to solar, and hydro output swings with rainfall.
+    intro: A reservoir can save water for the evening peak. A geothermal well can supply steam day and night. The race is to make more of existing dams and bring drilling to places without natural steam fields.
     pose: hydro
     place: Southern Brazil at night
     scenes: [world, for]
@@ -153,7 +153,7 @@ hubs:
     chart:
       kind: lanes
       title: Added in 2025
-      note: Nameplate capacity. One source, three technologies.
+      note: Nameplate capacity in IRENA’s March release. Its July statistics revised the solar addition to 514 GW.
       unit: GW
       rows: [["Solar", 511], ["Hydro", 18.4], ["Geothermal", 0.3]]
       entry: remaining-large-hydro
@@ -165,11 +165,11 @@ hubs:
     related: [wind, solar-grid, regions]
   - id: fuels
     title: "Coal, oil and gas"
-    claim: Six of every seven watts still come from burning coal, oil and gas.
+    claim: Coal, oil and gas still supply about six of every seven watts.
     claim_note: "517.7 of 600.3 exajoules in 2025."
     claim_url: "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf"
     question: What do the fuels that carry the world today still add, and how long can they?
-    intro: "Oil, coal and gas gave 16.4 of the 19 terawatts we ran on in 2025. Together they added 1.6 terawatts in ten years, two thirds of everything the world gained. These pages show who digs, who burns, what is being built, and why the whole known stock would run a Type I world for only seven weeks."
+    intro: "Oil, coal and gas supplied 16.4 of our 19 terawatts in 2025. Together they added 1.6 terawatts in ten years, two thirds of the net gain. To keep growing while cutting emissions, clean sources have two jobs: replace fossil fuels and power new work."
     pose: fuels
     place: Texas, the Gulf of Mexico and Florida at night
     scenes: [open, race]
@@ -181,7 +181,7 @@ hubs:
       unit: EJ
       rows: [["Natural gas", 25.8], ["Oil", 16.4], ["Coal", 8.7]]
       entry: natural-gas
-      proof: ["gas use grew by 25.8 EJ between 2015 and 2025, or 0.82 TW"]
+      proof: ["That gain of 25.8 EJ a year, or 0.82 TW"]
       url: https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf
     groups:
       - [Start here, [coal, oil, natural-gas]]
@@ -189,11 +189,11 @@ hubs:
     related: [uses, regions, scale]
   - id: space
     title: Space and launch
-    claim: In ten years we learned to lift eight times more.
+    claim: We launched eight times as much payload in 2025 as in 2015.
     claim_note: "347 tonnes reached orbit in 2015 and about 2,830 in 2025, leaving out empty test ships."
     claim_url: "https://planet4589.org/space/stats/out/msatannual.txt"
     question: Launch cadence is rising. Does any of it become watts on Earth?
-    intro: More launches lift more mass to orbit, and none of it sends power home yet. Space solar power is still a plan. The first two satellites built to beam power went up on 1 October 2026 and have published no result.
+    intro: Caltech detected a microwave signal beamed from orbit in 2023. No orbiting power station supplies a grid. Satellites already put sunlight to work where they collect it. What would it take to run a factory there?
     pose: space
     place: Central Asia at night. The first human left the Earth from Baikonur
     scenes: [world, gates]
@@ -201,7 +201,7 @@ hubs:
     chart:
       kind: lanes
       title: Who lifted the tonnes of 2025
-      note: Payload to orbit by launching country, without empty Starship test ships. In 2015 the whole world lifted 347 t.
+      note: By launching country, excluding empty Starship test ships. This independent recount totals 2,863 t, about 1% above the catalogue total used above.
       unit: t
       rows: [["United States", 2420], ["China", 318], ["Russia", 62], ["Europe", 16], ["All others", 47]]
       entry: launch-cadence
@@ -240,14 +240,14 @@ hubs:
     related: [uses, solar-grid, fission]
   - id: act
     title: Where you can act
-    claim: Every watt starts with somebody's hands.
-    question: What can you do, as a person or a company, that adds watts?
-    intro: One person does not add a terawatt. A person adds a skill, and a company adds capital or capacity, into a bottleneck that does. These guides and pages show the trades, jobs and companies that move the build rate.
+    claim: You can help build a more powerful world.
+    question: What could you do with an evening, a classroom or a whole career?
+    intro: "A school needs a roof survey. A clinic needs someone to plan repairs. A trainee needs a ride. Choose a task you can take on and find out who needs it done."
     pose: act
     place: The Gulf of Guinea at night. Most of the people still waiting for light live south of the Sahara
     scenes: [you, for]
-    reading: {value: "655 million", unit: people still have no electricity, note: "More than 560 million of them live in sub-Saharan Africa.", grade: checked, url: "https://www.irena.org/News/pressreleases/2026/Jun/655-million-people-living-without-electricity-underscore-need-to-deliver-universal-energy-access"}
-    chart: {kind: roles, title: "What do you bring?"}
+    reading: {value: "655 million", unit: people lacked electricity in 2024, note: "More than 560 million of them lived in sub-Saharan Africa.", grade: checked, url: "https://www.irena.org/News/pressreleases/2026/Jun/655-million-people-living-without-electricity-underscore-need-to-deliver-universal-energy-access"}
+    chart: {kind: roles, title: "Where would you like to start?"}
     groups:
       - [Guides, [actions-for-people, actions-for-companies, where-effort-counts]]
       - [Work and study, [energy-jobs, study-and-scholarships]]
@@ -269,6 +269,8 @@ hubs:
 
 entries:
   # ---- scale ----
+  - {slug: next-doubling, kind: guide, hub: scale, type: Guide, maturity: production, title: "The next doubling", dek: "A 3% challenge for civilization: what to build this decade and how to tell if we are on pace.", from: site, aliases: [acceleration, doubling time, energy abundance, 3% growth]}
+  - {slug: more-work-per-watt, kind: kb, hub: uses, type: Explainer, maturity: production, title: "More work per watt", dek: "What heat pumps and electric vehicles teach us about growing faster on a crowded grid.", from: site, aliases: [electrification, heat pumps, efficiency, electric cars, EVs, transport, energy services]}
   - slug: energy-baseline
     kind: kb
     hub: scale
@@ -370,7 +372,7 @@ entries:
     type: Deep dive
     maturity: production
     title: Factory and crew ceiling
-    dek: Forges can supply 30 large reactors a year. The limit is keeping one crew on the next identical unit.
+    dek: What the forges can make, what actually gets built and how crews learn from one project to the next.
     from: fission-factory-crew
     aliases: [forging, heavy forgings, crew, welders]
   - slug: series-financing
@@ -551,11 +553,11 @@ entries:
     type: Guide
     maturity: production
     title: Actions for people
-    dek: What you can do, by what you bring, a trade, plant operations, study, code or research.
+    dek: "Start without changing jobs or spending money. Find a task near you, a group to join or a route into paid work."
     from: where-to-point-actions
     sections_h2: ["Small scale — a person with time", "Lower-leverage than it looks", "Looks useful, adds little", "Non-nuclear actions", "How to choose for a specific person"]
     intro: true
-    aliases: [jobs, careers, trades]
+    aliases: [jobs, careers, trades, volunteering, renters, community solar, teaching, donations, mentoring, civic action, translation]
   - slug: actions-for-companies
     kind: guide
     hub: act

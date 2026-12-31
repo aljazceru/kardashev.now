@@ -65,7 +65,7 @@ source: IRENA, Renewable Power Generation Costs in 2025
 url: https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf
 ```
 
-The long fall has paused. [IRENA](https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf) puts the 2025 world average at $44 per MWh, against $408 in 2010. India was at $35, China $36, Brazil $37, Africa $52, Europe $59 and the United States $62. The panel itself is now a small part of the bill; [solar cells and records](entry:solar-cells) follows its price since 1975.
+The long fall has paused. [IRENA](https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf) puts the 2025 world average at $44 per MWh, against $408 in 2010. India was at $35, China $36, Brazil $37, Africa $52, Europe $59 and the United States $62. The $44 is pulled low by China and India, and none of these figures includes storage. Firm all-hours supply adds batteries: Ember puts panels plus batteries on demand at [about $76 per MWh](https://ember-energy.org/latest-insights/global-electricity-review-2026/global-electricity-insights) from 2025 auctions, and IRENA's 95%-firm range below starts at $54 in the sunniest places. The panel itself is now a small part of the bill; [solar cells and records](entry:solar-cells) follows its price since 1975.
 
 %% research: The detail behind it %%
 

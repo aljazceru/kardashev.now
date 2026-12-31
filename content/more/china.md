@@ -42,7 +42,7 @@ source: Statistical Review of World Energy 2026
 url: https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf
 ```
 
-Solar capacity went from 44 GW in 2015 to 1,202 GW in 2025, and wind from 131 GW to 641 GW, according to [IRENA figures printed in the Review](https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf). Those are nameplate figures, the most the equipment can give in perfect conditions. The solar fleet's actual average in 2025 was 134 GW, about an eighth of its nameplate. Derived.
+Solar capacity went from 44 GW in 2015 to 1,202 GW in 2025, and wind from 131 GW to 641 GW, according to [IRENA figures printed in the Review](https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf). Those are nameplate figures, the most the equipment can give in perfect conditions. The solar fleet delivered 134 GW on average in 2025, about a ninth of its year-end rating. Derived. Panels installed late in the year contributed only a few months of output.
 
 ## What is being built
 
@@ -62,7 +62,7 @@ Solar capacity went from 44 GW in 2015 to 1,202 GW in 2025, and wind from 131 GW
 
 The grid can no longer take everything the panels and turbines offer. Officially, 94.3% of wind power and 94.8% of solar power was used in 2025, the [first year in five below 95%](https://www.yicai.com/news/103043431.html). Tibet used only 64.9% of its solar, and Qinghai, Xinjiang and Gansu were also under 90%.
 
-The full loss may be larger. CREA and Global Energy Monitor estimate that [360 TWh, or 26.1% of possible wind and solar output](https://energyandcleanair.org/wp/wp-content/uploads/2026/08/CREA_GEM_China_Coal-power-review_H1-2026.pdf), went unused in the first half of 2026. That exceeds the whole growth in demand over the same months. The two figures differ because the official one counts only curtailment that operators report, while the estimate adds output that never appears in the reports.
+The full loss may be larger. CREA and Global Energy Monitor estimate that [360 TWh of wind and solar generation](https://energyandcleanair.org/wp/wp-content/uploads/2026/08/CREA_GEM_China_Coal-power-review_H1-2026.pdf) went unused in the first half of 2026. That exceeds the whole growth in demand over the same months. The periods differ, and the researchers also estimate unreported losses. Their combined curtailment rate rose from 19.7% in the first half of 2025 to 26.1% in the first half of 2026.
 
 New reactors also arrived later than planned. The previous five-year plan wanted 70 GW running by the end of 2025, and [about 62 GW was](https://world-nuclear.org/information-library/country-profiles/countries-a-f/china-nuclear-power).
 

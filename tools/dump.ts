@@ -2,7 +2,8 @@
 import fs from 'node:fs';
 import { loadSite } from './mixlib/wiki.ts';
 import { distill } from './mixlib/distill.ts';
-const out = process.env.KB_DUMP || '/tmp/knb/build-cache/dump';
+const out = process.env.KB_DUMP;
+if (!out) throw new Error('Set KB_DUMP. scripts/import_research.py does this.');
 const site = loadSite();
 fs.mkdirSync(out, { recursive: true });
 for (const d of site.docs) {

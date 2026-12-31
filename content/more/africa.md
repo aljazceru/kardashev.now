@@ -45,7 +45,7 @@ Solar is probably undercounted. Ember, a research group, estimates from Chinese 
 |---|---|---:|---|
 | Grand Ethiopian Renaissance Dam | Ethiopia | 5.15 GW | [Inaugurated 9 September 2025](https://www.powermag.com/gerd-how-ethiopias-blue-nile-vision-became-africas-largest-hydropower-plant/) |
 | Julius Nyerere dam | Tanzania | 2.1 GW | [Commissioned 22 August 2026](https://www.enerdata.net/publications/daily-energy-news/tanzania-commissions-21-gw-julius-nyerere-hydropower-plant.html) |
-| El Dabaa, four reactors | Egypt | 4.8 GW | [Under construction](https://www.world-nuclear-news.org/articles/reactor-components-completed-for-el-dabaa-1), first two meant for 2030 |
+| El Dabaa, four reactors | Egypt | 4.8 GW | [Under construction](https://www.world-nuclear-news.org/articles/reactor-components-completed-for-el-dabaa-1), first grid power targeted for early 2029 |
 | Obelisk solar and battery | Egypt | 1.1 GW | [First 561 MW running](https://www.enerdata.net/publications/daily-energy-news/scatec-starts-its-11-gw-solar-100-mw200-mwh-bess-project-egypt.html), the rest was due in summer 2026 |
 | Egypt to Saudi Arabia link | Egypt | 3.0 GW | [Trial operation](https://english.aawsat.com/business/5323768-saudi-egypt-electricity-interconnection-nears-operation) in late September 2026 |
 | Zambia to Tanzania link | Both | 0.5 GW | [First contracts awarded](https://www.enerdata.net/publications/daily-energy-news/zambias-500-mw-power-interconnector-tanzania-and-kenya-set-2029.html), planned for 2029 |
@@ -78,8 +78,8 @@ Solar is probably undercounted. Ember, a research group, estimates from Chinese 
 
 ## What comes next
 
-- **300 million connections by 2030.** That is Mission 300's goal. After the first 50 million, it needs [250 million more](https://www.worldbank.org/en/news/press-release/2026/06/16/under-mission-300-a-new-way-of-doing-business-connects-over-50-million-people-to-electricity-across-africa) in about four years. Derived.
-- **Egypt's first reactors.** The plan is for El Dabaa to make [9% of the country's electricity by 2030](https://www.world-nuclear-news.org/articles/reactor-components-completed-for-el-dabaa-1), which needs two units in service by then.
+- **Electricity for 300 million people by 2030.** That is Mission 300's goal. After the first 50 million, it needs [250 million more](https://www.worldbank.org/en/news/press-release/2026/06/16/under-mission-300-a-new-way-of-doing-business-connects-over-50-million-people-to-electricity-across-africa) in about four years. Derived.
+- **Egypt's first reactors.** In December 2026 Egypt’s electricity minister said the country was preparing to take [power from El Dabaa by early 2029](https://english.ahram.org.eg/NewsContentP/1/586416/Egypt/Egypt-prepares-to-integrate-ElDabaa-nuclear-power-.aspx). That is a target for first power, not for completing all four reactors. The plan is for the plant to make [9% of the country's electricity by 2030](https://www.world-nuclear-news.org/articles/reactor-components-completed-for-el-dabaa-1).
 - **Morocco past half.** Renewables were 46.1% of Morocco's power plants by capacity in 2025. The utility plans [more than 52% by 2030](https://en.le360.ma/economy/moroccos-onee-to-invest-mad-248-billion-in-energy-transition-and-water-security-by-2030_JD32NT6HEBHDJNQNU2BXRUQ5K4/), within a $25 billion programme that also covers water.
 - **Kenya's expansion.** The state producer KenGen wants to grow from about [1.5 GW to 5.5 GW](https://www.enerdata.net/publications/daily-energy-news/kengen-targets-55-gw-renewables-expanded-renewable-energy-plan-kenya.html), including 2 GW of nuclear power.
 

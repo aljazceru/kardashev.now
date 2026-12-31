@@ -55,7 +55,7 @@ Derived: with both national forecasts in place of the IEA's, the world total for
 | Oklo, Ohio | Meta, up to 1,200 MW, new | [Agreement; as early as 2030](https://about.fb.com/news/2026/01/meta-nuclear-energy-projects-power-american-ai-leadership/) |
 | ARC fusion plant, Virginia | Google, 200 MW of 400 | [Agreement; early 2030s](https://world-nuclear-news.org/articles/google-backs-fusion-power) |
 
-Every start date in the table is a company claim. Derived: about 4 GW of these contracts pays for reactors that already ran, and none of the rest delivers power yet. The first restart of a closed American reactor may be one without a technology company behind it. Palisades in Michigan, 805 MW, had all its fuel loaded and entered cold shutdown, the last state before testing, on 30 November 2026 ([World Nuclear News](https://world-nuclear-news.org/articles/palisades-enters-cold-shutdown-on-road-to-restart)). More on these designs is on [small modular reactors](entry:small-reactors), [advanced reactors](entry:advanced-reactors) and [fusion companies](entry:fusion-companies).
+Every start date in the table is a company claim. Derived: about 4 GW of these contracts pays for reactors that already ran, and none of the rest delivers power yet. One US restart project is moving ahead without a technology company behind it. Palisades in Michigan, 805 MW, had all its fuel loaded and entered cold shutdown, the last state before testing, on 30 November 2026 ([World Nuclear News](https://world-nuclear-news.org/articles/palisades-enters-cold-shutdown-on-road-to-restart)). More on these designs is on [small modular reactors](entry:small-reactors), [advanced reactors](entry:advanced-reactors) and [fusion companies](entry:fusion-companies).
 
 ## What the companies spend
 

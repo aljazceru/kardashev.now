@@ -7,7 +7,7 @@ Natural gas gave the world [150.70 EJ in 2025](https://assets.kpmg.com/content/d
 
 Gas heats homes and factory furnaces, feeds the [ammonia plants](entry:industry-and-materials) behind most fertiliser, and makes [7,042 TWh of electricity](https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf), 21.9% of the world's. Derived: that is 803 GW on average.
 
-Derived from the [Statistical Review](https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf): gas use grew by 25.8 EJ between 2015 and 2025, or 0.82 TW. That is a third of all the power the world added. Without gas the [K-score](entry:k-score) of 0.7279 would be 0.7154.
+Derived from the [Statistical Review](https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf): [gas supply](entry:where-2025-energy-came-from) rose from 124.9 to 150.7 EJ between 2015 and 2025. That gain of 25.8 EJ a year, or 0.82 TW, was a third of all the power the world added. Subtract all 150.7 EJ of gas from the 600.31 EJ total without replacing it and the [K-score](entry:k-score) falls from 0.7279 to 0.7154.
 
 | Country | Used 2025, EJ | Used 2015, EJ | Average 2025, TW | Gas power 2025, TWh |
 |---|---:|---:|---:|---:|

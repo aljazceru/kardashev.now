@@ -1,7 +1,7 @@
 ---
-updated: 2026-12-24
+updated: 2026-12-26
 ---
-A nuclear plant is limited less by its reactor than by the people and factories that can repeat it. The world's forges could supply [30 large reactors a year](https://iea.blob.core.windows.net/assets/b6a6fc8c-c62e-411d-a15c-bf211ccc06f3/ThePathtoaNewEraforNuclearEnergy.pdf). In 2025 work began on [twelve](https://www-pub.iaea.org/MTCD/Publications/PDF/RDS-2_46web.pdf), and in 2026 on about fourteen.
+A nuclear plant is limited less by its reactor than by the people and factories that can repeat it. The supply chains the IEA surveyed are [sufficient for 30 large reactors a year](https://iea.blob.core.windows.net/assets/b6a6fc8c-c62e-411d-a15c-bf211ccc06f3/ThePathtoaNewEraforNuclearEnergy.pdf). In 2025 work began on [twelve](https://www-pub.iaea.org/MTCD/Publications/PDF/RDS-2_46web.pdf), and in 2026 on about fourteen.
 
 The scarcer thing is a crew that has just finished one unit and can walk to an identical one. China has that. Almost nobody else does.
 
@@ -21,25 +21,25 @@ At the centre of a large reactor sits a thick steel vessel that has to last as l
 | Sheffield Forgemasters | United Kingdom | 300 | not given |
 | Larsen & Toubro | India | 300 | not given |
 
-Source: [World Nuclear Association](https://world-nuclear.org/information-library/nuclear-fuel-cycle/nuclear-power-reactors/heavy-manufacturing-of-power-plants). The yearly figures are what each company says it could do, not what it delivers.
+Source: [World Nuclear Association](https://world-nuclear.org/information-library/nuclear-fuel-cycle/nuclear-power-reactors/heavy-manufacturing-of-power-plants). The yearly figures are what each company says it could do, not what it delivers. Added together, China's plants could make about ten sets of pressure vessels and steam generators a year, and the association expects that to rise to twenty (the three Chinese company rows above sum to 16; the association's own total is ten) ([heavy manufacturing](https://world-nuclear.org/information-library/nuclear-power-reactors/other/heavy-manufacturing-of-power-plants)).
 
 Two owners are adding capacity because they expect more orders. Japan Steel Works said in July 2026 that it means to [double its output of nuclear parts by 2028](https://world-nuclear.org/information-library/nuclear-fuel-cycle/nuclear-power-reactors/heavy-manufacturing-of-power-plants). Doosan announced a [KRW 807 billion investment](https://world-nuclear.org/information-library/nuclear-fuel-cycle/nuclear-power-reactors/heavy-manufacturing-of-power-plants) (about $615 million) in December 2026, including a shop for the main parts of about 20 small reactors a year, to be finished by mid-2031. Both are plans.
 
 ## What repeating does to the clock
 
-The clearest evidence that a practised crew is worth years comes from average construction times. These are all reactors finished between 2016 and 2025.
+Can a practised crew save years? Compare the reactors connected between 2016 and 2025. Design, financing and long pauses also affect these averages, so the table alone cannot isolate the effect of practice.
 
 ```chart
 kind: lanes
 title: Years from first concrete to grid, reactors finished 2016 to 2025
 note: Average for each country. The number of reactors varies from one to 31.
 unit: years
-rows: [["Pakistan, 4 units", 5.6], ["China, 31 units", 6.4], ["Belarus, 2 units", 8.0], ["Emirates, 4 units", 8.3], ["South Korea, 4 units", 9.3], ["India, 4 units", 12.8], ["Russia, 8 units", 13.3], ["Finland, 1 unit", 16.6], ["France, 1 unit", 17.1], ["United States, 3 units", 21.1]]
+rows: [["Pakistan, 4 units", 5.6], ["China, 31 units", 6.4], ["Belarus, 2 units", 8.0], ["Emirates, 4 units", 8.3], ["South Korea, 4 units", 9.3], ["India, 4 units", 12.8], ["Russia, 8 units", 13.3], ["Finland, 1 unit", 16.6], ["France, 1 unit", 17.1], ["United States, 3 units", 21.1], ["Slovakia, 1 unit", 38.1]]
 source: World Nuclear Industry Status Report 2026, table 2
 url: http://www.worldnuclearreport.org/IMG/pdf/wnisr2026-table02.pdf
 ```
 
-The two quickest rows are the same industry. Pakistan's four units were built with Chinese designs and suppliers, so a crew's experience can travel. The slowest rows are single projects or restarts of old ones. One of the three American units was begun in the 1970s and took [42.8 years](http://www.worldnuclearreport.org/IMG/pdf/wnisr2026-table02.pdf), which pulls that average up.
+The two quickest rows are the same industry. Pakistan's four units were built with Chinese designs and suppliers, so a crew's experience can travel. The slowest rows are single projects or restarts of old ones. Slovakia's one unit, Mochovce 3, stood unfinished for decades and took [38.1 years](http://www.worldnuclearreport.org/IMG/pdf/wnisr2026-table02.pdf). One of the three American units was begun in the 1970s and took [42.8 years](http://www.worldnuclearreport.org/IMG/pdf/wnisr2026-table02.pdf), which pulls that average up.
 
 Repetition is no guarantee. The Hualong One design took 66 months at its first site in China and 61 months at Zhangzhou, but [other units of the same design took 72 and 84 months](https://www.worldnuclearreport.org/World-Nuclear-Industry-Status-Report-2026-HTML-version) in between.
 

@@ -1,9 +1,9 @@
 ---
 updated: 2026-12-24
 ---
-Nuclear power is a proven machine that has stopped growing. The world's reactors deliver about 308 GW around the clock, a little under a tenth of all electricity, and for ten years new ones have done little more than replace the ones that closed. Derived from [World Nuclear Association](https://world-nuclear.org/information-library/facts-and-figures/world-nuclear-power-reactors-and-uranium-requireme) output of 2,702 TWh in 2025.
+The world's reactors delivered about 308 GW of electricity on average in 2025, a little under a tenth of global generation. Over the preceding decade, new ones did little more than replace those that closed. [The pace picked up in 2026](entry:nuclear-by-country). Derived from [World Nuclear Association](https://world-nuclear.org/information-library/facts-and-figures/world-nuclear-power-reactors-and-uranium-requireme) output of 2,702 TWh in 2025.
 
-That may be starting to change. [Eight reactors](https://world-nuclear.org/information-library/facts-and-figures/world-nuclear-power-reactors-and-uranium-requireme) joined the grid between January and 24 December 2026, against three or four in all of 2025. Six of the eight are in China.
+[Eight reactors](https://world-nuclear.org/information-library/facts-and-figures/world-nuclear-power-reactors-and-uranium-requireme) joined the grid between January and 24 December 2026, against three or four in all of 2025. Six of the eight are in China.
 
 ## How a reactor makes watts
 

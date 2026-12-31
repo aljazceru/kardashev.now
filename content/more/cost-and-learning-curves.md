@@ -1,7 +1,7 @@
 ---
 updated: 2026-12-24
 ---
-A kilowatt of solar panels, installed and connected, cost $667 on average in 2025. In 2010 it cost $5,399. That is a fall of 88%. But a kilowatt on the label is only a peak. What counts for the climb is the cost of a kilowatt averaged over day and night, and there wind, hydro and well-built reactors are close rivals. The figures are from [IRENA's cost report for 2025](https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf), in dollars of 2025.
+A kilowatt of solar panels, installed and connected, cost $667 on average in 2025 (world average, skewed low by China and India; $1,180 in the United States). In 2010 it cost $5,399. That is a fall of 88%. But a kilowatt on the label is only a peak. What counts for the climb is the cost of a kilowatt averaged over day and night, and there wind, hydro and well-built reactors are close rivals. The figures are from [IRENA's cost report for 2025](https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_TEC_RPGC_in_2025_2026.pdf), in dollars of 2025.
 
 ## What a steady kilowatt costs
 

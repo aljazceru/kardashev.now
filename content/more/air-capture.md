@@ -47,7 +47,7 @@ Separating CO₂ from air has a physical minimum, set by how thinly it is spread
 | Adding limestone or lime to the sea | [about 5](https://royalsociety.org/-/media/policy/projects/greenhouse-gas-removal/royal-society-greenhouse-gas-removal-report-2018.pdf) | Mining, grinding, kiln heat |
 | Turning crushed rock into carbonate in a plant | [1.5 to 8.8](https://royalsociety.org/-/media/policy/projects/greenhouse-gas-removal/royal-society-greenhouse-gas-removal-report-2018.pdf) | Depends on the process |
 
-The capture figures are the International Energy Agency's from 2022 and describe designs. No metered figure from Climeworks or Occidental for a plant in service could be found. Derived: today's designs use 8 to 20 times the physical minimum, while the best [desalination](entry:desalination) plants use two to three times theirs. There is a lot of room to improve.
+The capture figures are the International Energy Agency's from 2022 and describe designs. No metered figure from Climeworks or Occidental for a plant in service could be found. Derived: today's designs use 8 to 20 times the physical minimum (11 to 20 times on the stricter 0.47 GJ floor), while large [desalination](entry:desalination) plants use two and a half to four times theirs. There is a lot of room to improve.
 
 ## What it costs
 
@@ -67,7 +67,7 @@ Trees do nearly all the removal that happens today: [2.2 billion tonnes a year](
 
 ## What a trillion tonnes takes
 
-The air holds [53% more CO₂ than in 1750](https://essd.copernicus.org/articles/18/3211/2026/essd-18-3211-2026.html). Derived: that is about 1,150 billion tonnes. The table shows the steady power needed to take out a trillion tonnes.
+The air holds [53% more CO₂ than in 1750](https://essd.copernicus.org/articles/18/3211/2026/essd-18-3211-2026.html). Derived: that is about 1,140 billion tonnes. The table shows the steady power needed to take out a trillion tonnes.
 
 | Energy per tonne | Over 50 years, TW | Over 100 years, TW |
 |---|---:|---:|

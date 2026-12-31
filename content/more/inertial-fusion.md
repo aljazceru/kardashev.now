@@ -44,7 +44,7 @@ An upgrade now under way will raise the laser from [2.2 to 2.6 MJ](https://www.e
 |---|---|---:|---|
 | NIF, United States | 192 laser beams | [2.2 MJ](https://lmf.llnl.gov/science/achieving-fusion-ignition) | Running since 2009 |
 | Laser Mégajoule, France | [176 beams](https://proceedings.jacow.org/icalepcs2023/papers/tupdp010.pdf) | 1.4 MJ design | Running since 2014 while beams are added |
-| Shenguang-III, China | [48 beams](https://www.cambridge.org/core/journals/high-power-laser-science-and-engineering/article/laser-performance-of-the-sgiii-laser-facility/4E9D5D0025FEF84F60793737E44E9CFE) | 0.18 MJ | Full energy since 2015 |
+| Shenguang-III, China | [48 beams](https://www.cambridge.org/core/journals/high-power-laser-science-and-engineering/article/laser-performance-of-the-sgiii-laser-facility/4E9D5D0025FEF84F60793737E44E9CFE) | 0.18 MJ | Full-energy results published in 2016 |
 | Shenguang-IV, China | [Laser at Mianyang](https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-11/Strate%CC%81gie%20nationale%20franc%CC%A7aise%20pour%20l%E2%80%99e%CC%81nergie%20de%20fusion%20VF.pdf) | Not published | Being built, about 50 percent larger than NIF |
 | OMEGA, United States | [60 beams, direct drive](https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2026-11/Strate%CC%81gie%20nationale%20franc%CC%A7aise%20pour%20l%E2%80%99e%CC%81nergie%20de%20fusion%20VF.pdf) | 0.03 MJ | Running; too small to ignite |
 | Z machine, United States | [Pulse of 26 million amperes](https://world-nuclear.org/information-library/current-and-future-generation/nuclear-fusion-power) or more | Not a laser | Running, [about one shot a day](https://science.osti.gov/-/media/fes/pdf/workshop-reports/2023/IFE-Basic-Research-Needs-Final-Report.pdf) |

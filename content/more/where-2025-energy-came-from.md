@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 The world used 600 EJ of energy in 2025, about 8 EJ more than the year before. For the first time outside a recession the largest part of the increase came from renewable sources, and most of that was solar. Every other source grew too. Oil, gas and coal still supplied 86% of the total, according to the [Statistical Review of World Energy](https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf).
 

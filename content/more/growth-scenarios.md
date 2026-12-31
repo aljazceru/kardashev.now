@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 Type I is 526 times the power the world uses today, a little over nine doublings. At 1.4% a year each doubling takes 50 years and the whole climb takes 451. Growth is the only lever large enough to change that date: at 3% it is 212 years, at 5% it is 128. Derived from the [Energy Institute's figure for 2025](https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf).
 
@@ -13,7 +13,7 @@ These rates are within human experience. The whole world grew 4.5% a year from 1
 | 2.3% | 34 TW, K 0.753 | 105 TW, K 0.802 | 2300 | The world, 1965 to 2025 |
 | 3% | 40 TW, K 0.760 | 175 TW, K 0.824 | 2237 | World electricity in 2025 |
 | 4.5% | 57 TW, K 0.776 | 516 TW, K 0.871 | 2167 | The world, 1965 to 1975 |
-| 7% | 103 TW, K 0.801 | 3,041 TW, K 0.948 | 2118 | South Korea, 1965 to 2025 |
+| 7% | 103 TW, K 0.801 | 3,041 TW, K 0.948 | 2118 | South Korea averaged 6.7%, 1965 to 2025 |
 | 10% | 206 TW, K 0.831 | past Type I | 2091 | South Korea, 1965 to 1995, ran at 11% |
 
 Derived from [the Energy Institute](https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf) and [Our World in Data](https://ourworldindata.org/grapher/primary-energy-cons). These are arithmetic on a constant rate, and none is a forecast.
@@ -54,11 +54,11 @@ China is the clearest case of speed at size. From 2000 to 2010 its supply grew 9
 
 ## Where the ground runs out
 
-Fast growth meets a physical limit well before Type I. Around 500 terawatts, K 0.87, the heat given off by all that power would add about one watt to every square metre of the Earth. At 3% a year the world would be there in 111 years, at 5% in 67. Derived. After that the climb has to continue in space, and [how much power the Earth can hold](entry:limits-of-earth) explains why.
+At 510 terawatts, K 0.87, dissipating that much **additional** heat on Earth would add one watt per square metre. Growth of 3% a year reaches that power in about 111 years, 5% in 67. Derived. This is a marker, not a hard limit. Sunlight that would already have warmed the ground counts differently, and work done in space can shed its heat there. See [how much power the Earth can hold](entry:limits-of-earth).
 
 ## What would have to be true
 
-- **For 3% a year**, the world has to add about 0.57 terawatts of average power in the first year and more each year after. All the solar panels installed in 2025, 647 gigawatts [by Ember's count](https://ember-energy.org/latest-insights/global-electricity-review-2026/2025-in-review), would give roughly 0.1 terawatts of that over a full year. So the first year of a 3% path is five to six times 2025's solar build, or an equal amount from other sources, on top of what replaces old plants. Derived.
+- **For 3% a year**, the world needs a net supply increase of about 0.57 terawatts in the first year. For scale, 647 GW of new panels [by Ember's count](https://ember-energy.org/latest-insights/global-electricity-review-2026/2025-in-review) at an illustrative 16% capacity factor would produce about 0.10 TW of electricity over a full year. How much that adds to supply depends on what it replaces. Derived. [The next doubling](entry:next-doubling) gives checkpoints for this decade.
 - **For 7% a year**, the first year takes 1.33 terawatts. That is more than all of India uses. Derived.
 - **For the 50-year path**, growth of 13.3% has to hold for five decades. South Korea averaged that for 14 years and Vietnam for 12, each from a very low start. Over twenty years the best large economy is [South Korea at 11.3%](https://ourworldindata.org/grapher/primary-energy-cons). Derived.
 

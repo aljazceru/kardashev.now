@@ -1,7 +1,7 @@
 ---
 updated: 2026-12-24
 ---
-Measured by deaths for each unit of energy, nuclear power sits with wind and solar at the safe end. Our World in Data counts 0.03 deaths per terawatt-hour for nuclear, including Chernobyl and Fukushima, against 24.6 for coal and 2.8 for gas ([Our World in Data](https://ourworldindata.org/grapher/death-rates-from-energy-production-per-twh)). Scientists disagree about how many people Chernobyl will have killed. The highest estimates raise the nuclear figure about twentyfold, and it still stays below gas.
+Measured by deaths for each unit of energy, nuclear power sits with wind and solar at the safe end. Our World in Data counts 0.03 deaths per terawatt-hour for nuclear, including Chernobyl and Fukushima, against 24.6 for coal (a 2007 study of European plants) and 2.8 for gas ([Our World in Data](https://ourworldindata.org/grapher/death-rates-from-energy-production-per-twh)). Scientists disagree about how many people Chernobyl will have killed. The highest estimates raise the nuclear figure about twentyfold, and it still stays below gas.
 
 The waste is dangerous for a very long time, and there is little of it. All the fuel that power reactors have ever discharged comes to about 448,000 tonnes ([World Nuclear Association](https://world-nuclear.org/information-library/nuclear-fuel-cycle/nuclear-waste/radioactive-waste-management)). In October 2026 Finland licensed the first deep repository built to take it.
 

@@ -60,16 +60,14 @@ D = json.loads((ROOT / "data.json").read_text())
 H = D["headline"]
 EMAP = yaml.safe_load((ROOT / "content" / "entry-map.yml").read_text())
 UPDATED = fmt_date(D["built"])
-FAST = 7  # percent a year: the rate the story argues for
-
-P0, Y0, T1, K0 = H["tw"] * 1e12, int(H["year"]), H["type1_w"], H["k"]
-NOW = int(D["built"][:4])
+FAST = 3  # proposed annual growth, not a forecast
+P0, Y0, T1, K0 = D["kscore"][-1]["tw"] * 1e12, int(H["year"]), H["type1_w"], H["k"]
 LIGHTS = math.ceil(T1 / P0)
 
 
 def year_of(watts, rate):
-    """The year in which growth at this rate reaches this power; this year if it needs less than that."""
-    return max(NOW, round(Y0 + math.log(watts / P0) / math.log(1 + rate / 100)))
+    """Approximate crossing year, starting with the first year after the measured baseline."""
+    return Y0 + max(1, round(math.log(watts / P0) / math.log1p(rate / 100)))
 
 
 # ---------- research page -> public entry ----------
@@ -89,8 +87,8 @@ def entry_path(slug):
 
 # ---------- evidence ----------
 GRADE = {
-    "checked": (4, "Verified", "Checked against the primary source."),
-    "derived": (4, "Derived", "Arithmetic on verified figures, shown with its formula."),
+    "checked": (4, "Checked", "Compared with the cited source."),
+    "derived": (4, "Derived", "Calculated from stated figures or assumptions."),
     "extract": (3, "Extract", "Quoted from the primary source."),
     "scan": (2, "Noted", "Reported by the source."),
     "claim": (1, "Company claim", "What a company says about itself."),
@@ -183,7 +181,7 @@ def race(every=False):
 <div class="race-foot"><p class="fine">{esc(caveat)}</p>{meta(b)}</div></div>"""
 
 
-def rate_slider(result=""):
+def rate_slider():
     """How fast world power grows. The years, the lights, the chart, the planet and the scale line follow it."""
     lo, hi = 0.5, 12
     marks = "".join(
@@ -192,37 +190,30 @@ def rate_slider(result=""):
     slow = H["growth"]
     return f"""<div class="rate"><div class="rate-row"><label for="rate">Set the growth of world power</label><output id="rateOut" for="rate">{slow}% a year</output></div>
 <input id="rate" type="range" min="{lo}" max="{hi}" step="0.1" value="{slow}" style="--v:{(slow - lo) / (hi - lo):.4f}">
-<div class="ticks" role="group" aria-label="Preset growth rates">{marks}</div>{result}</div>"""
+<div class="ticks" role="group" aria-label="Preset growth rates">{marks}</div>
+<p class="say m" id="doubling">Double in about {year_of(2 * P0, slow) - Y0} years.</p>
+<p class="fine" id="addition">Year one: +{P0 * (slow / 100) / 1e9:,.0f} GW of average supply.</p></div>"""
 
 
 def trajectory():
     """The slider with the year of Type I and the way there."""
     slow = H["growth"]
-    return f"""<div class="clock"><p class="pre" id="pre">At today's {slow}% a year, Type I arrives in</p>
+    return f"""<div class="clock"><p class="pre" id="pre">At {slow}% a year, Type I would be around</p>
 <p class="year" id="yr">{year_of(T1, slow)}</p>
 <svg class="traj" id="traj" role="img" aria-label="Kardashev score over the next 500 years at different growth rates"></svg>{rate_slider()}</div>"""
 
 
 def ladder_of_power():
-    """What the power is for: each step with the watts it needs. A step keeps the ones before it running."""
-    out, tw = [], H["tw"]
+    """Separate comparisons: services overlap, and Type I is an absolute target."""
     for s in D["steps"]:
-        tw += s.get("adds", 0)
-        out.append((s, T1 if s.get("type1") else tw * 1e12))
-    return out
+        yield s, T1 if s.get("type1") else P0 + s["adds"] * 1e12
 
 
 def steps():
     slow = H["growth"]
-    rows = "".join(f"""<li class="step" data-w="{watts:.4e}"><h3>{esc(s["name"])}</h3><p>{esc(s["line"])}<small>{f'+{s["adds"]:.2g} TW' if s.get("adds") else f"{T1 / 1e12:,.0f} TW in all"}</small></p>
+    rows = "".join(f"""<li class="step" data-w="{watts:.0f}"><h3>{esc(s["name"])}</h3><p>{esc(s["line"])}<small>{f'+{s["adds"]} TW' if s.get("adds") else f"{T1 / 1e12:,.0f} TW in all"}</small></p>
 <b class="when">{year_of(watts, slow)}</b></li>""" for s, watts in ladder_of_power())
     return f'<ol class="steps">{rows}</ol>'
-
-
-def child():
-    """The same arithmetic, told as a life."""
-    plenty = next(watts for s, watts in ladder_of_power() if s["name"] == "Plenty")
-    return f'<p class="say m" id="child" data-w="{plenty:.4e}">At this pace, a child born today is {year_of(plenty, H["growth"]) - NOW} when everyone has plenty.</p>'
 
 
 def tour():
@@ -250,6 +241,16 @@ def lights():
 
 
 ICON = {
+    "today": '<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
+    "home": '<path d="M2 11 12 3l10 8M5 9v12h5v-7h4v7h5V9"/>',
+    "organize": '<circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M16 5a3 3 0 0 1 0 6m1 3a6 6 0 0 1 5 6"/>',
+    "teach": '<path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1zM12 6v14"/>',
+    "create": '<path d="m4 15 12-12 5 5L9 20l-6 1zM13 6l5 5M4 15l5 5"/>',
+    "civic": '<path d="M2 9 12 3l10 6zM6 12v6m6-6v6m6-6v6M3 21h18"/>',
+    "work": '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 12q9 4 18 0M12 13v3"/>',
+    "give": '<path d="M12 21 4 13C-2 6 7 0 12 7c5-7 14-1 8 6z"/>',
+    "access": '<path d="M4 21V4h16v17M2 21h20M9 21v-5h6v5M12 7v6m-3-3h6"/>',
+    "frontier": '<circle cx="12" cy="12" r="7"/><path d="M5 12C-5 24 26 11 22 6q-1-1-5 0M19 2v3m-1.5-1.5h3"/>',
     "hands": '<path d="M3.5 17.5h17M5.5 17.5v-1.5a6.5 6.5 0 0 1 13 0v1.5M10 10V5.8h4V10M3.5 17.5c0 1.4 1 2.2 2.4 2.2h12.2c1.4 0 2.4-.8 2.4-2.2"/>',
     "operate": '<circle cx="12" cy="12" r="1.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)"/>',
     "study": '<path d="M9 3h6M10 3v6.2L4.6 18.8A1.5 1.5 0 0 0 5.9 21h12.2a1.5 1.5 0 0 0 1.3-2.2L14 9.2V3M7 15h10"/>',
@@ -260,25 +261,25 @@ ICON = {
 
 
 def roles():
-    """What a person can bring, and the doors that are open for it, by country."""
-    labels = dict((a["who"], a["label"]) for a in D["actions"])
-    tabs = "".join(
-        f'<button type="button" role="tab" id="tab-{k}" aria-controls="role-{k}" aria-selected="{str(i == 0).lower()}"{"" if i == 0 else " tabindex=-1"}>'
-        f'<svg viewBox="0 0 24 24" aria-hidden="true">{ICON[k]}</svg>{esc(l)}</button>' for i, (k, l) in enumerate(labels.items()))
-    panels = ""
-    for k, l in labels.items():
-        briefs = ""
-        for a in (x for x in D["actions"] if x["who"] == k):
-            more = link(a["entry"]) if a["entry"] else f'<a class="in" href="{u("whats-new/#questions")}">See the open questions</a>'
-            doors = "".join(f"<li><span>{esc(where)}</span>{ext(href, what)}</li>" for where, what, href in a["doors"])
-            briefs += f"""<article class="brief"><h3>{esc(a["title"])}</h3><p>{esc(a["body"])}</p>
-{f'<ul class="doors">{doors}</ul>' if doors else ""}<p class="to">{more}{"".join(ext(href, name) for name, href in a.get("sources", []))}</p></article>"""
-        panels += f'<div class="role" role="tabpanel" id="role-{k}" aria-labelledby="tab-{k}"><p class="role-h">{esc(l)}</p>{briefs}</div>'
-    return f'<div class="roles" data-roles><div class="role-tabs" role="tablist" aria-label="What you bring">{tabs}</div><div class="role-panels">{panels}</div></div>'
+    """One choice per action, with links to practical resources or site entries."""
+    tabs, panels = [], []
+    for i, a in enumerate(D["actions"]):
+        k, label = a["who"], esc(a["label"])
+        tabs.append(f'<button type="button" role="tab" id="tab-{k}" aria-controls="role-{k}" aria-selected="{str(i == 0).lower()}"{"" if i == 0 else " tabindex=-1"}>'
+                    f'<svg viewBox="0 0 24 24" aria-hidden="true">{ICON[k]}</svg>{label}</button>')
+        doors = []
+        for where, what, href in a["doors"]:
+            target = link(href.removeprefix("entry:"), what) if href.startswith("entry:") else ext(href, what)
+            doors.append(f"<li><span>{esc(where)}</span>{target}</li>")
+        more = link(a["entry"]) if a["entry"] else f'<a class="in" href="{u("whats-new/#questions")}">See the open questions</a>'
+        panels.append(f"""<div class="role" role="tabpanel" id="role-{k}" aria-labelledby="tab-{k}">
+<p class="role-h">{label}</p><h3>{esc(a["title"])}</h3><p>{esc(a["body"])}</p>
+<ul class="doors">{"".join(doors)}</ul><p class="to">{more}{"".join(ext(href, name) for name, href in a.get("sources", []))}</p></div>""")
+    return f'<div class="roles" data-roles><div class="role-tabs" role="tablist" aria-label="Ways to help">{"".join(tabs)}</div><div class="role-panels">{"".join(panels)}</div></div>'
 
 
-def avoid():
-    return '<div class="avoid"><h3>Looks useful, adds little</h3><ul>' + "".join(f"<li>{esc(a)}</li>" for a in D["avoid"]) + "</ul></div>"
+def project_questions():
+    return '<div class="project-questions"><h3>Before you join a project, ask</h3><ul>' + "".join(f"<li>{esc(a)}</li>" for a in D["project_questions"]) + "</ul></div>"
 
 
 # ---------- the shell ----------
@@ -295,7 +296,7 @@ def canvas(pose, still):
 
 def page(title, body, current=None, description="", cls="", *, path="", kind="website", jsonld=None, modified="", robots=""):
     nav = "".join(f'<a href="{u(p)}"{" aria-current=page" if current == p else ""}>{esc(n)}</a>' for n, p in NAV)
-    climb = json.dumps({"tw": H["tw"], "k": K0, "growth": H["growth"], "year": Y0, "now": NOW, "type1": T1, "fast": FAST, "low": K_LOW})
+    climb = json.dumps({"tw": P0 / 1e12, "k": K0, "growth": H["growth"], "year": Y0, "type1": T1, "fast": FAST, "low": K_LOW})
     legend = "".join(f"<li>{signal(g)}<span>{tip}</span></li>" for g, (_, _, tip) in GRADE.items())
     here = f"{(K0 - K_LOW) / (1 - K_LOW):.4f}"
     full = title if title.startswith("Kardashev") else f"{title} · Kardashev"
@@ -339,7 +340,7 @@ def page(title, body, current=None, description="", cls="", *, path="", kind="we
 <button type="button" class="find" data-search aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true">{ICON["research"]}</svg><span>Search</span><kbd>/</kbd></button>
 <div class="kline" id="kline" style="--k:{here}"><i></i><span class="k-mark"><b id="hudW">{H["tw"]} TW</b> <span id="hudK">K {K0}</span></span><span class="k-end">Type I</span></div></header>
 {body}
-<footer class="site"><div class="foot"><div><p class="foot-h">Every figure links to its primary source and shows how far it has been checked.</p>
+<footer class="site"><div class="foot"><div><p class="foot-h">How to read the evidence labels on the climb:</p>
 <ul class="legend">{legend}</ul></div>
 <div><nav aria-label="Reference"><a href="{u("data/k-score/")}">K-score tracker</a><a href="{u("data/measure/")}">How we measure</a><a href="{u("glossary/")}">Glossary</a><a href="{u("sources/")}">Sources</a><a href="{u("about/")}">About</a></nav>
 <p>Figures updated {UPDATED}. Earth at night: NASA Black Marble 2016 and Blue Marble.</p></div></div></footer>

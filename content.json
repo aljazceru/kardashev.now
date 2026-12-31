@@ -1,5 +1,5 @@
 {
-  "_note": "Hand-curated content of the opening story and the topic pages. Every item carries its sources and an evidence grade: checked (re-read primary source), extract (deep-dive extract, quote in raw/deep), scan (reported by the source, not re-read), claim (company claim), derived (arithmetic on checked numbers). Run build.py after editing; it merges this file with what it reads from the research wiki into data.json. steps: what the power is for, in order; adds is the extra power in terawatts and the arithmetic is on the page How we measure. places: one lap of the Earth, eastward; at is latitude and longitude. brakes: a decision that held the climb back, and what became of it.",
+  "_note": "Hand-curated content of the opening story and the topic pages. Every item carries its sources and an evidence grade: checked (re-read primary source), extract (deep-dive extract, quote in raw/deep), scan (reported by the source, not re-read), claim (company claim), derived (arithmetic on checked numbers). Run build.py after editing; it merges this file with what it reads from the research wiki into data.json. steps: what the power is for, in order; adds is an independent comparison in terawatts above the baseline; see How we measure. places: one lap of the Earth, eastward; at is latitude and longitude. brakes: a decision that held the climb back, and what became of it.",
   "headline": {
     "tw": 19.02,
     "k": 0.7279,
@@ -13,58 +13,54 @@
     "source": "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf",
     "page": "wiki/pages/k-score.md"
   },
-  "history": {
-    "fire": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0347480",
-    "since_1800": "https://ourworldindata.org/grapher/global-primary-energy-by-source"
-  },
   "rates": [
     {
       "rate": 1.4,
       "years": 451,
       "doubling": 50,
-      "label": "Today"
+      "label": "2015–25"
     },
     {
       "rate": 3,
       "years": 212,
       "doubling": 23,
-      "label": "Electricity"
+      "label": "Our goal"
     },
     {
       "rate": 5,
       "years": 128,
       "doubling": 14,
-      "label": "India"
+      "label": "Fast"
     },
     {
       "rate": 7,
       "years": 93,
       "doubling": 10,
-      "label": "South Korea"
+      "label": "Faster"
     },
     {
       "rate": 10,
       "years": 66,
       "doubling": 7,
-      "label": "Its best 30 years"
+      "label": "Stretch"
     }
   ],
   "pace": {
-    "text": "It has been done. From 1965 to 2025 India averaged 5% a year, and South Korea 6.7%.",
+    "text": "The world has grown faster before. Energy supply grew 4.5% a year from 1965 to 1975. This time, let’s do it with solar, fission and storage.",
     "grade": "derived",
     "sources": [
       [
         "Our World in Data",
-        "https://ourworldindata.org/grapher/primary-energy-cons?tab=line&country=KOR~IND~VNM~IDN~CHN"
+        "https://ourworldindata.org/grapher/primary-energy-cons?country=~OWID_WRL"
       ]
     ]
   },
   "steps": [
     {
       "name": "Light",
-      "line": "For the 655 million people who still have no electricity.",
+      "line": "A modern electricity minimum for 655 million people.",
       "adds": 0.075,
-      "how": "655 million people had no electricity in 2024. Each gets 1,000 kWh a year, the level proposed as a modern minimum.",
+      "how": "655 million people lacked electricity in 2024. At 1,000 kWh each per year, including schools and workplaces, that is 655 TWh a year before grid losses.",
       "sources": [
         [
           "IRENA",
@@ -78,9 +74,9 @@
     },
     {
       "name": "Home",
-      "line": "Clean cooking for two billion people, cooling for nearly four.",
+      "line": "Electric cooking for two billion people and cooling for nearly four billion.",
       "adds": 0.128,
-      "how": "1,991 million people cooked over smoke in 2024. Kenyan families who cooked everything on electricity used 0.46 kWh a person a day, which makes 335 TWh a year for all of them. Researchers at IIASA put the electricity that would keep 3.7 billion people in warm countries at 26 °C at 786 TWh a year.",
+      "how": "For 1.99 billion people without clean cooking in 2024, a Kenyan study’s 0.46 kWh per person per day scales to about 335 TWh a year. IIASA estimated another 786 TWh for cooling at a 26 °C set point. These uses overlap with the electricity allowance above.",
       "sources": [
         [
           "SEforALL, from Tracking SDG7 2026",
@@ -98,7 +94,7 @@
     },
     {
       "name": "Water",
-      "line": "All the fresh water we use, made from the sea.",
+      "line": "Desalinate as much fresh water as the world withdraws each year.",
       "adds": 1.37,
       "how": "Humanity draws just under 4,000 cubic kilometres of fresh water a year. Large plants make it from seawater for 2.5 to 4 kWh a cubic metre; 3 is used here. Pumping it inland is not counted.",
       "sources": [
@@ -114,9 +110,9 @@
     },
     {
       "name": "Air",
-      "line": "A trillion tonnes of CO₂ taken back out of the sky, in fifty years.",
+      "line": "Run machines to capture a trillion tonnes of CO₂ over 50 years.",
       "adds": 5.07,
-      "how": "Catching a tonne from the air takes 5.5 to 9.5 GJ; 8 is used here. Most of that energy is heat. The air holds 53% more CO₂ than in 1750, which is a little over a trillion tonnes.",
+      "how": "20 billion tonnes of gross capture a year at 8 GJ per tonne (IEA range: 5.5 to 9.5) takes 160 EJ a year, mostly heat. Net removal depends on the energy source and permanent storage. This is not a prediction of atmospheric CO₂.",
       "sources": [
         [
           "IEA, Direct Air Capture",
@@ -130,9 +126,9 @@
     },
     {
       "name": "Plenty",
-      "line": "Everyone alive has the power a South Korean has today.",
+      "line": "Match South Korea’s 2025 energy supply per person worldwide.",
       "adds": 46.5,
-      "how": "A person in South Korea uses 69,745 kWh a year, all energy counted; the world average is 20,258. 8.23 billion people at the Korean level is 65.5 TW, against 19.02 TW now.",
+      "how": "South Korea averaged 7.96 kW per person, including industry. At a fixed 8.23 billion people that is 65.5 TW worldwide, against 19.02 TW in 2025. An average does not guarantee equal access.",
       "sources": [
         [
           "Our World in Data",
@@ -142,9 +138,9 @@
     },
     {
       "name": "Stars",
-      "line": "Type I: a ship to the next star every 13 hours.",
+      "line": "At Type I, 13 hours of energy matches a starship’s motion.",
       "type1": true,
-      "how": "If all of it went to ships of a thousand tonnes. A thousand tonnes at a tenth of the speed of light carry 4.5 × 10^20 J. At 10^16 W that takes 12.6 hours, with no losses counted and nothing kept for slowing down. The nearest star, 4.2 light years off, is then 42 years away. Pushed by a laser on a sail, the same ship would take 5.5 days of that power.",
+      "how": "At a tenth of light speed, a thousand-tonne ship carries 4.53 × 10^20 J of kinetic energy. At 10^16 W that takes 12.6 hours, ignoring propulsion losses and braking. Cruising to Proxima Centauri would take about 42 years.",
       "sources": [
         [
           "NASA",
@@ -235,8 +231,8 @@
         74.3
       ],
       "big": "27 GW",
-      "unit": "of solar in two years, put up by families, farms and shops.",
-      "body": "That is as much as all the country's working coal, gas and oil plants together.",
+      "unit": "of distributed solar in two years, by Ember’s estimate.",
+      "body": "That matches the rated capacity of Pakistan’s operating coal, gas and oil plants combined. Output varies with the sun.",
       "grade": "checked",
       "sources": [
         [
@@ -272,7 +268,7 @@
       ],
       "big": "3,293 km",
       "unit": "on one power line, from the deserts of Xinjiang to the east.",
-      "body": "It carries up to 12 gigawatts at 1.1 million volts. The trip takes about a hundredth of a second.",
+      "body": "At up to 12 gigawatts, the line connects generators in Xinjiang to customers in Anhui. Each pole runs at 1.1 million volts relative to ground.",
       "grade": "scan",
       "sources": [
         [
@@ -341,8 +337,8 @@
         -69.0
       ],
       "big": "1 in 5",
-      "unit": "kilowatt-hours at eight in the evening come out of batteries.",
-      "body": "They fill while the desert sun shines and empty after dark. In the year to October 2026 the country went from 1.4 to 3.9 gigawatts of them.",
+      "unit": "roughly the share of demand met by batteries at 8 pm, September to November 2026.",
+      "body": "They charge while the desert sun shines and send power back as daylight fades.",
       "grade": "scan",
       "sources": [
         [
@@ -363,8 +359,8 @@
         5.76
       ],
       "big": "38:42",
-      "unit": "minutes with a plasma hotter than the heart of the Sun.",
-      "body": "On 10 December 2026, with a record amount of heat put in. Next door, 33 countries are building ITER together.",
+      "unit": "minutes and seconds of plasma in the WEST tokamak.",
+      "body": "On 10 December 2026 its core reached about 40 million °C. The experiment tested endurance, not electricity production.",
       "grade": "checked",
       "sources": [
         [
@@ -400,7 +396,7 @@
   "buildtimes": {
     "unit": "years",
     "grade": "checked",
-    "url": "http://www.worldnuclearreport.org/IMG/pdf/wnisr2026-table02.pdf",
+    "url": "https://www.worldnuclearreport.org/IMG/pdf/wnisr2026-table02.pdf",
     "page": "wiki/pages/deep-dive-2026-12-03.md",
     "note": "Mean years from first concrete to grid connection, reactors completed 2016 to 2025. Units completed in brackets. One of the three US units took 42.8 years, so the US mean is not a forecast for a new build. Russia, Belarus, Finland and Slovakia also finished reactors; the topic page has every country.",
     "note_all": "Years in which work was suspended count too: the Slovak unit took 38.1 years, one Russian unit 35.1 and one US unit 42.8.",
@@ -470,7 +466,7 @@
     ]
   },
   "batches": {
-    "text": "China approves eight to eleven reactors at a time, most of them one design, so crews can move from one to the next.",
+    "text": "A crew that finishes one reactor can take what it learned straight to the next. China orders several units at a time.",
     "grade": "checked",
     "sources": [
       [
@@ -519,7 +515,7 @@
     {
       "who": "Britain",
       "was": "Over 700 GW of projects sat in one grid queue.",
-      "now": "300 GW of dead ones are out. Half must restart.",
+      "now": "Ready projects gained priority. Britain is revising the second round of offers.",
       "grade": "checked",
       "sources": [
         [
@@ -564,9 +560,9 @@
   "gates": [
     {
       "rank": 1,
-      "when": "Waiting now",
-      "title": "Order the same reactor, again and again",
-      "body": "The world can forge 30 large reactors a year. In 2026 it connected eight, six of them in China. What is missing outside China and Russia is one order for many of the same design, so a trained crew goes straight to the next. France has now decided on six.",
+      "when": "Build in series",
+      "title": "Keep the crew together",
+      "body": "Give the team finishing one reactor a second one to build. France’s EDF has approved investment in six units of one design. Watch the time from first concrete to first power.",
       "page": "wiki/pages/critical-path.md",
       "sources": [
         [
@@ -577,23 +573,119 @@
     },
     {
       "rank": 2,
-      "when": "Moving now",
+      "when": "Connect sooner",
       "title": "Carry the sun into the night",
-      "body": "Solar adds more electricity than anything else we build. It lifts the total where batteries hold the midday sun for the evening and long lines carry it to people who need it, instead of panels being switched off.",
+      "body": "Build lines alongside solar and wind farms. Charge batteries when panels would otherwise switch off. Measure the extra electricity that reaches homes and factories after sunset.",
       "page": "wiki/pages/critical-path.md"
     },
     {
       "rank": 3,
-      "when": "After 2040",
-      "title": "Start the long ones today",
-      "body": "Fusion, power stations in orbit and materials from space do not move this year's total. They decide how fast we climb after 2040. The work is in magnets, breeding blankets and the price of a kilogram in orbit.",
+      "when": "Experiment now",
+      "title": "Take industry beyond Earth",
+      "body": "Satellites already run on sunlight. Can we build factories that use it in orbit and shed heat there? On Earth, the prize for fusion is a plant that powers itself and exports electricity.",
       "page": "wiki/pages/synthesis.md"
     }
   ],
   "actions": [
     {
+      "who": "today",
+      "label": "Start today",
+      "title": "Give a project your next free hour",
+      "body": "No degree, budget or career change needed. Pick one task you can finish today. Leave something the next person can use: a map correction, a date with a source, or an introduction.",
+      "entry": "actions-for-people",
+      "doors": [
+        ["10 minutes", "Find a European energy group and ask what needs doing", "https://www.rescoop.eu/network/map"],
+        ["30 minutes", "Look up a planned power plant and check its status", "https://globalenergymonitor.org/projects/global-integrated-power-tracker"],
+        ["An evening", "Map your first power line with the beginner tutorial", "https://mapyourgrid.org/starter-kit/"]
+      ]
+    },
+    {
+      "who": "home",
+      "label": "At home",
+      "title": "Put your next electricity bill to work",
+      "body": "Renting? Ask your utility whether you can subscribe to a shared solar project. Check the total price, cancellation terms and what happens if you move. If you own a roof, ask installers for annual output estimates alongside their quotes.",
+      "entry": "more-work-per-watt",
+      "doors": [
+        ["Renters", "See how shared solar works in the US", "https://www.energy.gov/communitysolar"],
+        ["Roof space", "Check the solar resource where you live", "https://globalsolaratlas.info/"],
+        ["Meter data", "Track the performance of solar, heating or storage", "https://openenergymonitor.org/"]
+      ]
+    },
+    {
+      "who": "organize",
+      "label": "Organize",
+      "title": "Turn a shared roof into a shared project",
+      "body": "Ask a library, sports club or housing association who controls its roof. Offer to bring the building manager, a local energy group and an installer to the same meeting. Leave with a name and date for the first site assessment.",
+      "entry": "solar-plus-storage",
+      "doors": [
+        ["Europe", "Find an energy cooperative by country", "https://www.rescoop.eu/network/map"],
+        ["US", "Volunteer with Solar United Neighbors", "https://solarunitedneighbors.org/volunteer/"],
+        ["New groups", "Browse community energy toolkits", "https://energycommunityplatform.eu/"]
+      ]
+    },
+    {
+      "who": "teach",
+      "label": "Teach",
+      "title": "Show a class what a watt can do",
+      "body": "Have students choose the lights, fans and computers for a classroom. Multiply each device’s watts by its hours of use. Which loads would a solar roof cover at noon? Which would still need power after sunset?",
+      "entry": "energy-baseline",
+      "doors": [
+        ["Teachers", "Choose a classroom activity by grade", "https://www.need.org/educators/curriculum-resources/"],
+        ["Clubs", "Teach solar power with We Care Solar’s curriculum", "https://wecaresolar.org/education/curriculum/"],
+        ["Mentors", "Help a student find a funded course", "entry:study-and-scholarships"]
+      ]
+    },
+    {
+      "who": "create",
+      "label": "Create",
+      "title": "Tell the story of a place that got power",
+      "body": "Interview a technician and someone who uses the electricity. With their permission, turn the story into a short film, illustration or podcast. End with what changed, what still fails and who could help next.",
+      "entry": "energy-and-living-standards",
+      "doors": [
+        ["Design", "Chart your country’s progress and credit the data", "https://ourworldindata.org/energy"],
+        ["Translation", "Explain a grid connection in your language", "entry:interconnection-cycle-times"],
+        ["Reporting", "Compare a project announcement with actual output", "entry:largest-plants"]
+      ]
+    },
+    {
+      "who": "civic",
+      "label": "Clear a blocker",
+      "title": "Put a date on the project",
+      "body": "Find the next hearing for a local energy proposal. Read the plan, then ask what decision holds it up, who owns that decision, what one condition would speed it up and on what date the answer becomes public. Post the minutes and the dates.",
+      "entry": "grid-and-transmission",
+      "doors": [
+        ["Residents", "Look up the project and its developer", "https://globalenergymonitor.org/projects/global-integrated-power-tracker"],
+        ["Planners", "Compare ways to shorten a connection queue", "entry:interconnection-cycle-times"],
+        ["Councils", "Explore how a city can own or buy power", "entry:actions-for-companies"]
+      ]
+    },
+    {
+      "who": "work",
+      "label": "At work",
+      "title": "Find a way to grow on the grid you have",
+      "body": "Ask the facilities team when your site draws the most power. Pick a flexible task, such as charging vans, and propose a trial outside that peak. Compare peak demand, cost and work completed before and after.",
+      "entry": "more-work-per-watt",
+      "doors": [
+        ["Purchasing", "Ask suppliers which new plant your contract would support", "entry:actions-for-companies"],
+        ["Hiring", "Find a trade where you could offer a paid placement", "entry:energy-jobs"],
+        ["Operations", "Compare shifting a load with adding a battery", "entry:batteries"]
+      ]
+    },
+    {
+      "who": "give",
+      "label": "Give",
+      "title": "Fund the part nobody budgeted for",
+      "body": "Ask a training centre whether travel, tools or exam fees keep qualified applicants out. Offer to cover a specific gap through the centre. No spare cash? Arrange a tool loan or offer a ride to training.",
+      "entry": "where-effort-counts",
+      "doors": [
+        ["Healthcare", "Support solar lighting in health facilities", "https://wecaresolar.org/donate/"],
+        ["Training", "Find a local apprenticeship provider to contact", "entry:nuclear-trade-placements"],
+        ["Cooperatives", "Ask a community group about its next unfunded step", "https://www.rescoop.eu/network/map"]
+      ]
+    },
+    {
       "who": "hands",
-      "label": "You build things",
+      "label": "Trades",
       "title": "Learn a trade the climb is short of",
       "body": "Welders, pipefitters, electricians, ironworkers. The crew that moves straight to the next identical plant is what makes it faster.",
       "entry": "nuclear-trade-placements",
@@ -632,7 +724,7 @@
     },
     {
       "who": "operate",
-      "label": "You want to run a plant",
+      "label": "Operations",
       "title": "Keep the lights on",
       "body": "Operators are trained one at a time, over years. Kenya's geothermal crews began with six months in Iceland.",
       "entry": "actions-for-people",
@@ -661,7 +753,7 @@
     },
     {
       "who": "study",
-      "label": "You are an engineer or scientist",
+      "label": "Study",
       "title": "Get paid to learn it",
       "body": "Since 2020 the UN's nuclear agency has picked 860 women from 135 countries for master's scholarships.",
       "entry": "study-and-scholarships",
@@ -706,9 +798,9 @@
     },
     {
       "who": "code",
-      "label": "You write code",
-      "title": "Improve the tools everyone plans with",
-      "body": "OpenMC follows neutrons through reactors and fusion machines. PyPSA-Earth models the grid of any country in the world.",
+      "label": "Code",
+      "title": "Make a planning tool easier to use",
+      "body": "Run an example from a grid model. Note the first instruction that trips you up, fix it and submit the change. If you like data, compare the model’s annual output with published figures for your country.",
       "entry": "ai-for-design",
       "doors": [
         [
@@ -723,8 +815,8 @@
         ],
         [
           "Anywhere",
-          "MapYourGrid: trace power lines, no code needed",
-          "https://mapyourgrid.org/"
+          "Meet other open energy modellers",
+          "https://www.openmod-initiative.org/"
         ],
         [
           "France",
@@ -735,9 +827,9 @@
     },
     {
       "who": "found",
-      "label": "You can start a company",
+      "label": "Start a firm",
       "title": "Build the second one. Then the tenth.",
-      "body": "The firm the world is missing finances a batch of identical plants and keeps one crew working. A single first of a kind is how such firms fail.",
+      "body": "Find a buyer for the next unit before the first one opens. A repeat order can keep suppliers busy and a trained crew together.",
       "entry": "actions-for-companies",
       "doors": [
         [
@@ -758,12 +850,14 @@
       ]
     },
     {
-      "who": "found",
-      "label": "You can start a company",
-      "title": "Light the places that are still dark",
-      "body": "World Bank projects have connected about 64 million Africans since July 2023, by the bank's own count. The goal, with the African Development Bank, is 300 million by 2030.",
-      "entry": "where-effort-counts",
+      "who": "access",
+      "label": "Energy access",
+      "title": "Keep a clinic powered after sunset",
+      "body": "Start with a local healthcare partner. Ask which services stop during outages, who repairs the equipment and how replacements are paid for. Help the team write a maintenance plan before raising money for hardware.",
+      "entry": "energy-access",
       "doors": [
+        ["Equipment", "See what fits in a solar suitcase", "https://wecaresolar.org/solar-suitcase/"],
+        ["Partnerships", "Connect a health organisation with We Care Solar", "https://wecaresolar.org/get-involved/partner-with-us/"],
         [
           "Africa",
           "Mission 300, progress so far",
@@ -773,9 +867,9 @@
     },
     {
       "who": "research",
-      "label": "You can dig for facts",
+      "label": "Research",
       "title": "Answer an open question",
-      "body": "Pick one, find the primary source, and settle it. Every answer can change where people and money go.",
+      "body": "Pick a project near you. Compare the promised connection date with the first power it delivered. Publish the gap, the source and what the next builder could do faster.",
       "entry": "",
       "doors": [
         [
@@ -789,15 +883,25 @@
           "https://openelectricity.org.au/"
         ]
       ]
+    },
+    {
+      "who": "frontier",
+      "label": "Space & fusion",
+      "title": "Work out what the next experiment must prove",
+      "body": "Pick a proposed power satellite. Draw the path from sunlight to a socket and label the losses at each step. Share your calculations with a student team. For fusion, try the same exercise from electricity drawn to electricity sold.",
+      "entry": "approaches",
+      "doors": [
+        ["Space", "Compare real power-beaming experiments", "entry:beamed-power"],
+        ["Student teams", "Explore ESA’s CanSat projects", "https://www.esa.int/Education/CanSat"],
+        ["Fusion", "Compare plasma records with the needs of a power plant", "entry:fusion-survey"]
+      ]
     }
   ],
-  "avoid": [
-    "Using less energy. Progress is more watts, not fewer.",
-    "A petition, a personal carbon account or a home battery in place of a trade.",
-    "A fusion startup whose product is a 2028 grid date. Join a magnet, materials or blanket effort instead.",
-    "A new forging press. The world can already forge 30 large reactors a year.",
-    "Asteroid mining as a near-term watt source. Returned mass is grams.",
-    "A logo on a one-unit announcement. A logo does not pour concrete."
+  "project_questions": [
+    "Does this add reliable power, or free up existing supply for someone else?",
+    "Which connection, permit, buyer or trained crew is the project waiting for?",
+    "What would bring first power forward without cutting safety margins?",
+    "Who can afford the power, and how will we know it reached them?"
   ],
   "gauges": [
     {
@@ -857,7 +961,7 @@
       "unit": "watts electrical",
       "value": 0,
       "max": 1,
-      "target_label": "First state plant planned: Britain, complete by 2040",
+      "target_label": "Britain’s STEP prototype targets 2040",
       "note": "China aims to show fusion electricity around 2030. ITER will not make any. Company grid dates are company claims.",
       "grade": "checked",
       "url": "https://www.iter.org/faqs",

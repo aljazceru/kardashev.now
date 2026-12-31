@@ -1,9 +1,9 @@
 ---
 updated: 2026-12-24
 ---
-A ship weighing a thousand tonnes, a little more than an [Ariane 6 rocket on its pad](https://www.esa.int/articles/about-us/directorates/space-transportation/launch-vehicles/ariane-6-overview), would carry 4.5 × 10^20 joules when moving at a tenth of the speed of light. That is all the energy humanity uses in nine months. A Type I civilization makes it in under 13 hours. At that speed the nearest star is 42 years away. Derived below.
+A ship weighing a thousand tonnes, a little more than an [Ariane 6 rocket on its pad](https://www.esa.int/articles/about-us/directorates/space-transportation/launch-vehicles/ariane-6-overview), would carry 4.5 × 10^20 joules when moving at a tenth of the speed of light. That is all the energy humanity uses in nine months. At Type I, 13 hours of energy matches the ship's motion. At that speed the nearest star is 42 years away. Derived below.
 
-Nothing we have built moves at a thousandth of light speed. The gap is one of power before it is one of cleverness, and that makes starflight a good measure of what a [Type I](entry:kardashev-types) world could do that ours cannot.
+No spacecraft we have launched has reached a thousandth of light speed relative to the Sun. The gap is one of power before it is one of cleverness, and that makes starflight a good measure of what a [Type I](entry:kardashev-types) world could do that ours cannot.
 
 ## The energy of a moving ship
 
@@ -17,7 +17,7 @@ The energy of motion rises with the square of the speed, and a little faster as 
 
 Source: Derived from the formula and the [distance to Proxima Centauri](https://imagine.gsfc.nasa.gov/features/cosmic/nearest_star_info.html), 4.25 light-years, with no losses and no slowing down at the far end.
 
-The home page says that a Type I world could send off such a ship every 13 hours. The sum is right (4.5 × 10^20 joules divided by 10^16 watts, Derived), and it is a floor. It assumes that every watt goes into motion. Real engines waste most of what they are given, and the next sections put numbers on the waste.
+The energy of motion sets a floor, not a launch schedule. Derived: dividing the unrounded 4.53 × 10^20 joules by 10^16 watts gives 12.6 hours. That assumes every watt goes into motion. Real propulsion needs more, and slowing down at the destination is another job.
 
 ## How fast we go now
 
@@ -73,3 +73,7 @@ The space between stars is not empty either. At a tenth of light speed a grain o
 ## What it has to do with the climb
 
 Starflight is the clearest case of a thing that stays impossible until power is abundant. At 19 terawatts, one thousand-tonne ship would take everything the world makes for nine months. Derived. At 10^16 watts it is one project among many. Nobody needs to design the ship now. The steps that lead there are the ordinary ones: [solar, grids](topic:solar-grid) and [fission](topic:fission) on the ground, then [power made in space](entry:power-in-space), then [material from the Moon and asteroids](entry:space-resources) to build with.
+
+## What a person can do with this
+
+The same answer as everywhere else on this site: the climb is built by crews and plants, not by admirals. If you want to work on the far end of the scale, the nearest real jobs are in launch and satellite operations, in the materials that sails and reactors are made of, and in the power plants that would have to exist first. The guides for [people](entry:actions-for-people) and [companies](entry:actions-for-companies) show where those jobs and contracts actually are.

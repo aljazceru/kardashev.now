@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-24
+updated: 2026-12-26
 cut:
   - What this means for the growth rate
   - What you and a company can do

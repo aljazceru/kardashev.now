@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 Thirty-two countries now make electricity in nuclear reactors. Bangladesh became the newest on [17 November 2026](https://world-nuclear.org/information-library/country-profiles/countries-a-f/bangladesh). Three of them, the United States, China and France, hold more than half of the world's nuclear capacity, and one of the three, China, is building more reactors than everyone else put together.
 
@@ -102,7 +102,7 @@ source: IAEA, Nuclear Power Reactors in the World, 2026
 url: https://www-pub.iaea.org/MTCD/Publications/PDF/RDS-2_46web.pdf
 ```
 
-Set the two charts side by side and the stall is plain. In 2019, 2021 and 2023 the world closed more capacity than it opened, and in 2025 the two sides matched to within about 0.1 GW. Derived from the [IAEA tables](https://www-pub.iaea.org/MTCD/Publications/PDF/RDS-2_46web.pdf).
+Set the two charts side by side and the stall is plain. In 2019, 2021 and 2023 the world closed more capacity than it opened, and in 2025 the two sides matched to within about 0.2 GW. Derived from the [IAEA tables](https://www-pub.iaea.org/MTCD/Publications/PDF/RDS-2_46web.pdf).
 
 The year 2026 is different. By 24 December eight reactors with 8.3 GW had been connected and the association's lists showed no permanent closure, which would make it the best net year in this series. Derived from the [World Nuclear Association](https://world-nuclear.org/information-library/facts-and-figures/world-nuclear-power-reactors-and-uranium-requireme). Six of the eight are in China, one is in Slovakia and one in Bangladesh.
 
@@ -141,9 +141,9 @@ Grid size is a hard limit for many of them. A single generating unit should be n
 
 ## What the fleet means for the climb
 
-At 308 GW average, reactors supply about 1.6% of the roughly 19 TW humanity uses. Derived. The IAEA's high case has capacity growing 3.4 times to [1,284 GW by 2060](https://world-nuclear-news.org/articles/iaeas-projections-suggest-there-could-be-1000-smrs-by-2060). If those reactors ran as steadily as today's, they would deliver about 1.0 TW on average, 0.7 TW more than now, and lift K by about 0.0015. Derived. The low case reaches 696 GW.
+The 2,702 TWh of nuclear electricity in 2025 averaged 308 GW. For [total energy supply](entry:energy-baseline), the Energy Institute counts reactor heat, about 0.98 TW or 5.2% of world supply. Derived. The IAEA's high case has capacity growing 3.4 times to [1,284 GW by 2060](https://world-nuclear-news.org/articles/iaeas-projections-suggest-there-could-be-1000-smrs-by-2060). At an 82% capacity factor those reactors would deliver about 1.05 TW of electricity on average, 0.74 TW more than in 2025. Derived. The low case reaches 696 GW.
 
-Fission grows the total only when a country repeats a reactor. China, Russia, India and South Korea are doing so, and [who owns those orders](entry:series-owners) and [how they are paid for](entry:series-financing) matter more than how many countries sign agreements.
+Repeating a design gives a country a way to expand its fleet faster. China, Russia, India and South Korea are doing so, and [who owns those orders](entry:series-owners) and [how they are paid for](entry:series-financing) matter more than how many countries sign agreements.
 
 ## What comes next
 

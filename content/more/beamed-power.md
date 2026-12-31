@@ -3,7 +3,7 @@ updated: 2026-12-24
 cut:
   - India
 ---
-Power has been sent through the air without wires for more than fifty years, always over short distances and in small amounts. The largest published result is also one of the oldest: in 1975 a NASA test in California [turned a microwave beam into more than 30 kilowatts of electricity a mile away](https://ntrs.nasa.gov/citations/19770024669). Nothing since has come close to it. No one has yet delivered useful power from orbit to the ground, though a satellite built to try was launched on 1 October 2026.
+In 1975 a NASA test in California [turned a microwave beam into more than 30 kilowatts of electricity a mile away](https://ntrs.nasa.gov/citations/19770024669). The next challenge is distance. In 2023 [Caltech’s MAPLE experiment](https://www.caltech.edu/about/news/in-a-first-caltechs-space-solar-power-demonstrator-wirelessly-transmits-power-in-space) lit two LEDs in orbit and, separately, sent a signal that a receiver on a California rooftop detected. That proved a beam could reach the ground. It did not deliver electricity to the grid.
 
 ## How it works
 
@@ -11,12 +11,12 @@ Electricity runs a transmitter that makes either microwaves or laser light. The 
 
 A beam also spreads. The width of the spot grows with distance and wavelength, and shrinks as the transmitter gets larger. From the high orbit where a satellite stays above one place, 36,000 kilometres up, a transmitter 1.7 kilometres across working at 2.45 gigahertz makes a spot about 6 kilometres wide. An infrared laser with a 30-centimetre lens, fired from 500 kilometres, makes one about 4 metres wide. Derived from the standard diffraction formula. This is why microwave designs are enormous and laser designs can start small, and also why clouds stop lasers but let microwaves through.
 
-## Every published demonstration
+## What demonstrations have delivered
 
 | Year and team | Distance | Power | Efficiency |
 |---|---:|---:|---|
-| 1975, NASA and Raytheon, laboratory | not stated | not stated | 54% wires to wires |
-| 1975, NASA, Goldstone | 1.5 km | over 30 kW received | 82% of the beam that arrived |
+| 1975, NASA and Raytheon, laboratory | 1.7 m | 0.5 kW received | 54% wires to wires |
+| 1975, NASA, Goldstone | 1.6 km | over 30 kW received | 82% of the beam that arrived |
 | 2015, Japan, Mitsubishi Electric site | 55 m | 0.33 kW received | 18% of the beam sent |
 | 2022, US Naval Research Laboratory | 1 km | 1.6 kW | not stated |
 | 2022, Emrod and Airbus | 36 m | 0.55 kW | 36% end to end |

@@ -1,7 +1,7 @@
 ---
-updated: 2026-12-24
+updated: 2026-12-26
 ---
-Five large designs account for 59 of the 81 reactors being built in the world. China's Hualong One leads, with 13 running and 20 more under construction in December 2026 ([reactor database](https://world-nuclear.org/nuclear-reactor-database)). It has taken 5.8 years on average to get one from first concrete to the grid. The European EPR has averaged 12.9 years. Derived from the [construction times by design](https://world-nuclear.org/information-library/charts/construction-time-by-design).
+The nine designs below account for 61 of the 81 reactors being built in the world. China's Hualong One leads, with 13 running and 20 more under construction in December 2026 ([reactor database](https://world-nuclear.org/nuclear-reactor-database)). It has taken 5.8 years on average to get one from first concrete to the grid. The European EPR has averaged 12.9 years. Derived from the [construction times by design](https://world-nuclear.org/information-library/charts/construction-time-by-design) and the [under-construction list](https://world-nuclear.org/nuclear-reactor-database/summary/report?report=gen&status=Under+Construction).
 
 All large designs on sale today split uranium to boil water and turn a turbine, and they give between 700 and 1,750 MW each ([World Nuclear Association](https://world-nuclear.org/information-library/nuclear-power-reactors/other/advanced-nuclear-power-reactors)). What separates them is how many have been ordered in a row, by whom, and in how many places at once.
 
@@ -12,7 +12,7 @@ All large designs on sale today split uranium to boil water and turn a turbine, 
 | Design | Builder | Size, MWe | Running | Being built |
 |---|---|---:|---:|---:|
 | Hualong One, sold as HPR1000 | CNNC and CGN, China | 1,170 | 13 | 20 |
-| VVER-1200 | Rosatom, Russia | 1,200 | 8 | 16 |
+| VVER-1200 | Rosatom, Russia | 1,200 | 8 | 15 |
 | AP1000, built in China as CAP1000 | Westinghouse, US; SPIC, China | 1,250 | 6 | 13 |
 | APR1400 | KHNP, South Korea | 1,450 | 8 | 4 |
 | IPHWR-700 | NPCIL, India | 700 | 3 | 3 |
@@ -21,7 +21,7 @@ All large designs on sale today split uranium to boil water and turn a turbine, 
 | VVER-TOI | Rosatom, Russia | 1,255 | 1 | 2 |
 | CAP1400, or Guohe One | SPIC, China | 1,500 | 2 | 0 |
 
-Sizes come from the [World Nuclear Association's design guide](https://world-nuclear.org/information-library/nuclear-power-reactors/other/advanced-nuclear-power-reactors) and counts from its [reactor database](https://world-nuclear.org/nuclear-reactor-database) on 22 December 2026. Derived: these nine designs make up 62 of the 81 reactors under construction. The older VVER-1000 accounts for six more. The rest are small or experimental and are covered in [small reactors](entry:small-reactors) and [advanced reactors](entry:advanced-reactors), including China's fast reactor, the CFR-600.
+Sizes come from the [World Nuclear Association's design guide](https://world-nuclear.org/information-library/nuclear-power-reactors/other/advanced-nuclear-power-reactors) and counts from its [reactor database](https://world-nuclear.org/nuclear-reactor-database) on 22 December 2026. Derived: the nine designs in the table make up 61 of the 81 reactors under construction, including Rooppur’s V-523 in the VVER-1200 family. Other projects include the older VVER-1000 family and designs covered in [small reactors](entry:small-reactors) and [advanced reactors](entry:advanced-reactors), including China's fast reactor, the CFR-600.
 
 Hualong One runs in China and Pakistan. The VVER-1200 runs in Russia, Belarus, China and Bangladesh, and is being built in Turkey, Egypt and Hungary as well. The AP1000 runs in China and the United States, the APR1400 in South Korea and the United Arab Emirates, and the EPR in China, Finland and France, with two going up in Britain ([World Nuclear Association](https://world-nuclear.org/information-library/nuclear-power-reactors/other/advanced-nuclear-power-reactors)). All four finished ABWRs are in Japan. The first of them to return to service after the 2011 shutdowns was Kashiwazaki-Kariwa 6, in January 2026 ([Japan](https://world-nuclear.org/information-library/country-profiles/countries-g-n/japan-nuclear-power)).
 
@@ -72,7 +72,7 @@ Money follows the same pattern. The OECD's nuclear agency puts the median cost o
 
 ## What it could mean in watts
 
-The 81 reactors being built come to 88 GW gross ([reactor database](https://world-nuclear.org/nuclear-reactor-database)). Derived: at the 82% that the world's reactors have averaged over five years, that is about 70 GW of steady electricity, or 0.4% of the 19 TW the world uses. It would lift the Kardashev score by about 0.0002.
+The 81 reactors being built come to 82 GW net ([reactor database](https://world-nuclear.org/nuclear-reactor-database/summary)). Derived: at an 80% capacity factor they would deliver about 66 GW of electricity on average, equivalent to 21% of [2025 nuclear output](entry:nuclear-by-country). The net gain depends on which plants retire. For K we count [reactor heat](entry:energy-baseline), not just the electricity sold.
 
 Derived: to reach one steady terawatt from new large reactors would take about 1,000 Hualong Ones. At eight grid connections a year, the pace of 2026 ([World Nuclear News](https://www.world-nuclear-news.org/articles/nuclear-energys-key-moments-in-2026)), that is more than a century. At the 30 a year that the world's heavy forges can already support ([factory and crew](entry:factory-and-crew)), it is 35 years. Choosing a few designs and repeating them is how the pace changes.
 

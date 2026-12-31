@@ -35,7 +35,7 @@ Bioenergy plants had a nameplate of [155 GW at the end of 2025](https://www.iren
 
 Source: [IRENA, Renewable Energy Statistics 2026](https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_DAT_RE_Statistics_2026.pdf). The average is derived.
 
-The plants work like small [coal](entry:coal) stations, and burn whatever is at hand. Brazil burns the crushed stalks of sugar cane. Britain and Japan burn wood pellets, and are [the two largest importers](https://www.fao.org/forestry/statistics/data/en) of them. Growth has slowed: the world added [2.9 GW in 2025](https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_DAT_RE_Statistics_2026.pdf), against 7.2 GW in 2020.
+The plants work like small [coal](entry:coal) stations, and burn whatever is at hand. Brazil burns the crushed stalks of sugar cane. Britain and Japan burn wood pellets, and are [the two largest importers](https://www.fao.org/forestry/statistics/data/en) of them. Growth has slowed: the world added [3.4 GW in 2025](https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Jul/IRENA_DAT_RE_Capacity_Highlights_2026.pdf), against 7.2 GW in 2020.
 
 ### Rubbish
 

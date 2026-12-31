@@ -1,7 +1,7 @@
 ---
-updated: 2026-12-24
+updated: 2026-12-26
 ---
-In 2025 the world used 600.31 exajoules of energy. Spread evenly over every second of the year, that is 19.02 terawatts, running day and night, and it puts humanity at K 0.7279. The energy figure is from the [Energy Institute's Statistical Review 2026](https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf); the terawatts and K are Derived.
+In 2025 world energy supply was 600.31 exajoules. Spread over a standard year of 365.25 days, that is 19.02 terawatts, running day and night, and it puts humanity at K 0.7279. The energy figure is from the [Energy Institute's Statistical Review 2026](https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf); the terawatts and K are Derived.
 
 It is a good number to measure the climb with, and it is one of several honest answers. The [International Energy Agency](https://www.iea.org/commentaries/why-useful-energy-is-key-to-understanding-global-energy-trends) counts more fuels and gets 670 exajoules for the same year. Count only the light, heat and motion people actually receive and the answer is about 275. The table shows what each one measures.
 
@@ -30,7 +30,13 @@ source: Our World in Data, from the Energy Institute; converted to terawatts
 url: https://ourworldindata.org/grapher/global-primary-energy-by-source
 ```
 
-Oil, coal and gas supply 86% of it, [the Review finds](https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf). Electricity is 3.67 terawatts of generation, or 19% of the total. Derived.
+Oil, coal and gas supply 86% of it, [the Review finds](https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf). Electricity generation averaged 3.67 terawatts, equivalent to 19% of total supply. Derived. Adding the two totals would count the fuels used to make electricity twice.
+
+## When a falling score can mean progress
+
+Imagine a plant burning 3 units of fuel to deliver 1 unit of electricity. Replace it with wind delivering the same electricity at the same hours. Measured supply falls from 3 units to 1 because the old plant's lost heat disappears from the account. Double the wind output and the customers could have twice as much electricity while the supply figure is still lower. Derived example using the [physical energy content method](https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf).
+
+That is why we want to accelerate both clean supply and [the work it can do](entry:more-work-per-watt). Check [electricity access](entry:energy-access), reliability and [living standards](entry:energy-and-living-standards) alongside K.
 
 %% research: The detail behind it %%
 
@@ -56,6 +62,6 @@ Derived from [Our World in Data](https://ourworldindata.org/grapher/primary-ener
 
 ## How sure the number is
 
-K forgives small errors. If the world total were 1% too high, K would change by 0.0004. Derived. Counting firewood or leaving it out moves K by 0.003, and choosing useful energy over supply moves it by 0.034. The choice of what to count matters far more than the precision of the count. Derived.
+K forgives small errors. If the world total were 1% too high, K would change by 0.0004. Derived. Adding 1.27 TW of traditional biomass to 19.02 TW moves K by about 0.003. Other accounting differences also contribute to the gap between the two supply estimates. The choice of what to count matters far more than the precision of the count. Derived.
 
 The fuels nobody buys are the least certain part of any total, because they are estimated and never metered. The next edition, with the first numbers for 2026, is due in mid-2027 if the Energy Institute keeps to the June date of [its last release](https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf).

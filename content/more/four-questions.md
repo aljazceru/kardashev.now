@@ -9,12 +9,15 @@ Five short answers. K can be measured four ways, and they all land between 0.69 
 |---|---:|---:|---|
 | Pakistan | 4 | 5.6 | 5.5 to 5.8 |
 | China | 31 | 6.4 | 4.1 to 9.8 |
+| Belarus | 2 | 8.0 | 7.0 to 8.9 |
 | United Arab Emirates | 4 | 8.3 | 8.0 to 8.6 |
 | South Korea | 4 | 9.3 | 7.2 to 10.5 |
 | India | 4 | 12.8 | 10.1 to 14.2 |
 | Russia | 8 | 13.3 | 7.7 to 35.1 |
+| Finland | 1 | 16.6 | one unit |
 | France | 1 | 17.1 | one unit |
 | United States | 3 | 21.1 | 10.1 to 42.8 |
+| Slovakia | 1 | 38.1 | one unit |
 | World | 63 | 9.5 | 4.1 to 42.8 |
 
 Source: [World Nuclear Industry Status Report 2026, table 2](http://www.worldnuclearreport.org/IMG/pdf/wnisr2026-table02.pdf). Years run from first concrete to grid connection, and stops count too. That is why Russia and the United States, which each finished a unit begun decades ago, look so slow.

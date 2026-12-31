@@ -1,7 +1,7 @@
 ---
 updated: 2026-12-24
 ---
-Europe runs on an average of 2.29 TW, which is 12.0% of the 19.02 TW the world used in 2025. It is the only large region whose supply shrank over the decade, by 1.0% a year from 2015 to 2025, or 232 GW in all. In the same decade Asia and the Pacific added 64.5 EJ a year, the Middle East 6.9 EJ and Africa 4.0 EJ. Derived from the [Statistical Review of World Energy 2026](https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf).
+Europe runs on an average of 2.29 TW, which is 12.0% of the 19.02 TW the world used in 2025. It is the largest region whose supply shrank over the decade, by 1.0% a year from 2015 to 2025, or 232 GW in all; Japan and South Korea together fell 0.5% a year. In the same decade Asia and the Pacific added 64.5 EJ a year, the Middle East 6.9 EJ and Africa 4.0 EJ. Derived from the [Statistical Review of World Energy 2026](https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf).
 
 The fall has paused. Supply rose by 0.7% in 2025, by the [same source](https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/statistical-review-of-world-energy.pdf). And governments that had been closing reactors are planning new ones: in the past two years France, Poland, Sweden, Italy and Belgium have all taken a formal step in that direction.
 

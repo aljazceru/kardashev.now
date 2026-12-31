@@ -15,7 +15,7 @@ const mark = (el, on) => on ? el.setAttribute('aria-current', 'true') : el.remov
 const C = JSON.parse($('#climb').textContent), P0 = C.tw * 1e12;
 const kOf = W => (Math.log10(W) - 6) / 10;
 const yearsTo = (r, W = C.type1) => Math.log(W / P0) / Math.log(1 + r / 100);
-const yearOf = (r, W) => Math.max(C.now, Math.round(C.year + yearsTo(r, W)));
+const yearOf = (r, W) => C.year + Math.max(1, Math.round(yearsTo(r, W)));
 const powerAt = (r, y) => Math.min(C.type1, P0 * Math.pow(1 + r / 100, y - C.year));
 const fmtW = W => W >= 1e15 ? `${(W / 1e15).toFixed(W >= 9.95e15 ? 0 : 1)} PW` : `${(W / 1e12).toFixed(W >= 9.95e13 ? 0 : 1)} TW`;
 const fmtX = m => m >= 100 ? Math.round(m).toLocaleString('en') : m.toFixed(m >= 10 ? 0 : 1);
@@ -40,13 +40,13 @@ function follow() {
   const a = Math.log(shown), b = Math.log(goal);
   shown = reduce || Math.abs(b - a) < .002 ? goal : Math.exp(a + (b - a) * .09);
   kline.style.setProperty('--k', ((kOf(shown) - C.low) / (1 - C.low)).toFixed(4));
-  $('#hudW').textContent = shown === P0 ? `${C.tw} TW` : fmtW(shown);
+  $('#hudW').textContent = shown === P0 ? `${C.tw.toFixed(2)} TW` : fmtW(shown);
   $('#hudK').textContent = `K ${kOf(shown).toFixed(4)}`;
   if (shown !== goal) tick = requestAnimationFrame(follow);
 }
 
 /* ---------- 2. instruments ---------- */
-const dial = $('#rate'), LIFE = 84;  // years: life expectancy in South Korea, 2023
+const dial = $('#rate');
 let rate = C.growth, view = 2100, touched = false;
 const counting = new Map();
 function countYear(el, to) {
@@ -63,40 +63,40 @@ function countYear(el, to) {
 }
 function setRate(r) {
   rate = r;
-  const lo = +dial.min, hi = +dial.max, today = Math.abs(r - C.growth) < .05, child = $('#child');
+  const lo = +dial.min, hi = +dial.max;
   dial.value = r;
   dial.style.setProperty('--v', (r - lo) / (hi - lo));
-  let said = `${r.toFixed(1)}% a year, Type I in ${yearOf(r)}`;
+  const doubling = `Double in about ${Math.round(yearsTo(r, 2 * P0))} years.`;
+  const addition = `Year one: +${Math.round(P0 * (r / 100) / 1e9).toLocaleString('en')} GW of average supply.`;
+  $('#doubling').textContent = doubling;
+  $('#addition').textContent = addition;
   $('#rateOut').textContent = `${r.toFixed(1)}% a year`;
   for (const b of $$('.ticks button')) b.setAttribute('aria-pressed', Math.abs(+b.dataset.r - r) < .05);
-  if (child) {   // on the climb: when each step comes within reach, and for whom
+  if (scenes.length) {
     for (const s of $$('.step')) {
       const y = yearOf(r, +s.dataset.w);
       countYear($('.when', s), y);
-      s.classList.toggle('ours', y - C.now <= LIFE);
+      s.classList.toggle('ours', y <= view);
     }
-    const age = yearOf(r, +child.dataset.w) - C.now;
-    child.textContent = age > 110 ? 'At this pace, nobody alive today sees plenty for everyone.' : `At this pace, a child born today is ${age} when everyone has plenty.`;
-    said += `. ${child.textContent}`;
   } else {
-    $('#pre').textContent = `At ${today ? "today's " : ''}${r.toFixed(1)}% a year, Type I arrives in`;
+    $('#pre').textContent = `At ${r.toFixed(1)}% a year, Type I would be around`;
     countYear($('#yr'), yearOf(r));
     drawLights();
     drawChart();
   }
-  dial.setAttribute('aria-valuetext', said);
+  dial.setAttribute('aria-valuetext', `${r.toFixed(1)}% a year. ${doubling} ${addition} Type I around ${yearOf(r)}.`);
   // On the climb the world follows while the chapter is on screen; on a topic page once it is touched.
   if (scenes.length ? scenes[cur]?.id === 'for' : touched) world(powerAt(rate, view));
 }
 function drawLights() {
-  const cells = $('#cells'), m = powerAt(rate, view) / P0, all = cells.children.length;
+  const cells = $('#cells'), power = powerAt(rate, view), m = power / P0, all = cells.children.length;
   [...cells.children].forEach((c, i) => {
     const f = clamp(m - i, 0, 1);
     c.className = f >= 1 ? 'on' : f > 0 ? 'part' : '';
     c.style.cssText = f > 0 && f < 1 ? `--f:${f.toFixed(2)}` : '';
   });
   for (const b of $$('#years button')) b.setAttribute('aria-pressed', +b.dataset.y === view);
-  $('#cellsCap').innerHTML = m >= all - 1 ? `In ${view} we would run <b>all ${all}</b> of them: Type I.` : `In ${view} we would run <b>${fmtX(m)}</b> of them.`;
+  $('#cellsCap').innerHTML = power === C.type1 ? `By ${view} we would reach Type I: about <b>${all}</b> lights.` : `In ${view} we would run <b>${fmtX(m)}</b> of them.`;
 }
 function drawChart() {
   const svg = $('#traj'), W = svg.clientWidth, Hh = svg.clientHeight;
@@ -149,8 +149,8 @@ for (const box of $$('[data-roles]')) {
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => pick(t));
     t.addEventListener('keydown', e => {
-      const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-      if (d) { e.preventDefault(); e.stopPropagation(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }
+      const d = { ArrowDown: 2, ArrowRight: 1, ArrowUp: -2, ArrowLeft: -1, Home: -i, End: tabs.length - 1 - i }[e.key];
+      if (d !== undefined) { e.preventDefault(); e.stopPropagation(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }
     });
   });
   pick(tabs[0]);
@@ -233,6 +233,11 @@ function read() {
 function layout() {
   root.classList.toggle('pin', !reduce && innerWidth >= 1000 && innerHeight >= 560);
   for (const s of scenes) {
+    // Single-beat chapters need no pinning; let their content grow as people switch tabs.
+    if (s.dataset.beats === '1') {
+      s.classList.add('flow');
+      continue;
+    }
     s.classList.remove('flow');
     const st = $('.stage', s), cs = getComputedStyle(st);
     s.classList.toggle('flow', $('.inner', s).scrollHeight > innerHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) + 2);

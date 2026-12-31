@@ -3,7 +3,7 @@ updated: 2026-12-24
 cut:
   - Looks useful, adds little
 ---
-A year of one person's work building wind farms adds about 49 kilowatts of round-the-clock power, for as long as the turbines stand. A year spent running a reactor that already exists keeps 1.4 megawatts flowing. Both are derived from [published counts](https://world-nuclear-news.org/articles/study-quantifies-nuclear-sector-s-job-creation) of the labour each plant takes, laid out in [energy jobs](entry:energy-jobs).
+Divide a wind farm’s average output by the work it takes to build and you get about 49 kilowatts of average wind output per person-year of construction. Divide a reactor’s output by its operating workforce and you get about 1.3 to 1.4 megawatts per worker. Derived from [published counts](https://world-nuclear-news.org/articles/study-quantifies-nuclear-sector-s-job-creation) in [energy jobs](entry:energy-jobs). The wind figure varies with the weather. Neither ratio tells you what hiring one more person would deliver.
 
 Those two numbers explain most of the advice below: go where a crew is building, or where a plant would stop without you.
 
@@ -14,10 +14,12 @@ kind: lanes
 title: Round-the-clock power added by one person-year of building
 note: Derived. Solar and wind include the factory work, counted in 2017. The reactor figure is the site crew only.
 unit: kW
-rows: [["Reactor, site crew", 72], ["Wind on land", 49], ["Solar", 16]]
+rows: [["Reactor, site crew", 67], ["Wind on land", 49], ["Solar", 16]]
 source: IRENA for solar and wind, OECD and UN nuclear agencies for reactors
 url: https://world-nuclear-news.org/articles/study-quantifies-nuclear-sector-s-job-creation
 ```
+
+Add the 50,000 supply-chain job-years the same study counts once per reactor ([study](https://world-nuclear-news.org/articles/study-quantifies-nuclear-sector-s-job-creation)): Derived, the bar falls to about 13 kW, below solar's 16.
 
 The bars compare effort. They leave out money and time. Solar takes more hands per kilowatt and is still growing fastest, because the hands can be hired almost anywhere and the wait is short. India's giant Pavagada park went from first works to first power in [14 months](https://www.wri.org/snapshots/india-large-scale-solar-park-drought-prone-agricultural-land). The world connected [511 gigawatts of it in 2025](https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2026/Mar/IRENA_DAT_RE_Capacity_Highlights_2026.pdf). A reactor crew does very well per person and may wait a decade for the switch.
 
@@ -44,14 +46,14 @@ Place matters as much as the source. Total energy use grew [3.2% a year in China
 
 ## A test for any offer
 
-Ask four things before you give a year of your life to a project.
+For a short volunteer task, ask who will use the result and what they can do next with it. [Actions for people](entry:actions-for-people) has examples and a message you can send. For a longer commitment to a construction project, ask four more questions.
 
 1. Which plant or line is it, by name?
 2. Would it be built, or kept running, without this work?
 3. When is the next identical one, and will the same crew build it?
 4. Who has signed for the output?
 
-A job that passes all four adds watts. One that passes none may still be a good job.
+Clear answers let you judge how close the work is to delivering power. Research, teaching and maintenance pay off differently: look for a result someone can use, a trainee who gets hired or a service that stays available.
 
 %% research: The short list %%
 

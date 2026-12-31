@@ -1,7 +1,7 @@
 ---
-updated: 2026-12-24
+updated: 2026-12-26
 ---
-Nikolai Kardashev sorted civilizations by how much power they command. Type I uses about what a planet offers, Type II the output of a star, Type III that of a galaxy. Humanity stands at K 0.7279, or 19.02 terawatts, which is one part in 526 of the way to Type I as it is defined today. Derived from the [energy baseline](entry:energy-baseline).
+Nikolai Kardashev sorted civilizations by how much power they command. Think in three sizes: a planet, a star and a galaxy. On the scale used here humanity stands at K 0.7279, or 19.02 terawatts. That is one part in 526 of Type I power, not 73% of it. Derived from the [energy baseline](entry:energy-baseline).
 
 The definition has moved. In Kardashev's own paper of 1964, Type I was simply the Earth of that year, about 4 terawatts, and by 1965 the world was already past it at 4.74 terawatts ([Our World in Data](https://ourworldindata.org/grapher/primary-energy-cons), Derived). The Type I everyone aims for now, 10^16 watts, came later from Carl Sagan. Sources: [Kardashev 1964](https://articles.adsabs.harvard.edu/pdf/1964SvA.....8..217K) and [Gray 2020](https://iopscience.iop.org/article/10.3847/1538-3881/ab792b).
 
@@ -35,7 +35,7 @@ The 60 years are now up. World energy grew by 2.3% a year from 1965 to 2025, slo
 - **2004, Wikipedia.** The formula used here, K = (log10 W − 6) / 10, first shows up in an article dated 27 November 2004. Gray found no earlier version. Source: [Gray 2020](https://iopscience.iop.org/article/10.3847/1538-3881/ab792b).
 - **2020, Robert Gray.** He proposed fixing the types at exactly 10^6, 10^16, 10^26, 10^36 and 10^46 watts, from Type 0 to Type 4, and rated the Earth of 2015 at 0.72. Source: [Gray 2020](https://iopscience.iop.org/article/10.3847/1538-3881/ab792b).
 - **2022, Zhang and others.** They put humanity at 0.7276 and projected 0.7474 for 2060. Source: [Zhang 2022](https://arxiv.org/pdf/2208.12617).
-- **2025, Balbi and Lingam.** They showed that waste heat caps a civilization that stays on its planet at about K 0.85 to 0.9. Source: [Balbi and Lingam](https://arxiv.org/abs/2409.06737). [How much power the Earth can hold](entry:limits-of-earth) works through the numbers.
+- **2025, Balbi and Lingam.** Their simplified models of planetary heating give limits around K 0.85 to 0.9 for the cases they studied, not a universal ceiling. Source: [Balbi and Lingam](https://arxiv.org/abs/2409.06737). [How much power the Earth can hold](entry:limits-of-earth) works through the numbers.
 
 Barrow's scale is a fair criticism of the other one. A civilization can become more capable by doing finer work with the same power, and K does not see it. K answers one question, how much power, and this site uses it for that alone. The [Kardashev formula](entry:kardashev-formula) covers how it is calculated.
 
@@ -52,7 +52,7 @@ Nothing like this has been built or funded. The largest power system in space to
 
 ## Type III, and what searches have found
 
-Any civilization that uses a star's power must give off the same power as heat. That makes a swarm visible as a star that glows too brightly in the infrared, and a Type III galaxy as one with too little starlight and too much heat. Several teams have looked.
+Collectors that absorb starlight and radiate the waste heat at much lower temperatures could leave an infrared signature. How bright it looks depends on the temperature and how much energy goes into other forms, such as outgoing beams. Several teams have looked for galaxies and stars with an infrared excess.
 
 | Search | What it covered | What it found |
 |---|---|---|
@@ -73,4 +73,4 @@ The 50 galaxies above the halfway mark are no evidence of builders. Most of thei
 
 The [July 2026 paper](https://arxiv.org/abs/2607.09460) shows that the James Webb telescope can tell a star from a galaxy right behind it, as it did for D and E. The same programme also covers candidate A, whose results are still to come. Candidates F and I, the two with no explanation yet, [are not part of it](https://arxiv.org/abs/2607.03619), so they need new telescope time.
 
-Closer to home, the next steps on the scale are ordinary ones. K rises by 0.01 for every 4.9 terawatts added at today's level. Derived. [Growth scenarios](entry:growth-scenarios) sets out how fast that would have to happen.
+Closer to home, the next 0.01 in K takes 4.9 more terawatts. The step after that takes 6.2. Derived: each step multiplies power by 10^0.1. [The next doubling](entry:next-doubling) sets out what we could build in one generation.
