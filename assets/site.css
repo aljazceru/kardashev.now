@@ -106,11 +106,21 @@ html:not(.js) .is-story #scene{position:absolute;height:100svh}
 .s-open .col{max-width:min(52vw,820px)}
 .s-open .say.xl{font-size:clamp(38px,min(4.9vw,9.4vh),92px);line-height:1.04}
 .s-open .first{max-width:min(40vw,560px);font-size:clamp(17px,1.4vw,22px);line-height:1.5;color:var(--ink)}
-.s-open .lines{display:grid;gap:22px;max-width:min(42vw,660px);margin-top:clamp(16px,2.8vh,28px)}
-.s-open .say.l{font-size:clamp(22px,min(2.5vw,4.5vh),46px);line-height:1.16}
+.s-open .lines{display:grid;margin-top:clamp(16px,2.8vh,28px)}
+.s-open .say.l{max-width:min(42vw,660px);font-size:clamp(22px,min(2.5vw,4.5vh),46px);line-height:1.16}
 .s-open .go{margin:clamp(24px,4.4vh,42px) 0 22px}
-.pin .s-open:not(.flow)>.stage{align-items:start;padding-top:max(calc(var(--hud) + 44px),20svh)}
+.s-open>.stage{align-items:start;padding-top:max(calc(var(--hud) + 44px),20svh)}
 .pin .s-open:not(.flow) .lines>*{grid-area:1/1}  /* one statement at a time, in one place */
+/* not pinned: the first screen keeps to the goal; the later statements come one by one, over the Earth */
+:is(html:not(.pin) .s-open,.s-open.flow) .col{display:flex;flex-direction:column}
+:is(html:not(.pin) .s-open,.s-open.flow) .lines{display:contents}
+:is(html:not(.pin) .s-open,.s-open.flow) .first{margin-top:clamp(16px,2.8vh,28px)}
+:is(html:not(.pin) .s-open,.s-open.flow) :is(.go,.meta){order:1}
+:is(html:not(.pin) .s-open,.s-open.flow) .say.l{order:2;margin-top:34svh;text-shadow:0 0 24px #000}
+:is(html:not(.pin) .s-open,.s-open.flow) .say.l[data-b="1-1"]{margin-top:max(40svh,calc(100svh - 400px))}
+:is(html:not(.pin) .s-open,.s-open.flow) .caption{position:static;margin-top:18px}
+:is(html:not(.pin) .s-open,.s-open.flow) .caption [data-b="2"]{display:block}
+:is(html:not(.pin) .s-open,.s-open.flow) .caption [data-b="0-1"]{display:none}
 .s-for .stage{align-items:start;padding-top:calc(var(--hud) + max(46px,9svh))}
 .s-for .sub{margin:16px 0 clamp(22px,4.4vh,48px)}
 .pace{display:grid;gap:8px;margin-top:4px;padding-left:18px;border-left:2px solid var(--sun)}
@@ -506,17 +516,13 @@ td.nw{white-space:nowrap}
  .now,.then,.gate::before,.gate::after{display:none}
  .is-clock .clock>*{grid-area:auto}
  .is-clock .traj{order:9;margin-top:20px}
- .s-open .stage{align-items:start}
- /* the later statements come one by one, over the Earth */
- .s-open .col{display:flex;flex-direction:column;max-width:620px}
- .s-open .lines{display:contents}
- .s-open .first{max-width:none;margin-top:18px}
- .s-open .go,.s-open .meta{order:1}
+ .s-open>.stage{padding-top:calc(var(--hud) + 54px)}
+ .s-open .col{max-width:620px}
+ .s-open .first{max-width:none}
  .s-open .go{margin:24px 0 14px}
  .s-open .meta{column-gap:10px;width:fit-content;background:rgba(2,3,10,.84);box-shadow:0 0 18px 10px rgba(2,3,10,.84)}
  .entry .head::before{opacity:.48}
- .s-open .say.l{order:2;margin-top:34svh;font-size:clamp(25px,4.4vw,36px);text-shadow:0 0 24px #000}
- .s-open .say.l[data-b="1-1"]{margin-top:max(40svh,calc(100svh - 400px))}
+ .s-open .say.l{max-width:none;font-size:clamp(25px,4.4vw,36px)}
  .s-for .split{display:flex;flex-direction:column;gap:0}
  .s-for .split>div:first-child{display:contents}
  .pace{order:1;margin:34px 0 0}
@@ -528,9 +534,6 @@ td.nw{white-space:nowrap}
  /* text scrolls over the planet here, so each chapter brings its own shade along */
  body:not([data-scene=library]) .shade{opacity:0}
  .s-for,.s-race,.s-brakes,.s-gates,.s-you{background:linear-gradient(transparent,rgba(2,3,10,.62) 110px,rgba(2,3,10,.62) calc(100% - 130px),transparent)}
- .caption{position:static;margin-top:18px}
- .js .caption [data-b="2"]{display:block}
- .caption [data-b="0-1"]{display:none}
  .is-story #scene{background-size:auto 62%;background-position:95% 100%}
  .flat .is-story:not([data-scene=open]) #scene{background-size:cover;background-position:center}
  .hero{height:auto;padding-bottom:max(300px,40svh)}
