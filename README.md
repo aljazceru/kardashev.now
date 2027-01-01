@@ -39,7 +39,7 @@ python3 -m http.server -d dist                 # look at it (base /)
 ```
 
 Canonical URLs, Open Graph tags, the sitemap and `llms.txt` use `SITE_URL`
-(default `https://kardashev.autonomica.xyz`). Set it with `SITE_BASE`
+(default `https://kardashev.now`). Set it with `SITE_BASE`
 when the site moves.
 
 The build stops when a leading figure is no longer in its entry, when an
@@ -128,9 +128,9 @@ slow devices, stops off screen and holds still under `prefers-reduced-motion`.
 ## Publishing
 
 Every push to `main` publishes. `.github/workflows/pages.yml` builds the site with
-`SITE_BASE=/` and `SITE_URL=https://kardashev.autonomica.xyz`
+`SITE_BASE=/` and `SITE_URL=https://kardashev.now`
 and hands `dist/` to GitHub Pages, at
-https://kardashev.autonomica.xyz/. A build that fails publishes nothing,
+https://kardashev.now/. A build that fails publishes nothing,
 and the last good version stays up. To move to another domain, set the domain in the
 repository's Pages settings, `SITE_BASE` to `/` and `SITE_URL` to that domain in
 the workflow.

@@ -14,7 +14,13 @@ ROOT = Path(__file__).resolve().parent.parent
 BASE = "/" + os.environ.get("SITE_BASE", "/").strip("/") + "/"
 BASE = BASE.replace("//", "/")
 # Canonical and share URLs always name the published site, even when a local build is served at /.
-SITE_URL = os.environ.get("SITE_URL", "https://kardashev.autonomica.xyz").rstrip("/")
+SITE_URL = os.environ.get("SITE_URL", "https://kardashev.now").rstrip("/")
+ANALYTICS = """<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://analytics.cypherpunk.cloud/js/pa-9M_rDYQ1auZB5siVKjiXK.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>"""
 
 
 def u(path=""):
@@ -333,7 +339,8 @@ def page(title, body, current=None, description="", cls="", *, path="", kind="we
 <link rel="icon" href="{u("favicon.svg")}">
 <link rel="preload" href="{u("assets/fonts/unbounded.woff2")}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{u("assets/fonts/inter.woff2")}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{code("site.css")}"><script>document.documentElement.classList.add('js')</script></head>
+<link rel="stylesheet" href="{code("site.css")}"><script>document.documentElement.classList.add('js')</script>
+{ANALYTICS}</head>
 <body class="{cls}"><a class="skip" href="#main">Skip to content</a>
 <header class="hud"><a class="brand" href="{u()}" aria-label="Kardashev, home">{LOGO}<span>Kardashev</span></a>
 <nav aria-label="Main">{nav}</nav>

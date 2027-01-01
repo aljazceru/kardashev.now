@@ -27,7 +27,7 @@ jobs:
         run: python3 scripts/build_site.py
         env:
           SITE_BASE: /
-          SITE_URL: https://kardashev.autonomica.xyz # the domain in the repository's Pages settings
+          SITE_URL: https://kardashev.now # the domain in the repository's Pages settings
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
