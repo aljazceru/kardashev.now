@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-24
+updated: 2026-12-29
 cut:
   - What the global figures show
   - United States
@@ -9,6 +9,8 @@ cut:
 Robots have started to build power plants, one task at a time. In solar fields they lift panels. In nuclear pipe shops they weld. Where somebody has measured the result, a crew with a robot gets through its task two to three times faster.
 
 A plant is hundreds of tasks, so the whole job speeds up much less. On a solar farm the two steps that robots now do, placing panels and driving piles, take roughly 220 working hours per megawatt by hand. A full count of the labour to build and connect a solar farm came to about 6,200. Derived below.
+
+The factories that make the parts are further ahead than the sites. The world installed [603,307 industrial robots in 2025](https://ifr.org/img/worldrobotics/Executive_Summary_WR_2026_-_Industrial_Robots.pdf), 11% more than the year before, and 5.08 million were at work. China took 354,226 of the new machines. The federation expects 655,000 installations in 2026. Almost all of that stock welds, lifts and packs inside factories. Building a power plant still happens outdoors, one site at a time.
 
 ## What has been measured
 

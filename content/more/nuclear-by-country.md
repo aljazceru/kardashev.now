@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-26
+updated: 2026-12-29
 ---
 Thirty-two countries now make electricity in nuclear reactors. Bangladesh became the newest on [17 November 2026](https://world-nuclear.org/information-library/country-profiles/countries-a-f/bangladesh). Three of them, the United States, China and France, hold more than half of the world's nuclear capacity, and one of the three, China, is building more reactors than everyone else put together.
 
@@ -125,7 +125,7 @@ About 35 countries without reactors are considering, planning or starting a prog
 
 | Country | Where it stands in December 2026 | First power |
 |---|---|---|
-| Bangladesh | Rooppur 1 on the grid since 17 November 2026, second unit being built | done |
+| Bangladesh | Rooppur 1 on the grid since 17 November 2026; [trial-operation licence on 27 December](https://en.prothomalo.com/bangladesh/ia6mddcuo9), second unit being built | done |
 | Türkiye | Four Russian units being built at Akkuyu | expected 2027 |
 | Egypt | Four Russian units being built at El Dabaa | expected 2029 |
 | Uzbekistan | Concrete poured in June 2026 for a 55 MW Russian unit; sources disagree on whether that counts as a start | first chain reaction planned for late 2029 |

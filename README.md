@@ -7,9 +7,9 @@ a case for doubling world power in a generation. The climb compares the recent
 points to projects where one person can help.
 
 The design brings together two earlier previews, `preview/option-b` and
-`preview/mixed`. There are 99 entries in 12 topics. 50 of them
+`preview/mixed`. There are 100 entries in 12 topics. 50 of them
 start from the research wiki (kardashev-research `main` at 7a0d4c5, 24 Dec 2026)
-and are carried further here; the other 49 are written for the site.
+and are carried further here; the other 50 are written for the site.
 
 ## The design: one world, three altitudes
 

@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-24
+updated: 2026-12-29
 ---
 The cheapest nuclear watt is usually one that already exists. [Two thirds of the world's reactor capacity](https://www-pub.iaea.org/MTCD/publications/PDF/PubID-16152-PAT-020_web.pdf) has run for more than 30 years, and many of those plants were first licensed for 40. Keeping those machines going to 60 or 80 years, and tuning them to give a few percent more, protects far more power than is being built.
 
@@ -50,6 +50,8 @@ China took this step earlier. Its first reactor, Qinshan 1, was cleared in 2021 
 | Vogtle and Hatch, USA | about 96 MW | tariff agreed, awaits the state |
 
 Sources: [US regulator](https://www.nrc.gov/reading-rm/doc-collections/fact-sheets/power-uprates.html), [IAEA](https://www-pub.iaea.org/MTCD/Publications/PDF/TE-2117web.pdf), and the World Nuclear Association pages for the [Czech Republic](https://world-nuclear.org/information-library/country-profiles/countries-a-f/czech-republic), [Sweden](https://world-nuclear.org/information-library/country-profiles/countries-o-s/sweden), [South Africa](https://world-nuclear.org/information-library/country-profiles/countries-o-s/south-africa) and the [United States](https://world-nuclear.org/information-library/country-profiles/countries-t-z/usa-nuclear-power). The last three rows are deals to pay for work that has not been done.
+
+American operators have told the Energy Information Administration they plan about [1,049 MW of further uprates by 2034](https://www.world-nuclear-news.org/articles/plant-uprates-expected-to-add-1049-mw-to-us-grid). About 60% of that sits in the PJM region, where data-centre demand is growing fastest. The largest single items named so far are 213 MW at Perry in Ohio, due in July 2031, and 162 MW at Columbia in Washington, due in 2031. Uprates already done added about 2,740 MW between 2008 and 2025, close to two large reactors. The planned 1,049 MW is still a filing, not a finished turbine.
 
 What changed in 2026 is who pays. Technology companies that need steady power for data centres are now buying the extra megawatts in advance, which gives a plant owner a reason to spend the money.
 
