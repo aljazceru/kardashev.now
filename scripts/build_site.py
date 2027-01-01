@@ -458,6 +458,9 @@ plain("about/index.html", "About", ABOUT_DEK, f"""<div class="prose">
 <p>We track energy supply because we can compare it across decades. The goal is what people can do with it. More efficient machines, cleaner air, affordable connections and fewer outages matter even when the score misses them.</p>
 <p>We distinguish reported results, calculations and company claims. The growth rates you can try are scenarios, not forecasts. <a class="in" href="{u("data/measure/")}">How we measure</a> explains the assumptions.</p>
 <p>The Earth behind the pages is lit by data too. Its city lights come from NASA's Black Marble composite of 2016 and its land and sea from Blue Marble, both served by {ext("https://www.earthdata.nasa.gov/gibs", "NASA GIBS")}. When the planet shows more power than today, the extra light and the ring around it are an illustration.</p>
+<h2>Help improve this site</h2>
+<p>This site is open source, and anyone is welcome to contribute. Found a mistake, or know a better source? Submit a fix in {ext("https://github.com/aljazceru/kardashev.now", "the GitHub repository")}.</p>
+<h2>Where to go next</h2>
 <p>Start with <a class="in" href="{u()}">the climb</a>, look through <a class="in" href="{u("topics/")}">the topics</a>, or find <a class="in" href="{u("topics/act/")}">where you can act</a>.</p></div>""", kind="AboutPage")
 index("About", ABOUT_DEK, "about/", "Page")
 write("404.html", page("Not found", f'<main id="main" class="plain"><header class="head"><h1>This page is not here.</h1><p class="lead">Try <a class="in" href="{u("topics/")}">the topics</a>, or search with the button above.</p></header></main>',
