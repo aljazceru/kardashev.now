@@ -1,6 +1,36 @@
 # What's new: dated findings, newest first. Each line links the entry it touches and its primary source.
 # Dates are the dates of the events or publications, not research sessions.
 items:
+  - date: 2026-12-28
+    text: "Vega-C flew from French Guiana with six Italian radar satellites for the IRIDE constellation."
+    entry: launch-cadence
+    source: "ESA"
+    url: "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/iride/six-radar-satellites-join-italy-s-iride"
+  - date: 2026-12-27
+    text: "Bangladesh licensed trial operation of Rooppur 1, allowing the unit to raise output toward 600 MW on the way to full power."
+    entry: nuclear-by-country
+    source: "Prothom Alo"
+    url: "https://en.prothomalo.com/bangladesh/ia6mddcuo9"
+  - date: 2026-12-23
+    text: "US nuclear operators plan about 1,049 MW of uprates by 2034, about 60% of it in the PJM region. The figures are filings, not finished work."
+    entry: life-extension-and-uprates
+    source: "World Nuclear News"
+    url: "https://www.world-nuclear-news.org/articles/plant-uprates-expected-to-add-1049-mw-to-us-grid"
+  - date: 2026-12-23
+    text: "BWX Technologies said it will nearly quadruple TRISO fuel capacity at Lynchburg, Virginia. The company gave no new yearly output. Company plan."
+    entry: fuel-fabrication
+    source: "World Nuclear News"
+    url: "https://www.world-nuclear-news.org/articles/bwxt-to-quadruple-triso-capacity-at-virginia-plant"
+  - date: 2026-12-22
+    text: "Epoch AI counted 101 large AI data centres with 16.5 GW of IT power, about 21.4 GW including cooling. The sample is an estimate covering about 44% of deployed AI computing."
+    entry: ai-and-compute
+    source: "Epoch AI"
+    url: "https://epoch.ai/data/ai-data-centers"
+  - date: 2026-12-18
+    text: "Sanmen 3 in China, the first CAP1000, began loading fuel after receiving its operating licence. Grid connection is expected in 2027."
+    entry: reactor-designs
+    source: "World Nuclear News"
+    url: "https://world-nuclear-news.org/articles/fuel-loading-under-way-for-sanmen-3"
   - date: 2026-12-13
     text: "San'ao 2 in China connected to the grid, its first kilowatt-hour. Commercial operation is expected in 2027."
     entry: fission-survey

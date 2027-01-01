@@ -86,7 +86,7 @@ hubs:
     chart: {kind: table, title: "First electricity, as each programme states it", entry: fusion-programmes}
     groups:
       - [Start here, [how-fusion-works, fusion-survey]]
-      - [Machines and builders, [fusion-programmes, stellarators, inertial-fusion, fusion-companies]]
+      - [Machines and builders, [fusion-programmes, stellarators, spherical-tokamaks, inertial-fusion, fusion-companies]]
       - [Fuel and materials, [fusion-fuel-cycle, high-temperature-materials]]
     related: [scale, approaches, space]
   - id: solar-grid
@@ -670,6 +670,7 @@ entries:
   # ---- fusion ----
   - {slug: how-fusion-works, kind: kb, hub: fusion, type: Explainer, maturity: research, title: "How fusion works", dek: "Temperature, density and time, what gain means, and the records so far.", from: site, aliases: ["Lawson criterion", "triple product", "fusion gain", "Q", "ignition", "breakeven", "plasma"]}
   - {slug: stellarators, kind: kb, hub: fusion, type: Deep dive, maturity: research, title: "Stellarators", dek: "The twisted cousin of the tokamak: machines, records and companies.", from: site, aliases: ["Wendelstein 7-X", "W7-X", "LHD", "Proxima", "Type One Energy", "twisted coils"]}
+  - {slug: spherical-tokamaks, kind: kb, hub: fusion, type: Deep dive, maturity: research, title: "Spherical tokamaks", dek: "Compact tokamaks in Britain and the United States, what MAST Upgrade and NSTX-U have shown, and the STEP plant meant to follow.", from: site, aliases: ["spherical tokamak", "MAST Upgrade", "MAST-U", "NSTX-U", "STEP", "ST40"]}
   - {slug: inertial-fusion, kind: kb, hub: fusion, type: Deep dive, maturity: research, title: "Laser and pulsed fusion", dek: "Ignition at the National Ignition Facility, what it proved, and what a power plant would need.", from: site, aliases: ["laser fusion", "NIF", "National Ignition Facility", "Laser Megajoule", "Shenguang", "pulsed power", "Z machine"]}
   - {slug: fusion-companies, kind: data, hub: fusion, type: Data, maturity: prototype, title: "Fusion companies, side by side", dek: "Approach, funding, machine and stated dates, each marked as a company claim.", from: site, aliases: ["Commonwealth Fusion Systems", "CFS", "SPARC", "ARC", "Helion", "TAE", "General Fusion", "Tokamak Energy", "Pacific Fusion", "fusion startups"]}
   # ---- solar, storage, grid ----
